@@ -509,10 +509,10 @@ export default function LandingPage() {
         <Link href="/" className={styles.logo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', textDecoration: 'none', lineHeight: 1 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--serif)', fontSize: '1.6rem', fontWeight: 400, lineHeight: 1, letterSpacing: '0.02em' }}>
             <span style={{ color: '#B8922E' }}>✦</span>
-            <span style={{ color: '#1A1A1A' }}>Collective <em style={{ fontStyle: 'italic', color: '#B8922E' }}>Loft</em></span>
+            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: '#9C7A20' }}>Loft</em></span>
           </span>
           <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(184,146,46,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.5312rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#7A7060' }}>Where creatives find each other</span>
+          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#5C5448' }}>Where creatives find each other</span>
         </Link>
         <div className={styles.navLinks}>
           {authUser && profileSlug ? (
@@ -552,7 +552,7 @@ export default function LandingPage() {
         <div className={styles.heroRight}>
           {members.length === 0 ? (
             <div style={{ display:'flex', alignItems:'center', justifyContent:'center', flex:1 }}>
-              <div style={{ color:'rgba(240,236,227,0.18)', fontSize:'0.78rem', fontWeight:300, textAlign:'center', lineHeight:1.7 }}>
+              <div style={{ color:'rgba(240,236,227,0.18)', fontSize:'0.78rem', fontWeight:400, textAlign:'center', lineHeight:1.7 }}>
                 Creatives joining now.<br />Be the first to build your profile.
               </div>
             </div>
@@ -673,7 +673,7 @@ export default function LandingPage() {
                       borderRadius: '3px',
                       padding: '0.65rem 0.85rem',
                       fontSize: '0.75rem',
-                      color: '#c27080',
+                      color: '#A04F60',
                       marginBottom: '1rem',
                     }}>
                       {formError}
@@ -792,14 +792,14 @@ export default function LandingPage() {
 
                     {selectedSkills.length > 0 && (
                       <div style={{ marginTop:'1rem' }}>
-                        <div style={{ fontSize:'0.58rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(26,24,20,0.45)', marginBottom:'0.6rem' }}>
-                          Rate your proficiency <span style={{ color:'rgba(26,24,20,0.3)', letterSpacing:'0', textTransform:'none', fontSize:'0.6rem' }}>— optional</span>
+                        <div style={{ fontSize:'0.65rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.6rem' }}>
+                          Rate your proficiency <span style={{ color:'var(--muted)', letterSpacing:'0', textTransform:'none', fontSize:'0.65rem' }}>— optional</span>
                         </div>
                         {selectedSkills.map(skill => {
                           const rating = skillRatings[skill] || 0
                           return (
                             <div key={skill} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'0.5rem', gap:'0.75rem' }}>
-                              <span style={{ fontSize:'0.72rem', color:'var(--muted)', fontWeight:300, minWidth:'120px', flexShrink:0 }}>{skill}</span>
+                              <span style={{ fontSize:'0.72rem', color:'var(--muted)', fontWeight:400, minWidth:'120px', flexShrink:0 }}>{skill}</span>
                               <div style={{ display:'flex', gap:'0.3rem', alignItems:'center' }}>
                                 {[1,2,3,4,5].map(n => (
                                   <button
@@ -817,7 +817,7 @@ export default function LandingPage() {
                                     title={['','Beginner','Developing','Proficient','Advanced','Expert'][n]}
                                   />
                                 ))}
-                                <span style={{ fontSize:'0.58rem', color:'var(--muted)', marginLeft:'0.35rem', minWidth:'54px' }}>
+                                <span style={{ fontSize:'0.65rem', color:'var(--muted)', marginLeft:'0.35rem', minWidth:'54px' }}>
                                   {rating === 0 ? 'not set' : ['','Beginner','Developing','Proficient','Advanced','Expert'][rating]}
                                 </span>
                               </div>
@@ -842,7 +842,7 @@ export default function LandingPage() {
                   </section>
 
                   <section>
-                    <div className={styles.msl}>Work samples <span style={{ fontSize:'0.62rem', color:'rgba(240,236,227,0.25)', fontWeight:300, letterSpacing:'0', textTransform:'none' }}>— optional</span></div>
+                    <div className={styles.msl}>Work samples <span style={{ fontSize:'0.65rem', color:'rgba(240,236,227,0.25)', fontWeight:400, letterSpacing:'0', textTransform:'none' }}>— optional</span></div>
                     <label
                       style={{
                         display:'block', border:'0.5px dashed rgba(26,24,20,0.15)', borderRadius:'4px',
@@ -858,11 +858,11 @@ export default function LandingPage() {
                         style={{ display:'none' }}
                         onChange={handleFileQueue}
                       />
-                      <div style={{ fontSize:'1.2rem', marginBottom:'0.35rem', color:'rgba(26,24,20,0.35)' }}>↑</div>
+                      <div style={{ fontSize:'1.2rem', marginBottom:'0.35rem', color:'var(--muted)' }}>↑</div>
                       <div style={{ fontSize:'0.72rem', color:'var(--muted)', marginBottom:'0.2rem' }}>
                         {queuedFiles.length === 0 ? 'Drop files here or click to browse' : `${queuedFiles.length} file${queuedFiles.length !== 1 ? 's' : ''} queued`}
                       </div>
-                      <div style={{ fontSize:'0.6rem', color:'rgba(26,24,20,0.35)' }}>JPG, PNG, MP3, MP4, PDF · Max 20MB · Up to 12 files</div>
+                      <div style={{ fontSize:'0.65rem', color:'var(--muted)' }}>JPG, PNG, MP3, MP4, PDF · Max 20MB · Up to 12 files</div>
                     </label>
 
                     {queuedFiles.length > 0 && (
@@ -877,17 +877,17 @@ export default function LandingPage() {
                               <span style={{ fontSize:'0.75rem' }}>
                                 {file.type.startsWith('image/') ? '🖼' : file.type.startsWith('audio/') ? '🎵' : file.type.startsWith('video/') ? '🎬' : '📄'}
                               </span>
-                              <span style={{ fontSize:'0.68rem', color:'var(--muted)', fontWeight:300, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+                              <span style={{ fontSize:'0.68rem', color:'var(--muted)', fontWeight:400, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
                                 {file.name}
                               </span>
-                              <span style={{ fontSize:'0.58rem', color:'rgba(26,24,20,0.35)', flexShrink:0 }}>
+                              <span style={{ fontSize:'0.65rem', color:'var(--muted)', flexShrink:0 }}>
                                 {(file.size / (1024*1024)).toFixed(1)}MB
                               </span>
                             </div>
                             <button
                               type="button"
                               onClick={() => removeQueuedFile(idx)}
-                              style={{ background:'none', border:'none', color:'rgba(26,24,20,0.35)', cursor:'pointer', fontSize:'0.7rem', padding:'0 0.25rem', flexShrink:0 }}
+                              style={{ background:'none', border:'none', color:'var(--muted)', cursor:'pointer', fontSize:'0.7rem', padding:'0 0.25rem', flexShrink:0 }}
                             >✕</button>
                           </div>
                         ))}
@@ -938,7 +938,7 @@ export default function LandingPage() {
                           <div style={{ fontFamily:'var(--sans)', fontSize:'0.7rem', fontWeight:500, color:'var(--cream)', marginBottom:'0.1rem' }}>
                             Who are you looking to collaborate with?
                           </div>
-                          <div style={{ fontSize:'0.62rem', color:'var(--muted)', fontWeight:300 }}>
+                          <div style={{ fontSize:'0.65rem', color:'var(--muted)', fontWeight:400 }}>
                             {seekingDiscs.length === 0 && seekingSkills.length === 0
                               ? 'Optional — helps the matching algorithm find the right people for you'
                               : `${seekingDiscs.length} discipline${seekingDiscs.length !== 1 ? 's' : ''} · ${seekingSkills.length} skill${seekingSkills.length !== 1 ? 's' : ''} selected`
@@ -950,7 +950,7 @@ export default function LandingPage() {
 
                       {seekingOpen && (
                         <div style={{ padding:'1rem', borderTop:'0.5px solid rgba(26,24,20,0.06)' }}>
-                          <div style={{ fontSize:'0.58rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(26,24,20,0.45)', marginBottom:'0.6rem' }}>
+                          <div style={{ fontSize:'0.65rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.6rem' }}>
                             I'm looking to work with
                           </div>
                           <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'0.4rem', marginBottom:'1rem' }}>
@@ -980,7 +980,7 @@ export default function LandingPage() {
                                 }}
                               >
                                 <div style={{ fontSize:'0.9rem', marginBottom:'0.15rem' }}>{d.icon}</div>
-                                <div style={{ fontFamily:'var(--sans)', fontSize:'0.55rem', color: seekingDiscs.includes(d.discipline) ? 'var(--gold)' : 'var(--cream)', lineHeight:1.2 }}>{d.name}</div>
+                                <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color: seekingDiscs.includes(d.discipline) ? 'var(--gold)' : 'var(--cream)', lineHeight:1.2 }}>{d.name}</div>
                               </div>
                             ))}
                           </div>
@@ -994,7 +994,7 @@ export default function LandingPage() {
                             ).map(s => s.label)
                             return availSkills.length > 0 ? (
                               <>
-                                <div style={{ fontSize:'0.58rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.6rem' }}>
+                                <div style={{ fontSize:'0.65rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.6rem' }}>
                                   Specific skills I need
                                 </div>
                                 <div style={{ display:'flex', flexWrap:'wrap', gap:'0.35rem' }}>
@@ -1038,7 +1038,7 @@ export default function LandingPage() {
 
                 <div className={styles.mftr}>
                   <div style={{ width:'100%', marginBottom:'1rem' }}>
-                    <div style={{ fontSize:'0.58rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(26,24,20,0.45)', marginBottom:'0.75rem' }}>
+                    <div style={{ fontSize:'0.65rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.75rem' }}>
                       Required acknowledgements
                     </div>
 
@@ -1056,15 +1056,15 @@ export default function LandingPage() {
                           color:'var(--gold)', fontSize:'0.65rem',
                         }}
                       >{tcChecked ? '✓' : ''}</div>
-                      <span style={{ fontSize:'0.72rem', color:'rgba(26,24,20,0.7)', fontWeight:300 }}>
+                      <span style={{ fontSize:'0.72rem', color:'rgba(26,24,20,0.7)', fontWeight:400 }}>
                         I have read and agree to the{' '}
                         <button
                           type="button"
                           onClick={() => setShowTcDoc(true)}
                           style={{ background:'none', border:'none', color:'var(--gold)', cursor:'pointer', fontSize:'0.72rem', fontFamily:'var(--sans)', textDecoration:'underline', padding:0 }}
                         >Terms & Conditions</button>
-                        {!tcAccepted && <span style={{ fontSize:'0.6rem', color:'rgba(26,24,20,0.45)', marginLeft:'0.4rem' }}>(must read to enable)</span>}
-                        {tcAccepted && !tcChecked && <span style={{ fontSize:'0.6rem', color:'var(--teal)', marginLeft:'0.4rem' }}>✓ read — check to confirm</span>}
+                        {!tcAccepted && <span style={{ fontSize:'0.65rem', color:'var(--muted)', marginLeft:'0.4rem' }}>(must read to enable)</span>}
+                        {tcAccepted && !tcChecked && <span style={{ fontSize:'0.65rem', color:'var(--teal)', marginLeft:'0.4rem' }}>✓ read — check to confirm</span>}
                       </span>
                     </div>
 
@@ -1082,20 +1082,20 @@ export default function LandingPage() {
                           color:'var(--gold)', fontSize:'0.65rem',
                         }}
                       >{ppChecked ? '✓' : ''}</div>
-                      <span style={{ fontSize:'0.72rem', color:'rgba(26,24,20,0.7)', fontWeight:300 }}>
+                      <span style={{ fontSize:'0.72rem', color:'rgba(26,24,20,0.7)', fontWeight:400 }}>
                         I have read and agree to the{' '}
                         <button
                           type="button"
                           onClick={() => setShowPpDoc(true)}
                           style={{ background:'none', border:'none', color:'var(--gold)', cursor:'pointer', fontSize:'0.72rem', fontFamily:'var(--sans)', textDecoration:'underline', padding:0 }}
                         >Privacy Policy</button>
-                        {!ppAccepted && <span style={{ fontSize:'0.6rem', color:'rgba(26,24,20,0.45)', marginLeft:'0.4rem' }}>(must read to enable)</span>}
-                        {ppAccepted && !ppChecked && <span style={{ fontSize:'0.6rem', color:'var(--teal)', marginLeft:'0.4rem' }}>✓ read — check to confirm</span>}
+                        {!ppAccepted && <span style={{ fontSize:'0.65rem', color:'var(--muted)', marginLeft:'0.4rem' }}>(must read to enable)</span>}
+                        {ppAccepted && !ppChecked && <span style={{ fontSize:'0.65rem', color:'var(--teal)', marginLeft:'0.4rem' }}>✓ read — check to confirm</span>}
                       </span>
                     </div>
 
                     {!requiredComplete && (
-                      <div style={{ marginTop:'0.75rem', fontSize:'0.62rem', color:'rgba(26,24,20,0.4)', fontWeight:300, lineHeight:1.5 }}>
+                      <div style={{ marginTop:'0.75rem', fontSize:'0.65rem', color:'var(--muted)', fontWeight:400, lineHeight:1.5 }}>
                         {isOnboarding
                           ? 'Required: First name, Last name, at least one Discipline, at least one Skill, Headline, and Bio.'
                           : 'Required to create profile: First name, Last name, Email, Password (8+ chars), at least one Discipline, at least one Skill, Headline, and Bio.'
@@ -1143,8 +1143,8 @@ export default function LandingPage() {
             <div style={{background:'var(--bg1)',border:'0.5px solid rgba(139,105,20,0.3)',borderRadius:'6px',width:'100%',maxWidth:'760px',height:'88vh',display:'flex',flexDirection:'column',overflow:'hidden',boxShadow:'0 20px 60px rgba(26,24,20,0.15)'}}>
               <div style={{padding:'1.25rem 1.5rem',borderBottom:'0.5px solid var(--rule)',display:'flex',alignItems:'center',justifyContent:'space-between',flexShrink:0}}>
                 <div>
-                  <div style={{fontSize:'0.55rem',letterSpacing:'0.18em',textTransform:'uppercase',color:'var(--gold)',opacity:0.8,marginBottom:'0.2rem'}}>Legal Document</div>
-                  <div style={{fontFamily:'var(--serif)',fontSize:'1.3rem',fontWeight:400,color:'var(--cream)'}}>{title}</div>
+                  <div style={{fontSize:'0.65rem',letterSpacing:'0.18em',textTransform:'uppercase',color:'var(--gold)',marginBottom:'0.2rem'}}>Legal Document</div>
+                  <div style={{fontFamily:'var(--serif)',fontSize:'1.3rem',fontWeight:500,color:'var(--cream)'}}>{title}</div>
                 </div>
                 <button onClick={onClose} style={{background:'transparent',border:'0.5px solid var(--rule)',color:'var(--muted)',width:'30px',height:'30px',borderRadius:'50%',cursor:'pointer',fontSize:'0.85rem',display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
               </div>
@@ -1165,7 +1165,7 @@ export default function LandingPage() {
                 {isTc ? <TermsDoc /> : <PrivacyDoc />}
               </div>
               <div style={{padding:'1rem 1.5rem',borderTop:'0.5px solid var(--rule)',display:'flex',alignItems:'center',justifyContent:'space-between',flexShrink:0,background:'var(--bg)'}}>
-                <div style={{fontSize:'0.68rem',color:'var(--muted)',fontWeight:300,maxWidth:'420px',lineHeight:1.5}}>{agreeLabel}</div>
+                <div style={{fontSize:'0.68rem',color:'var(--muted)',fontWeight:400,maxWidth:'420px',lineHeight:1.5}}>{agreeLabel}</div>
                 <button
                   onClick={onAgree}
                   disabled={!scrolled}
@@ -1192,9 +1192,9 @@ export default function LandingPage() {
             background: '#0D0B09',
             flexShrink: 0,
           }}>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: '1rem', color: 'var(--cream)' }}>
+            <div style={{ fontFamily: 'var(--sans)', fontSize: '1rem', color: 'var(--cream)', fontWeight: 500}}>
               Collective <span style={{ color: 'var(--gold)' }}>Loft</span>
-              <span style={{ fontSize: '0.62rem', color: 'rgba(240,236,227,0.3)', marginLeft: '0.75rem', fontFamily: 'var(--sans)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Platform Demo</span>
+              <span style={{ fontSize: '0.65rem', color: 'rgba(240,236,227,0.3)', marginLeft: '0.75rem', fontFamily: 'var(--sans)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Platform Demo</span>
             </div>
             <button
               onClick={() => setDemoOpen(false)}

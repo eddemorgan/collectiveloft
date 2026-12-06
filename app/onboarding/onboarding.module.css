@@ -10,7 +10,7 @@
   justify-content: space-between;
   padding: 1rem 2.5rem;
   border-bottom: 0.5px solid var(--rule);
-  background: rgba(240,236,227,0.95);
+  background: rgba(246,243,236,0.95);
   backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
@@ -26,7 +26,7 @@
   align-items: center;
   gap: 1.75rem;
   font-size: 0.68rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -35,8 +35,8 @@
 .navLinks a:hover { color: var(--cream); }
 
 .btnJoin {
-  background: var(--gold);
-  color: var(--bg0);
+  background: var(--gold-fill);
+  color: var(--ink);
   border: none;
   padding: 0.42rem 1rem;
   font-family: var(--sans);
@@ -48,7 +48,7 @@
   cursor: pointer;
   transition: background 0.15s;
 }
-.btnJoin:hover { background: var(--gold2); }
+.btnJoin:hover { background: var(--gold-fill-hover); }
 
 /* ── Hero ── */
 .hero {
@@ -64,11 +64,10 @@
 }
 
 .eyebrow {
-  font-size: 0.58rem;
+  font-size: 0.65rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
-  opacity: 0.82;
   margin-bottom: 1rem;
 }
 
@@ -85,7 +84,7 @@
 .sub {
   font-size: 0.85rem;
   color: var(--muted);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   max-width: 340px;
   margin-bottom: 1.75rem;
@@ -94,8 +93,8 @@
 .heroBtns { display: flex; gap: 0.6rem; }
 
 .btnP {
-  background: var(--gold);
-  color: var(--bg0);
+  background: var(--gold-fill);
+  color: var(--ink);
   border: none;
   padding: 0.65rem 1.4rem;
   font-family: var(--sans);
@@ -110,7 +109,7 @@
   display: inline-flex;
   align-items: center;
 }
-.btnP:hover { background: var(--gold2); }
+.btnP:hover { background: var(--gold-fill-hover); }
 
 .btnS {
   background: transparent;
@@ -119,7 +118,7 @@
   padding: 0.65rem 1.25rem;
   font-family: var(--sans);
   font-size: 0.68rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   border-radius: 2px;
@@ -161,7 +160,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -184,18 +183,18 @@
 
 .mcName { font-size: 0.78rem; font-weight: 500; margin-bottom: 0.12rem; color: var(--cream); }
 .mcRole {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   color: var(--gold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 0.3rem;
   font-family: var(--sans);
 }
-.mcText { font-size: 0.7rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+.mcText { font-size: 0.7rem; color: var(--muted); line-height: 1.5; font-weight: 400; }
 .mcTags { display: flex; gap: 0.3rem; margin-top: 0.4rem; }
 
 .tag {
-  font-size: 0.54rem;
+  font-size: 0.65rem;
   padding: 0.1rem 0.45rem;
   border-radius: 2px;
   border: 0.5px solid var(--rule);
@@ -214,7 +213,7 @@
 }
 
 .stripLbl {
-  font-size: 0.54rem;
+  font-size: 0.65rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -244,8 +243,8 @@
 }
 
 .dcIcon { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--muted); }
-.dcName { font-family: var(--serif); font-size: 0.88rem; color: var(--cream); margin-bottom: 0.18rem; }
-.dcCount { font-size: 0.6rem; color: var(--muted); font-family: var(--sans); }
+.dcName { font-family: var(--sans); font-size: 0.88rem; color: var(--cream); margin-bottom: 0.18rem; font-weight: 500;}
+.dcCount { font-size: 0.65rem; color: var(--muted); font-family: var(--sans); }
 
 /* ── Manifesto ── */
 .manifesto {
@@ -283,9 +282,9 @@
   border-right: 0.5px solid var(--rule);
 }
 .hi:last-child { border-right: none; }
-.hiNum { font-family: var(--serif); font-size: 2rem; color: rgba(139,105,20,0.25); font-weight: 400; margin-bottom: 0.65rem; }
-.hiTitle { font-family: var(--serif); font-size: 0.88rem; color: var(--cream); margin-bottom: 0.35rem; }
-.hiDesc { font-size: 0.72rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+.hiNum { font-family: var(--serif); font-size: 2rem; color: rgba(139,105,20,0.25); font-weight: 500; margin-bottom: 0.65rem; }
+.hiTitle { font-family: var(--sans); font-size: 0.88rem; color: var(--cream); margin-bottom: 0.35rem; font-weight: 500;}
+.hiDesc { font-size: 0.72rem; color: var(--muted); line-height: 1.65; font-weight: 400; }
 
 /* ── Modal ── */
 .mo {
@@ -320,9 +319,9 @@
   align-items: flex-start;
   justify-content: space-between;
 }
-.mey { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0.8; margin-bottom: 0.3rem; }
-.mt { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--cream); margin-bottom: 0.18rem; }
-.ms { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+.mey { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.mt { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--cream); margin-bottom: 0.18rem; }
+.ms { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
 .mcl {
   background: transparent;
   border: 0.5px solid var(--rule);
@@ -343,16 +342,15 @@
 .mcl:hover { border-color: rgba(139,105,20,0.4); color: var(--gold); }
 
 .pbWrap { height: 2px; background: var(--rule); }
-.pb { height: 2px; background: var(--gold); transition: width 0.3s ease; }
+.pb { height: 2px; background: var(--gold-fill); transition: width 0.3s ease; }
 
 .mbody { padding: 1.75rem; display: flex; flex-direction: column; gap: 1.4rem; }
 
 .msl {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
-  opacity: 0.75;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -362,7 +360,7 @@
 
 .mf { display: flex; flex-direction: column; gap: 0.35rem; }
 .mf label { font-size: 0.72rem; color: var(--cream); }
-.hint { font-size: 0.62rem; color: var(--muted); font-weight: 300; }
+.hint { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
 
 .mf input,
 .mf select,
@@ -400,7 +398,7 @@
 .mdo:hover { border-color: rgba(26,24,20,0.2); }
 .on { border-color: var(--gold) !important; background: rgba(139,105,20,0.07) !important; }
 .mdoI { font-size: 1.1rem; margin-bottom: 0.28rem; display: block; }
-.mdoN { font-size: 0.6rem; color: var(--muted); }
+.mdoN { font-size: 0.65rem; color: var(--muted); }
 
 /* ── Skills ── */
 .stags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -430,7 +428,7 @@
 }
 .coo:hover { border-color: rgba(26,24,20,0.2); }
 .cooT { font-size: 0.72rem; font-weight: 500; color: var(--muted); margin-bottom: 0.15rem; }
-.cooD { font-size: 0.6rem; color: var(--muted); line-height: 1.45; font-weight: 300; }
+.cooD { font-size: 0.65rem; color: var(--muted); line-height: 1.45; font-weight: 400; }
 
 /* ── Upload zone ── */
 .uz {
@@ -456,7 +454,7 @@
 }
 .uzI { font-size: 1.4rem; color: var(--muted); margin-bottom: 0.5rem; }
 .uzT { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.2rem; }
-.uzS { font-size: 0.62rem; color: var(--muted); }
+.uzS { font-size: 0.65rem; color: var(--muted); }
 .uzS span { color: var(--gold); }
 
 /* ── Modal footer ── */
@@ -470,12 +468,12 @@
   bottom: 0;
   background: var(--bg1);
 }
-.fnote { font-size: 0.65rem; color: var(--muted); font-weight: 300; }
+.fnote { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
 .fbtns { display: flex; gap: 0.5rem; }
 
 .bsp {
-  background: var(--gold);
-  color: var(--bg0);
+  background: var(--gold-fill);
+  color: var(--ink);
   border: none;
   padding: 0.6rem 1.5rem;
   font-family: var(--sans);
@@ -487,7 +485,7 @@
   cursor: pointer;
   transition: background 0.15s;
 }
-.bsp:hover { background: var(--gold2); }
+.bsp:hover { background: var(--gold-fill-hover); }
 
 .bcn {
   background: transparent;
@@ -513,14 +511,14 @@
   gap: 1rem;
 }
 .scM { font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem; }
-.scT { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--cream); }
+.scT { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; color: var(--cream); }
 .scT span { color: var(--gold); }
-.scS { font-size: 0.85rem; color: var(--muted); font-weight: 300; line-height: 1.75; max-width: 380px; }
+.scS { font-size: 0.85rem; color: var(--muted); font-weight: 400; line-height: 1.75; max-width: 380px; }
 .scA { display: flex; gap: 0.65rem; margin-top: 0.5rem; }
 
 .bvp {
-  background: var(--gold);
-  color: var(--bg0);
+  background: var(--gold-fill);
+  color: var(--ink);
   border: none;
   padding: 0.65rem 1.6rem;
   font-family: var(--sans);

@@ -1,15 +1,15 @@
 .page { min-height: 100vh; background: var(--bg0); color: var(--cream); font-family: var(--sans); }
 
 /* NAV — matches landing */
-.nav { zoom: 0.9; position: sticky; top: 0; z-index: 50; background: rgba(240,236,227,0.82); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--rule); }
+.nav { zoom: 0.9; position: sticky; top: 0; z-index: 50; background: rgba(246,243,236,0.82); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--rule); }
 .navInner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: baseline; gap: 11px; text-decoration: none; }
 .mark { color: var(--gold); font-size: 1.3125rem; line-height: 1; transform: translateY(2px); }
 .wm { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em; color: var(--cream); display: block; }
 .wm em { font-style: italic; color: var(--gold); }
-.tag { font-size: 0.5625rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 3px; display: block; }
-.join { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; background: var(--gold); color: var(--bg0); padding: 11px 22px; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
-.join:hover { background: var(--gold2); }
+.tag { font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 3px; display: block; }
+.join { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; background: var(--gold-fill); color: var(--ink); padding: 11px 22px; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
+.join:hover { background: var(--gold-fill-hover); }
 
 /* HERO */
 .hero { max-width: 780px; margin: 0 auto; padding: 88px 32px 56px; text-align: center; }
@@ -28,15 +28,15 @@
 .stepWhat { font-size: 1rem; line-height: 1.7; color: var(--cream); margin-bottom: 12px; }
 .stepWhy { font-size: 0.9688rem; line-height: 1.7; color: var(--muted); }
 .stepWhy b { color: var(--cream); font-weight: 600; }
-.protect { display: inline-block; margin-bottom: 10px; font-size: 0.625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 0.5px solid rgba(139,105,20,0.4); padding: 4px 10px; border-radius: 2px; }
+.protect { display: inline-block; margin-bottom: 10px; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 0.5px solid rgba(139,105,20,0.4); padding: 4px 10px; border-radius: 2px; }
 
 /* CLOSE */
 .close { border-top: 0.5px solid var(--rule); background: var(--bg); text-align: center; padding: 96px 32px; }
 .closeH { font-family: var(--serif); font-size: clamp(32px,5.5vw,58px); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 16px; color: var(--cream); }
 .closeH em { font-style: italic; color: var(--gold); }
 .closeSub { max-width: 500px; margin: 0 auto 32px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
-.btnPrimary { font-size: 0.9375rem; font-weight: 600; background: var(--gold); color: var(--bg0); padding: 16px 34px; border-radius: 3px; text-decoration: none; transition: 0.2s; display: inline-block; }
-.btnPrimary:hover { background: var(--gold2); }
+.btnPrimary { font-size: 0.9375rem; font-weight: 600; background: var(--gold-fill); color: var(--ink); padding: 16px 34px; border-radius: 3px; text-decoration: none; transition: 0.2s; display: inline-block; }
+.btnPrimary:hover { background: var(--gold-fill-hover); }
 
 /* FOOTER */
 .foot { zoom: 0.9; border-top: 0.5px solid var(--rule); padding: 48px 0 40px; }

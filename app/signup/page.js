@@ -128,10 +128,10 @@ export default function SignupPage() {
         <Link href="/" className={styles.logo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', textDecoration: 'none', lineHeight: 1 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--serif)', fontSize: '1.6rem', fontWeight: 400, lineHeight: 1, letterSpacing: '0.02em' }}>
             <span style={{ color: '#B8922E' }}>✦</span>
-            <span style={{ color: '#1A1A1A' }}>Collective <em style={{ fontStyle: 'italic', color: '#B8922E' }}>Loft</em></span>
+            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: '#9C7A20' }}>Loft</em></span>
           </span>
           <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(184,146,46,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.5312rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#7A7060' }}>Where creatives find each other</span>
+          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#5C5448' }}>Where creatives find each other</span>
         </Link>
       </nav>
 
@@ -195,12 +195,12 @@ export default function SignupPage() {
             </div>
           </div>
 
-                    <label style={{ display:'flex', alignItems:'flex-start', gap:'0.55rem', margin:'0.9rem 0 0.2rem', cursor:'pointer', fontSize:'0.78rem', color:'#7A7060', lineHeight:1.5 }}>
+                    <label style={{ display:'flex', alignItems:'flex-start', gap:'0.55rem', margin:'0.9rem 0 0.2rem', cursor:'pointer', fontSize:'0.78rem', color:'#5C5448', lineHeight:1.5 }}>
             <input
               type="checkbox"
               checked={updatesOptIn}
               onChange={e => setUpdatesOptIn(e.target.checked)}
-              style={{ marginTop:'2px', accentColor:'#8B6914' }}
+              style={{ marginTop:'2px', accentColor:'#866514' }}
             />
             <span>{MARKETING_CONSENT_TEXT}</span>
           </label>

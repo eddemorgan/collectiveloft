@@ -106,7 +106,7 @@ function CompletedCollabCard({ studio, profileId }) {
             width: '32px', height: '32px', borderRadius: '50%', flexShrink: 0,
             background: 'rgba(86,179,156,0.15)', color: 'var(--teal)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontFamily: 'var(--serif)', fontSize: '0.7rem', fontWeight: 700,
+            fontFamily: 'var(--sans)', fontSize: '0.7rem', fontWeight: 700,
           }}>{collabInit}</div>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontFamily: 'var(--sans)', fontSize: '0.82rem', fontWeight: 600, color: 'var(--cream)', marginBottom: '0.2rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -118,7 +118,7 @@ function CompletedCollabCard({ studio, profileId }) {
           </div>
         </div>
         <span style={{
-          fontFamily: 'var(--sans)', fontSize: '0.58rem', fontWeight: 600,
+          fontFamily: 'var(--sans)', fontSize: '0.65rem', fontWeight: 600,
           letterSpacing: '0.08em', textTransform: 'uppercase',
           color: 'var(--gold)', flexShrink: 0,
         }}>✦ Completed</span>
@@ -386,7 +386,7 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
           <div className={styles.epField}>
             <label className={styles.epLabel}>Email updates</label>
             <label style={{ display:'flex', alignItems:'flex-start', gap:'0.55rem', cursor:'pointer', fontSize:'0.82rem', lineHeight:1.5 }}>
-              <input type="checkbox" checked={updates} onChange={e=>setUpdates(e.target.checked)} style={{ marginTop:'3px', accentColor:'#8B6914' }} />
+              <input type="checkbox" checked={updates} onChange={e=>setUpdates(e.target.checked)} style={{ marginTop:'3px', accentColor:'#866514' }} />
               <span>{MARKETING_CONSENT_TEXT}</span>
             </label>
             <div className={styles.epNote}>Optional. Emails about your account and your collaborations arrive either way.</div>
@@ -440,20 +440,20 @@ function BriefModal({ brief, isOwner, onClose, onDelete }) {
       <div style={{background:'var(--bg1)',border:'0.5px solid var(--rule)',borderRadius:'6px',width:'100%',maxWidth:'560px',maxHeight:'85vh',overflowY:'auto',padding:'2rem',position:'relative'}}>
         <button onClick={onClose} style={{position:'absolute',top:'1rem',right:'1rem',background:'none',border:'none',color:'var(--muted)',fontSize:'1rem',cursor:'pointer',lineHeight:1}}>✕</button>
         <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap',marginBottom:'0.75rem'}}>
-          {(brief.disciplines||[]).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.58rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(201,168,76,0.12)',color:'var(--gold)'}}>{d}</span>)}
-          {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.58rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(86,179,156,0.12)',color:'var(--teal)'}}>{brief.compensation}</span>}
-          <span style={{fontFamily:'var(--sans)',fontSize:'0.58rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:brief._isApplied?'rgba(160,120,208,0.15)':'rgba(201,168,76,0.08)',color:brief._isApplied?'#a078d0':'var(--muted)'}}>{brief._isApplied?'Applied':'Active'}</span>
+          {(brief.disciplines||[]).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(201,168,76,0.12)',color:'var(--gold)'}}>{d}</span>)}
+          {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(86,179,156,0.12)',color:'var(--teal)'}}>{brief.compensation}</span>}
+          <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:brief._isApplied?'rgba(160,120,208,0.15)':'rgba(201,168,76,0.08)',color:brief._isApplied?'#a078d0':'var(--muted)'}}>{brief._isApplied?'Applied':'Active'}</span>
         </div>
-        <div style={{fontFamily:'var(--serif)',fontSize:'1.4rem',color:'var(--cream)',marginBottom:'1.25rem',lineHeight:1.3}}>{brief.title}</div>
-        {brief.what_making&&<div style={{marginBottom:'1rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.6rem',letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.35rem'}}>What I'm making</div><div style={{fontFamily:'var(--sans)',fontSize:'0.78rem',color:'var(--cream)',lineHeight:1.7}}>{brief.what_making}</div></div>}
-        {brief.who_needed&&<div style={{marginBottom:'1rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.6rem',letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.35rem'}}>Who I need</div><div style={{fontFamily:'var(--sans)',fontSize:'0.78rem',color:'var(--cream)',lineHeight:1.7}}>{brief.who_needed}</div></div>}
+        <div style={{fontFamily:'var(--serif)',fontSize:'1.4rem',color:'var(--cream)',marginBottom:'1.25rem',lineHeight:1.3, fontWeight: 500}}>{brief.title}</div>
+        {brief.what_making&&<div style={{marginBottom:'1rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.35rem'}}>What I'm making</div><div style={{fontFamily:'var(--sans)',fontSize:'0.78rem',color:'var(--cream)',lineHeight:1.7}}>{brief.what_making}</div></div>}
+        {brief.who_needed&&<div style={{marginBottom:'1rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.35rem'}}>Who I need</div><div style={{fontFamily:'var(--sans)',fontSize:'0.78rem',color:'var(--cream)',lineHeight:1.7}}>{brief.who_needed}</div></div>}
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0.5rem',marginBottom:'1.5rem'}}>
-          {brief.timeline&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.58rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Timeline</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--cream)'}}>{brief.timeline}</div></div>}
-          {brief.location_preference&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.58rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Location</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--cream)'}}>{brief.location_preference}</div></div>}
-          {brief.fee_range&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.58rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Fee</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--gold)'}}>{String(brief.fee_range).trim().startsWith('$') ? '' : '$'}{brief.fee_range}</div></div>}
-          {brief.deadline&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.58rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Deadline</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--cream)'}}>{new Date(brief.deadline).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div></div>}
+          {brief.timeline&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Timeline</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--cream)'}}>{brief.timeline}</div></div>}
+          {brief.location_preference&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Location</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--cream)'}}>{brief.location_preference}</div></div>}
+          {brief.fee_range&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Fee</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--gold)'}}>{String(brief.fee_range).trim().startsWith('$') ? '' : '$'}{brief.fee_range}</div></div>}
+          {brief.deadline&&<div style={{background:'rgba(26,24,20,0.03)',border:'0.5px solid rgba(26,24,20,0.08)',borderRadius:'3px',padding:'0.6rem 0.75rem'}}><div style={{fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'0.2rem'}}>Deadline</div><div style={{fontFamily:'var(--sans)',fontSize:'0.75rem',color:'var(--cream)'}}>{new Date(brief.deadline).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div></div>}
         </div>
-        {isOwner&&!brief._isApplied&&<button onClick={()=>{onDelete(brief.id);onClose()}} style={{background:'none',border:'0.5px solid rgba(194,112,128,0.3)',color:'#c27080',borderRadius:'3px',padding:'0.45rem 1rem',fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.06em',textTransform:'uppercase',cursor:'pointer'}}>✕ Delete this brief</button>}
+        {isOwner&&!brief._isApplied&&<button onClick={()=>{onDelete(brief.id);onClose()}} style={{background:'none',border:'0.5px solid rgba(194,112,128,0.3)',color:'#A04F60',borderRadius:'3px',padding:'0.45rem 1rem',fontFamily:'var(--sans)',fontSize:'0.65rem',letterSpacing:'0.06em',textTransform:'uppercase',cursor:'pointer'}}>✕ Delete this brief</button>}
         {brief._isApplied&&<div style={{background:'rgba(160,120,208,0.08)',border:'0.5px solid rgba(160,120,208,0.2)',borderRadius:'4px',padding:'0.75rem 1rem',fontFamily:'var(--sans)',fontSize:'0.72rem',color:'rgba(160,120,208,0.8)'}}>You applied to this brief. The poster will reach out if they want to move forward.</div>}
       </div>
     </div>
@@ -468,12 +468,12 @@ function ActiveBriefCard({ brief, onDelete, profileSlug }) {
       onMouseLeave={e=>{e.currentTarget.style.background='rgba(26,24,20,0.03)';e.currentTarget.style.borderColor='var(--rule)'}}>
       <button onClick={e=>{e.stopPropagation();if(!confirm('Delete this brief? This cannot be undone.'))return;onDelete(brief.id)}}
         style={{position:'absolute',top:'0.6rem',right:'0.6rem',background:'none',border:'none',color:'rgba(194,112,128,0.5)',cursor:'pointer',fontSize:'0.72rem',lineHeight:1,padding:'2px 4px',borderRadius:'2px',transition:'color 0.15s'}}
-        onMouseEnter={e=>e.currentTarget.style.color='#c27080'}
+        onMouseEnter={e=>e.currentTarget.style.color='#A04F60'}
         onMouseLeave={e=>e.currentTarget.style.color='rgba(194,112,128,0.5)'}>✕</button>
       <div style={{display:'flex',gap:'0.4rem',flexWrap:'wrap',marginBottom:'0.5rem'}}>
-        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold)'}}>{d}</span>)}
-        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{brief.compensation}</span>}
-        <span style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.06)',color:'var(--muted)'}}>Active</span>
+        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold)'}}>{d}</span>)}
+        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{brief.compensation}</span>}
+        <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.06)',color:'var(--muted)'}}>Active</span>
       </div>
       <div style={{fontFamily:'var(--sans)',fontSize:'0.82rem',fontWeight:600,color:'var(--cream)',marginBottom:'0.3rem',paddingRight:'1.5rem'}}>{brief.title}</div>
       {brief.what_making&&<div style={{fontFamily:'var(--sans)',fontSize:'0.7rem',color:'var(--muted)',lineHeight:1.6,display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{brief.what_making}</div>}
@@ -498,10 +498,10 @@ function NegotiationCard({ term, currentUserId }) {
         onMouseEnter={e=>{e.currentTarget.style.background='rgba(26,24,20,0.04)';e.currentTarget.style.borderColor=myTurn?'rgba(201,168,76,0.5)':'rgba(201,168,76,0.2)'}}
         onMouseLeave={e=>{e.currentTarget.style.background='rgba(26,24,20,0.03)';e.currentTarget.style.borderColor=myTurn?'rgba(201,168,76,0.3)':'var(--rule)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'0.5rem'}}>
-          <span style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:myTurn?'rgba(201,168,76,0.15)':'rgba(26,24,20,0.06)',color:myTurn?'var(--gold)':'var(--muted)'}}>
+          <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:myTurn?'rgba(201,168,76,0.15)':'rgba(26,24,20,0.06)',color:myTurn?'var(--gold)':'var(--muted)'}}>
             {myTurn ? 'Your turn to review' : 'Awaiting their review'}
           </span>
-          <span style={{fontFamily:'var(--sans)',fontSize:'0.62rem',color:'var(--muted)'}}>Review terms ↗</span>
+          <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--muted)'}}>Review terms ↗</span>
         </div>
         <div style={{fontFamily:'var(--sans)',fontSize:'0.82rem',fontWeight:600,color:'var(--cream)',marginBottom:'0.25rem'}}>{term.project_title||'Untitled project'}</div>
         <div style={{fontFamily:'var(--sans)',fontSize:'0.7rem',color:'var(--muted)'}}>
@@ -519,9 +519,9 @@ function AppliedBriefCard({ brief, onSelect }) {
       onMouseEnter={e=>{e.currentTarget.style.background='rgba(26,24,20,0.04)';e.currentTarget.style.borderColor='rgba(160,120,208,0.35)'}}
       onMouseLeave={e=>{e.currentTarget.style.background='rgba(26,24,20,0.03)';e.currentTarget.style.borderColor='rgba(160,120,208,0.15)'}}>
       <div style={{display:'flex',gap:'0.4rem',flexWrap:'wrap',marginBottom:'0.5rem'}}>
-        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold)'}}>{d}</span>)}
-        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{brief.compensation}</span>}
-        <span style={{fontFamily:'var(--sans)',fontSize:'0.55rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(160,120,208,0.12)',color:'#a078d0'}}>Applied</span>
+        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold)'}}>{d}</span>)}
+        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{brief.compensation}</span>}
+        <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(160,120,208,0.12)',color:'#7A52B0'}}>Applied</span>
       </div>
       <div style={{fontFamily:'var(--sans)',fontSize:'0.82rem',fontWeight:600,color:'var(--cream)',marginBottom:'0.3rem'}}>{brief.title}</div>
       {brief.what_making&&<div style={{fontFamily:'var(--sans)',fontSize:'0.7rem',color:'var(--muted)',lineHeight:1.6,display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{brief.what_making}</div>}
@@ -566,7 +566,7 @@ function SeekingEditor({ seekingDiscs, seekingSkills, onSave }) {
   return (
     <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
       <div>
-        <div style={{ fontFamily:'var(--sans)', fontSize:'0.62rem', color:'var(--muted)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.6rem' }}>I'm looking to collaborate with</div>
+        <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.6rem' }}>I'm looking to collaborate with</div>
         <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'0.4rem' }}>
           {DISC_OPTS.map(d => (
             <div key={d.id}
@@ -578,7 +578,7 @@ function SeekingEditor({ seekingDiscs, seekingSkills, onSave }) {
                 cursor:'pointer', transition:'all 0.15s', userSelect:'none',
               }}>
               <div style={{ fontSize:'1rem', marginBottom:'0.2rem' }}>{d.icon}</div>
-              <div style={{ fontFamily:'var(--sans)', fontSize:'0.6rem', color: discs.includes(d.label) ? 'var(--gold)' : 'var(--muted)' }}>{d.label}</div>
+              <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color: discs.includes(d.label) ? 'var(--gold)' : 'var(--muted)' }}>{d.label}</div>
             </div>
           ))}
         </div>
@@ -586,7 +586,7 @@ function SeekingEditor({ seekingDiscs, seekingSkills, onSave }) {
 
       {availableSkills.length > 0 && (
         <div>
-          <div style={{ fontFamily:'var(--sans)', fontSize:'0.62rem', color:'var(--muted)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.6rem' }}>Specific skills I need</div>
+          <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.6rem' }}>Specific skills I need</div>
           <div style={{ display:'flex', flexWrap:'wrap', gap:'0.4rem' }}>
             {availableSkills.map(s => (
               <button key={s}
@@ -607,7 +607,7 @@ function SeekingEditor({ seekingDiscs, seekingSkills, onSave }) {
       )}
 
       <button onClick={handleSave} disabled={saving} style={{
-        alignSelf:'flex-start', background:'var(--gold)', color:'var(--ink)',
+        alignSelf:'flex-start', background:'var(--gold-fill)', color:'var(--ink)',
         border:'none', borderRadius:'2px', padding:'0.45rem 1.1rem',
         fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:500,
         letterSpacing:'0.07em', textTransform:'uppercase', cursor:'pointer',
@@ -1062,10 +1062,10 @@ export default function ProfilePage() {
         <Link href="/" className={styles.logo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', textDecoration: 'none', lineHeight: 1 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--serif)', fontSize: '1.6rem', fontWeight: 400, lineHeight: 1, letterSpacing: '0.02em' }}>
             <span style={{ color: '#B8922E' }}>✦</span>
-            <span style={{ color: '#1A1A1A' }}>Collective <em style={{ fontStyle: 'italic', color: '#B8922E' }}>Loft</em></span>
+            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: '#9C7A20' }}>Loft</em></span>
           </span>
           <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(184,146,46,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.5312rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#7A7060' }}>Where creatives find each other</span>
+          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#5C5448' }}>Where creatives find each other</span>
         </Link>
         <div className={styles.navLinks}>
           <Link href="/discover">Discover</Link>
@@ -1151,14 +1151,14 @@ export default function ProfilePage() {
                 {' '}
                 <Editable value={profile.lastname} onSave={v=>saveField('lastname',v)} placeholder="Last name" isOwner={isOwner} editMode={editMode} className={styles.nameLast}/>
                 {profile.founding_member && (
-                  <span title="Founding Member" style={{display:'inline-flex',alignItems:'center',gap:'0.3rem',padding:'3px 10px',borderRadius:'12px',background:'rgba(184,146,46,0.12)',border:'0.5px solid rgba(184,146,46,0.4)',fontFamily:'var(--sans)',fontSize:'0.6rem',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--gold)',whiteSpace:'nowrap'}}>
+                  <span title="Founding Member" style={{display:'inline-flex',alignItems:'center',gap:'0.3rem',padding:'3px 10px',borderRadius:'12px',background:'rgba(184,146,46,0.12)',border:'0.5px solid rgba(184,146,46,0.4)',fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--gold)',whiteSpace:'nowrap'}}>
                     <span style={{fontSize:'0.7rem'}}>✦</span>Founding Member
                   </span>
                 )}
                 {isOwner&&(
                   <Link href="/notifications" style={{position:'relative',display:'inline-flex',alignItems:'center',textDecoration:'none',marginLeft:'0.25rem'}}>
                     <span style={{fontSize:'1rem',color:notifCount>0?'var(--gold)':'var(--muted)',lineHeight:1}}>✉</span>
-                    {notifCount>0&&<span style={{position:'absolute',top:'-6px',right:'-8px',background:'var(--gold)',color:'#0D0D0D',fontSize:'0.48rem',fontWeight:700,fontFamily:'var(--sans)',borderRadius:'10px',padding:'1px 4px',minWidth:'14px',textAlign:'center',lineHeight:'14px'}}>{notifCount>9?'9+':notifCount}</span>}
+                    {notifCount>0&&<span style={{position:'absolute',top:'-6px',right:'-8px',background:'var(--gold-fill)',color:'var(--ink)',fontSize:'0.65rem',fontWeight:700,fontFamily:'var(--sans)',borderRadius:'10px',padding:'1px 4px',minWidth:'14px',textAlign:'center',lineHeight:'14px'}}>{notifCount>9?'9+':notifCount}</span>}
                   </Link>
                 )}
               </div>
@@ -1210,7 +1210,7 @@ export default function ProfilePage() {
             )}
             <div className={styles.metaItem}><span>⊞</span><span>{profile.connections_count||0} collaborators</span></div>
             <div className={styles.metaItem}><span>◎</span><span>{studios.length} collabs completed</span></div>
-            {profile.connect_onboarded && <div className={styles.metaItem} style={{ color: '#2A7A68', fontWeight: 700 }}><span>✓</span><span>Payout ready</span></div>}
+            {profile.connect_onboarded && <div className={styles.metaItem} style={{ color: '#22695A', fontWeight: 700 }}><span>✓</span><span>Payout ready</span></div>}
           </div>
           <div className={styles.profileTags}>
             {profile.availability==='open'&&<span className={`${styles.ptag} ${styles.ptagOpen}`}>Open to collabs</span>}
@@ -1368,7 +1368,7 @@ export default function ProfilePage() {
                                   title={SKILL_LEVEL_LABELS[n]}
                                 />
                               ))}
-                              {rating > 0 && <span style={{ fontSize:'0.52rem', color:'var(--muted)', marginLeft:'0.25rem' }}>{SKILL_LEVEL_LABELS[rating]}</span>}
+                              {rating > 0 && <span style={{ fontSize:'0.65rem', color:'var(--muted)', marginLeft:'0.25rem' }}>{SKILL_LEVEL_LABELS[rating]}</span>}
                             </div>
                           ) : (
                             <div className={styles.skillBarBg}>
@@ -1409,7 +1409,7 @@ export default function ProfilePage() {
             <div className={styles.contentSection}>
               <div className={styles.secLabel}>
                 Community Voice
-                {ratings.length > 0 && <span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.6rem',color:'var(--muted)',letterSpacing:'normal',textTransform:'none'}}>({ratings.length} {ratings.length === 1 ? 'review' : 'reviews'})</span>}
+                {ratings.length > 0 && <span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--muted)',letterSpacing:'normal',textTransform:'none'}}>({ratings.length} {ratings.length === 1 ? 'review' : 'reviews'})</span>}
               </div>
               {ratings.length === 0 ? (
                 <div className={styles.emptyState}>No reviews yet. Completed collabs will appear here.</div>
@@ -1420,7 +1420,7 @@ export default function ProfilePage() {
                 return (
                 <>
                   <div style={{ display:'flex', alignItems:'center', flexWrap:'wrap', gap:'0.4rem', marginBottom:'1.25rem' }}>
-                    <span style={{ fontFamily:'var(--sans)', fontSize:'0.6rem', letterSpacing:'0.12em', textTransform:'uppercase', color:'var(--muted)', marginRight:'0.35rem' }}>Filter</span>
+                    <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.12em', textTransform:'uppercase', color:'var(--muted)', marginRight:'0.35rem' }}>Filter</span>
                     <button onClick={() => setStarFilter([])} style={{
                       fontFamily:'var(--sans)', fontSize:'0.66rem', fontWeight:600, cursor:'pointer',
                       padding:'4px 10px', borderRadius:'3px', transition:'all 0.15s',
@@ -1442,7 +1442,7 @@ export default function ProfilePage() {
                           opacity: c === 0 ? 0.5 : 1,
                         }}>
                           {n}<span style={{ color: active ? 'var(--gold)' : c === 0 ? 'rgba(26,24,20,0.25)' : 'var(--muted)' }}>★</span>
-                          <span style={{ fontSize:'0.56rem', color:'var(--muted)', fontWeight:400 }}>({c})</span>
+                          <span style={{ fontSize:'0.65rem', color:'var(--muted)', fontWeight:400 }}>({c})</span>
                         </button>
                       )
                     })}
@@ -1496,9 +1496,9 @@ export default function ProfilePage() {
                     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'0.75rem'}}>
                       <div className={styles.secLabel} style={{margin:0}}>
                         Active briefs
-                        {activeBriefs.length>0&&<span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.6rem',color:'var(--muted)'}}>({activeBriefs.length})</span>}
+                        {activeBriefs.length>0&&<span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--muted)'}}>({activeBriefs.length})</span>}
                       </div>
-                      <Link href="/briefs?post=true" style={{fontFamily:'var(--sans)',fontSize:'0.62rem',color:'var(--gold)',textDecoration:'none',letterSpacing:'0.04em'}}>+ Post a brief</Link>
+                      <Link href="/briefs?post=true" style={{fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--gold)',textDecoration:'none',letterSpacing:'0.04em'}}>+ Post a brief</Link>
                     </div>
                     {activeBriefs.length===0
                       ?<div className={styles.emptyState}>No active briefs. Post one to find collaborators.</div>
@@ -1509,7 +1509,7 @@ export default function ProfilePage() {
                     <div style={{marginBottom:'2rem'}}>
                       <div className={styles.secLabel} style={{marginBottom:'0.75rem'}}>
                         In negotiation
-                        {negotiations.length>0&&<span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.6rem',color:'var(--muted)'}}>({negotiations.length})</span>}
+                        {negotiations.length>0&&<span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--muted)'}}>({negotiations.length})</span>}
                       </div>
                       {negotiations.length===0
                         ?<div className={styles.emptyState}>No active negotiations.</div>
@@ -1521,7 +1521,7 @@ export default function ProfilePage() {
                     <div>
                       <div className={styles.secLabel} style={{marginBottom:'0.75rem'}}>
                         Applied briefs
-                        {appliedBriefs.length>0&&<span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.6rem',color:'var(--muted)'}}>({appliedBriefs.length})</span>}
+                        {appliedBriefs.length>0&&<span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--muted)'}}>({appliedBriefs.length})</span>}
                       </div>
                       {appliedBriefs.length===0
                         ?<div className={styles.emptyState}>No applications sent yet.</div>

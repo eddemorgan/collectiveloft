@@ -620,10 +620,10 @@ export default function StudioPage() {
         <Link href="/" className={styles.logo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', textDecoration: 'none', lineHeight: 1 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--serif)', fontSize: '1.6rem', fontWeight: 400, lineHeight: 1, letterSpacing: '0.02em' }}>
             <span style={{ color: '#B8922E' }}>✦</span>
-            <span style={{ color: '#1A1A1A' }}>Collective <em style={{ fontStyle: 'italic', color: '#B8922E' }}>Loft</em></span>
+            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: '#9C7A20' }}>Loft</em></span>
           </span>
           <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(184,146,46,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.5312rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#7A7060' }}>Where creatives find each other</span>
+          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#5C5448' }}>Where creatives find each other</span>
         </Link>
         <div className={styles.navLinks}>
           <Link href="/discover">Discover</Link>
@@ -1168,7 +1168,7 @@ export default function StudioPage() {
                         {/* Summary row */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: isMilestoneBased ? '0.9rem' : '0.4rem', paddingBottom: '0.7rem', borderBottom: '0.5px solid rgba(26,24,20,0.08)' }}>
                           <span style={{ fontFamily: 'var(--sans)', fontSize: '0.72rem', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--muted)' }}>Agreed fee</span>
-                          <span style={{ fontFamily: 'var(--serif)', fontSize: '1.15rem', color: 'var(--gold)', fontWeight: 600 }}>{fmt(fee)}</span>
+                          <span style={{ fontFamily: 'var(--sans)', fontSize: '1.15rem', color: 'var(--gold)', fontWeight: 600 }}>{fmt(fee)}</span>
                         </div>
                         {Number(studio.amount_paid) > 0 && !fullyPaid && (
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--sans)', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.6rem' }}>
@@ -1177,7 +1177,7 @@ export default function StudioPage() {
                         )}
 
                         {fullyPaid ? (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#2A7A68', fontFamily: 'var(--sans)', fontSize: '0.85rem', fontWeight: 700, padding: '0.3rem 0' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#22695A', fontFamily: 'var(--sans)', fontSize: '0.85rem', fontWeight: 700, padding: '0.3rem 0' }}>
                             <span>✓</span><span>Paid in full — {fmt(studio.amount_paid || fee)} sent to {recipientName}.</span>
                           </div>
                         ) : isMilestoneBased ? (
@@ -1193,7 +1193,7 @@ export default function StudioPage() {
                                     <div style={{ fontFamily: 'var(--sans)', fontSize: '0.7rem', color: 'var(--muted)' }}>{m.pct}% · {fmt(amt)}</div>
                                   </div>
                                   {paid ? (
-                                    <span style={{ color: '#2A7A68', fontFamily: 'var(--sans)', fontSize: '0.74rem', fontWeight: 700, whiteSpace: 'nowrap' }}>✓ Paid</span>
+                                    <span style={{ color: '#22695A', fontFamily: 'var(--sans)', fontSize: '0.74rem', fontWeight: 700, whiteSpace: 'nowrap' }}>✓ Paid</span>
                                   ) : (
                                     <button
                                       onClick={() => payCollaborator(i, false)}
@@ -1256,11 +1256,11 @@ export default function StudioPage() {
                             position:'absolute', top:'0.4rem', right:'0.4rem',
                             background:'rgba(194,112,128,0.15)',
                             border:'0.5px solid rgba(194,112,128,0.3)',
-                            color:'#c27080',
+                            color:'#A04F60',
                             borderRadius:'50%',
                             width:'20px', height:'20px',
                             display:'flex', alignItems:'center', justifyContent:'center',
-                            fontSize:'0.6rem', cursor:'pointer',
+                            fontSize:'0.65rem', cursor:'pointer',
                             transition:'all 0.15s',
                           }}
                           onMouseEnter={e => { e.currentTarget.style.background='rgba(194,112,128,0.35)'; e.currentTarget.style.borderColor='#c27080' }}

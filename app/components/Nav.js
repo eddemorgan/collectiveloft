@@ -69,7 +69,7 @@ export default function Nav() {
       justifyContent: 'space-between',
       padding: '0.85rem 2rem',
       borderBottom: '0.5px solid var(--rule)',
-      background: 'rgba(240,236,227,0.95)',
+      background: 'rgba(246,243,236,0.95)',
       backdropFilter: 'blur(12px)',
       position: 'sticky',
       top: 0,
@@ -93,8 +93,8 @@ export default function Nav() {
           letterSpacing: '0.02em',
         }}>
           <span style={{ color: '#B8922E' }}>✦</span>
-          <span style={{ color: '#1A1A1A' }}>
-            Collective <em style={{ fontStyle: 'italic', color: '#B8922E' }}>Loft</em>
+          <span style={{ color: '#1A1814' }}>
+            Collective <em style={{ fontStyle: 'italic', color: '#9C7A20' }}>Loft</em>
           </span>
         </span>
         <span style={{
@@ -105,11 +105,11 @@ export default function Nav() {
         }} />
         <span style={{
           fontFamily: 'var(--sans)',
-          fontSize: '0.5312rem',
+          fontSize: '0.65rem',
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
           lineHeight: 1,
-          color: '#7A7060',
+          color: '#5C5448',
         }}>
           Where creatives find each other
         </span>
@@ -146,9 +146,9 @@ export default function Nav() {
                 position: 'absolute',
                 top: '-6px',
                 right: '-8px',
-                background: 'var(--gold)',
-                color: 'var(--bg0)',
-                fontSize: '0.5rem',
+                background: 'var(--gold-fill)',
+                color: 'var(--ink)',
+                fontSize: '0.65rem',
                 fontWeight: 700,
                 fontFamily: 'var(--sans)',
                 borderRadius: '10px',

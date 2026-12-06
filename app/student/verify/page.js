@@ -93,10 +93,10 @@ export default function StudentVerifyPage() {
         <Link href="/" className={styles.logo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', textDecoration: 'none', lineHeight: 1 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--serif)', fontSize: '1.6rem', fontWeight: 400, lineHeight: 1, letterSpacing: '0.02em' }}>
             <span style={{ color: '#B8922E' }}>✦</span>
-            <span style={{ color: '#1A1A1A' }}>Collective <em style={{ fontStyle: 'italic', color: '#B8922E' }}>Loft</em></span>
+            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: '#9C7A20' }}>Loft</em></span>
           </span>
           <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(184,146,46,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.5312rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#7A7060' }}>Where creatives find each other</span>
+          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: '#5C5448' }}>Where creatives find each other</span>
         </Link>
       </nav>
 
@@ -110,7 +110,7 @@ export default function StudentVerifyPage() {
 
           {error && <div className={styles.errorBox}>{error}</div>}
           {notice && !error && (
-            <div style={{ fontSize: '0.8rem', color: '#5a7d5a', marginBottom: '0.75rem' }}>{notice}</div>
+            <div style={{ fontSize: '0.8rem', color: '#4A6B4A', marginBottom: '0.75rem' }}>{notice}</div>
           )}
 
           <div className={styles.fields}>

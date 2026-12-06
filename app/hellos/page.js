@@ -60,9 +60,9 @@ function Avatar({ p, size = 40 }) {
   )
 }
 
-const eyebrow = { fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--gold)', opacity:0.75, marginBottom:'0.4rem' }
+const eyebrow = { fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--gold)', marginBottom:'0.4rem' }
 const smallBtn = { fontFamily:'var(--sans)', fontSize:'0.66rem', letterSpacing:'0.06em', textTransform:'uppercase', color:'var(--muted)', background:'none', border:'0.5px solid rgba(26,24,20,0.15)', borderRadius:'3px', padding:'0.45rem 0.9rem', cursor:'pointer', textDecoration:'none', whiteSpace:'nowrap' }
-const goldBtn = { ...smallBtn, color:'var(--bg0)', background:'var(--gold)', border:'0.5px solid var(--gold)' }
+const goldBtn = { ...smallBtn, color:'var(--ink)', background:'var(--gold-fill)', border:'0.5px solid var(--gold-fill)' }
 
 function HellosInner() {
   const router = useRouter()
@@ -230,7 +230,7 @@ function HellosInner() {
         ) : !withId ? (
           convos.length === 0 ? (
             <div style={{ textAlign:'center', padding:'4rem 2rem', background:'var(--bg1)', border:'0.5px solid rgba(26,24,20,0.06)', borderRadius:'6px' }}>
-              <div style={{ fontFamily:'var(--serif)', fontSize:'1.1rem', color:'var(--cream)', marginBottom:'0.4rem' }}>No hellos yet.</div>
+              <div style={{ fontFamily:'var(--sans)', fontSize:'1.1rem', color:'var(--cream)', marginBottom:'0.4rem', fontWeight: 500}}>No hellos yet.</div>
               <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--muted)', lineHeight:1.65, marginBottom:'1.25rem' }}>
                 Find someone whose work you like and say hello. It costs nothing.
               </div>
@@ -249,14 +249,14 @@ function HellosInner() {
                     <div style={{ display:'flex', alignItems:'center', gap:'0.5rem' }}>
                       <span style={{ fontFamily:'var(--sans)', fontSize:'0.8rem', fontWeight:600, color:'var(--cream)' }}>{fullName(c.person)}</span>
                       {c.unread > 0 && (
-                        <span style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', fontWeight:700, color:'var(--gold)', background:'rgba(201,168,76,0.15)', padding:'1px 6px', borderRadius:'2px' }}>{c.unread} new</span>
+                        <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:700, color:'var(--gold)', background:'rgba(201,168,76,0.15)', padding:'1px 6px', borderRadius:'2px' }}>{c.unread} new</span>
                       )}
                     </div>
                     <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--muted)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>
                       {c.last.sender_id === me?.id ? 'You: ' : ''}{c.last.body}
                     </div>
                   </div>
-                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.62rem', color:'var(--muted)', flexShrink:0 }}>{timeAgo(c.last.created_at)}</span>
+                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)', flexShrink:0 }}>{timeAgo(c.last.created_at)}</span>
                 </div>
               </Link>
             ))
@@ -299,7 +299,7 @@ function HellosInner() {
                       border:'0.5px solid rgba(26,24,20,0.08)', borderRadius:'6px', padding:'0.7rem 0.9rem',
                       whiteSpace:'pre-wrap', wordBreak:'break-word',
                     }}>{h.body}</div>
-                    <div style={{ fontFamily:'var(--sans)', fontSize:'0.6rem', color:'var(--muted)', marginTop:'0.2rem', textAlign: mine ? 'right' : 'left' }}>{timeAgo(h.created_at)}</div>
+                    <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)', marginTop:'0.2rem', textAlign: mine ? 'right' : 'left' }}>{timeAgo(h.created_at)}</div>
                   </div>
                 )
               })}
@@ -318,12 +318,12 @@ function HellosInner() {
                   style={{ width:'100%', boxSizing:'border-box', fontFamily:'var(--sans)', fontSize:'0.8rem', lineHeight:1.55, color:'var(--cream)', background:'var(--bg1)', border:'0.5px solid rgba(26,24,20,0.15)', borderRadius:'4px', padding:'0.75rem', resize:'vertical' }}
                 />
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'1rem', marginTop:'0.5rem' }}>
-                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.62rem', color:'var(--muted)' }}>{draft.length}/{MAX_LEN}</span>
+                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)' }}>{draft.length}/{MAX_LEN}</span>
                   <button type="submit" disabled={!draft.trim() || sending} style={{ ...goldBtn, opacity: (!draft.trim() || sending) ? 0.5 : 1 }}>
                     {sending ? 'Sending…' : thread.length ? 'Send' : 'Say hello'}
                   </button>
                 </div>
-                {error && <div style={{ fontFamily:'var(--sans)', fontSize:'0.7rem', color:'#c27080', marginTop:'0.6rem', lineHeight:1.5 }}>{error}</div>}
+                {error && <div style={{ fontFamily:'var(--sans)', fontSize:'0.7rem', color:'#A04F60', marginTop:'0.6rem', lineHeight:1.5 }}>{error}</div>}
               </form>
             )}
           </>

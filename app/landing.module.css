@@ -1,17 +1,17 @@
 .page { background: var(--bg0); color: var(--cream); font-family: var(--sans); min-height: 100vh; }
 
-.nav { zoom: 0.9; position: sticky; top: 0; z-index: 50; background: rgba(240,236,227,0.82); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--rule); }
+.nav { zoom: 0.9; position: sticky; top: 0; z-index: 50; background: rgba(246,243,236,0.82); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--rule); }
 .navInner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: baseline; gap: 11px; text-decoration: none; }
 .mark { color: var(--gold); font-size: 1.3125rem; line-height: 1; transform: translateY(2px); }
 .wm { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em; color: var(--cream); display: block; }
 .wm em { font-style: italic; color: var(--gold); }
-.tag { font-size: 0.5625rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 3px; display: block; }
+.tag { font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 3px; display: block; }
 .navRight { display: flex; align-items: center; gap: 24px; }
 .signin { font-size: 0.875rem; color: var(--cream); font-weight: 500; text-decoration: none; }
 .signin:hover { color: var(--gold); }
-.join { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; background: var(--gold); color: var(--bg0); padding: 11px 22px; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
-.join:hover { background: var(--gold2); }
+.join { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; background: var(--gold-fill); color: var(--ink); padding: 11px 22px; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
+.join:hover { background: var(--gold-fill-hover); }
 .burger { display: flex; flex-direction: column; gap: 4px; cursor: pointer; padding: 8px; background: none; border: none; }
 .burger span { width: 22px; height: 1.5px; background: var(--cream); transition: 0.25s; display: block; }
 .burgerOpen span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
@@ -21,12 +21,12 @@
 .menu { position: fixed; top: 72px; right: 0; width: 340px; max-width: 90vw; height: calc(100vh - 72px); background: var(--bg); border-left: 0.5px solid var(--rule); transform: translateX(105%); transition: transform 0.32s cubic-bezier(0.4,0,0.2,1); z-index: 49; box-shadow: -10px 0 50px rgba(26,24,20,0.07); overflow-y: auto; }
 .menuOpen { transform: translateX(0); }
 .menuSec { padding: 26px 30px; border-bottom: 0.5px solid var(--rule); }
-.menuLabel { font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 15px; }
+.menuLabel { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 15px; }
 .menu a { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; padding: 8px 0; color: var(--cream); text-decoration: none; transition: color 0.15s; }
 .menu a:hover { color: var(--gold); }
 .mSub { display: block; font-family: var(--sans); font-size: 0.75rem; font-weight: 400; color: var(--muted); margin-top: 1px; line-height: 1.4; }
-.menuJoin { display: block; text-align: center; font-family: var(--sans) !important; font-size: 0.875rem !important; font-weight: 600 !important; background: var(--gold); color: var(--bg0) !important; padding: 14px !important; border-radius: 3px; }
-.menuJoin:hover { background: var(--gold2); color: var(--bg0) !important; }
+.menuJoin { display: block; text-align: center; font-family: var(--sans) !important; font-size: 0.875rem !important; font-weight: 600 !important; background: var(--gold-fill); color: var(--ink) !important; padding: 14px !important; border-radius: 3px; }
+.menuJoin:hover { background: var(--gold-fill-hover); color: var(--ink) !important; }
 .menuSi { display: block; padding: 10px 0 18px; font-size: 0.875rem !important; font-family: var(--sans) !important; font-weight: 400 !important; color: var(--muted) !important; }
 .scrim { position: fixed; inset: 72px 0 0 0; background: rgba(26,24,20,0.22); opacity: 0; pointer-events: none; transition: opacity 0.32s; z-index: 48; }
 .scrimOpen { opacity: 1; pointer-events: auto; }
@@ -40,8 +40,8 @@
 .heroSub { max-width: 640px; margin: 0 auto 40px; font-size: clamp(15px,2vw,18.5px); line-height: 1.75; color: var(--muted); font-weight: 400; }
 .heroSub .k { color: var(--cream); font-weight: 500; }
 .heroCta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 58px; }
-.btnPrimary { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.01em; background: var(--gold); color: var(--bg0); padding: 16px 34px; border-radius: 3px; text-decoration: none; transition: 0.2s; }
-.btnPrimary:hover { background: var(--gold2); transform: translateY(-1px); }
+.btnPrimary { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.01em; background: var(--gold-fill); color: var(--ink); padding: 16px 34px; border-radius: 3px; text-decoration: none; transition: 0.2s; }
+.btnPrimary:hover { background: var(--gold-fill-hover); transform: translateY(-1px); }
 .btnGhost { font-size: 0.9375rem; font-weight: 500; color: var(--cream); padding: 16px 30px; border: 0.5px solid var(--rule); border-radius: 3px; text-decoration: none; transition: 0.2s; }
 .btnGhost:hover { border-color: var(--gold); color: var(--gold); }
 /* Answers the question a photographer or singer asks on arrival: is this
@@ -60,7 +60,7 @@
 .beatSub { max-width: 540px; margin: 14px auto 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
 .beatGrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; }
 .card { background: var(--bg0); border: 0.5px solid var(--rule); border-radius: 4px; padding: 34px 30px; text-align: left; }
-.cardN { font-family: var(--serif); font-size: 0.9375rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 18px; }
+.cardN { font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 18px; }
 .cardT { font-family: var(--serif); font-size: 1.5625rem; font-weight: 600; margin-bottom: 9px; line-height: 1.15; }
 .cardD { font-size: 0.9062rem; color: var(--muted); line-height: 1.65; }
 .cardD b { color: var(--cream); font-weight: 600; }
@@ -82,7 +82,7 @@
 .footInner { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
 .footTop { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 34px; padding-bottom: 36px; border-bottom: 0.5px solid var(--rule); }
 .footLinks { display: flex; gap: 52px; flex-wrap: wrap; }
-.fcolL { font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.fcolL { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
 .fcol a { display: block; font-size: 0.875rem; color: var(--muted); padding: 5px 0; text-decoration: none; }
 .fcol a:hover { color: var(--cream); }
 .footBot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 28px; }

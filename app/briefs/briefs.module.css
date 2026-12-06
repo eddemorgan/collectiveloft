@@ -3,7 +3,7 @@
   display: flex; align-items: center; justify-content: space-between;
   padding: 0.85rem 2rem;
   border-bottom: 0.5px solid var(--rule);
-  background: rgba(240,236,227,0.95);
+  background: rgba(246,243,236,0.95);
   backdrop-filter: blur(12px);
   position: sticky; top: 0; z-index: 100;
 }
@@ -11,19 +11,19 @@
 .logo span { color: var(--gold); }
 .navLinks {
   display: flex; align-items: center; gap: 1.5rem;
-  font-size: 0.68rem; font-weight: 300; letter-spacing: 0.07em; text-transform: uppercase;
+  font-size: 0.68rem; font-weight: 400; letter-spacing: 0.07em; text-transform: uppercase;
   color: var(--muted);
 }
 .navLinks a { color: inherit; text-decoration: none; transition: color 0.15s; }
 .navLinks a:hover { color: var(--cream); }
 .active { color: var(--gold) !important; }
 .btnJoin {
-  background: var(--gold); color: var(--bg0); border: none;
+  background: var(--gold-fill); color: var(--ink); border: none;
   padding: 0.38rem 0.9rem; font-family: var(--sans);
-  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.08em;
+  font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em;
   text-transform: uppercase; border-radius: 2px; cursor: pointer;
 }
-.btnJoin:hover { background: var(--gold2); }
+.btnJoin:hover { background: var(--gold-fill-hover); }
 
 /* ── Page header ── */
 .pageHdr {
@@ -34,18 +34,18 @@
 .hdrLeft { display: flex; align-items: center; gap: 0.85rem; }
 .hdrTitle { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--cream); }
 .hdrCount {
-  font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
   border: 0.5px solid var(--rule);
   color: var(--muted); padding: 0.15rem 0.55rem; border-radius: 2px;
 }
 .btnPost {
-  background: var(--gold); color: var(--bg0); border: none;
+  background: var(--gold-fill); color: var(--ink); border: none;
   padding: 0.5rem 1.1rem; font-family: var(--sans);
   font-size: 0.68rem; font-weight: 500; letter-spacing: 0.07em;
   text-transform: uppercase; border-radius: 2px; cursor: pointer;
   transition: background 0.15s;
 }
-.btnPost:hover { background: var(--gold2); }
+.btnPost:hover { background: var(--gold-fill-hover); }
 
 /* ── Filter tabs ── */
 .filterTabs {
@@ -54,7 +54,7 @@
   overflow-x: auto;
 }
 .ftab {
-  font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase;
+  font-size: 0.65rem; letter-spacing: 0.07em; text-transform: uppercase;
   color: var(--muted); padding: 0.65rem 0.85rem;
   border-bottom: 2px solid transparent;
   cursor: pointer; transition: all 0.15s; font-family: var(--sans);
@@ -90,22 +90,22 @@
   padding-left: calc(1.25rem - 2px);
 }
 .biTags { display: flex; gap: 0.28rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
-.biTitle { font-family: var(--serif); font-size: 0.9rem; color: var(--cream); margin-bottom: 0.4rem; line-height: 1.3; }
+.biTitle { font-family: var(--sans); font-size: 0.9rem; color: var(--cream); margin-bottom: 0.4rem; line-height: 1.3; font-weight: 500;}
 .biExcerpt {
   font-size: 0.68rem; color: var(--muted); line-height: 1.55;
-  font-weight: 300; margin-bottom: 0.5rem;
+  font-weight: 400; margin-bottom: 0.5rem;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.biFooter { display: flex; justify-content: space-between; align-items: center; font-size: 0.6rem; color: var(--muted); }
+.biFooter { display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: var(--muted); }
 .biPoster { display: flex; align-items: center; gap: 0.35rem; }
 .biAv {
   width: 18px; height: 18px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.48rem; font-weight: 500;
+  font-size: 0.65rem; font-weight: 500;
 }
 
 /* Discipline tags */
-.dtag { font-size: 0.54rem; padding: 0.1rem 0.42rem; border-radius: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
+.dtag { font-size: 0.65rem; padding: 0.1rem 0.42rem; border-radius: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
 .dtV { background: rgba(139,105,20,0.08);  border: 0.5px solid rgba(139,105,20,0.25);  color: var(--gold); }
 .dtM { background: rgba(42,122,104,0.08);  border: 0.5px solid rgba(42,122,104,0.25);  color: var(--teal); }
 .dtW { background: rgba(120,80,160,0.08);  border: 0.5px solid rgba(120,80,160,0.25);  color: #7850a0; }
@@ -121,7 +121,7 @@
 .avPurp  { background: rgba(120,80,160,0.15);  color: #7850a0; }
 .avBlue  { background: rgba(60,100,160,0.15);  color: #3c64a0; }
 .avRose  { background: rgba(160,80,90,0.15);   color: #a0505a; }
-.avGreen { background: rgba(80,140,80,0.15);   color: #508c50; }
+.avGreen { background: rgba(80,140,80,0.15);   color: #376F37; }
 
 /* ── Detail panel ── */
 .detailPanel { overflow-y: auto; display: flex; flex-direction: column; background: var(--bg); }
@@ -131,13 +131,13 @@
 .detailTitle { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--cream); line-height: 1.25; margin-bottom: 1rem; }
 .detailActionRow { display: flex; gap: 0.5rem; }
 .btnApply {
-  background: var(--gold); color: var(--bg0); border: none;
+  background: var(--gold-fill); color: var(--ink); border: none;
   padding: 0.6rem 1.5rem; font-family: var(--sans);
   font-size: 0.72rem; font-weight: 500; letter-spacing: 0.07em;
   text-transform: uppercase; border-radius: 2px; cursor: pointer;
   transition: background 0.15s; flex: 1;
 }
-.btnApply:hover { background: var(--gold2); }
+.btnApply:hover { background: var(--gold-fill-hover); }
 .btnSave {
   background: transparent; color: var(--muted);
   border: 0.5px solid var(--rule);
@@ -158,17 +158,17 @@
 .posterAv {
   width: 38px; height: 38px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-size: 0.9rem; font-weight: 700; flex-shrink: 0;
+  font-family: var(--sans); font-size: 0.9rem; font-weight: 700; flex-shrink: 0;
 }
 .posterName { font-size: 0.8rem; font-weight: 500; margin-bottom: 0.1rem; }
-.posterRole { font-size: 0.62rem; color: var(--muted); font-weight: 300; }
-.posterRating { margin-left: auto; text-align: right; font-size: 0.62rem; color: var(--muted); }
+.posterRole { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
+.posterRating { margin-left: auto; text-align: right; font-size: 0.65rem; color: var(--muted); }
 .stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.05rem; }
 
 /* Detail sections */
 .dsec { margin-bottom: 1.25rem; }
-.dsecLabel { font-size: 0.54rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.55rem; }
-.dsecText { font-size: 0.82rem; color: var(--cream); line-height: 1.72; font-weight: 300; }
+.dsecLabel { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.55rem; }
+.dsecText { font-size: 0.82rem; color: var(--cream); line-height: 1.72; font-weight: 400; }
 
 /* Specs grid */
 .specsGrid { display: flex; flex-direction: column; gap: 0; }
@@ -178,7 +178,7 @@
   border-bottom: 0.5px solid var(--rule);
 }
 .specRow:last-child { border-bottom: none; }
-.specK { font-size: 0.65rem; color: var(--muted); font-weight: 300; }
+.specK { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
 .specV { font-size: 0.65rem; color: var(--cream); }
 .gold { color: var(--gold) !important; }
 .teal { color: var(--teal) !important; }
@@ -190,9 +190,9 @@
   gap: 0.75rem; text-align: center; padding: 3rem;
 }
 .deIcon { font-size: 2rem; color: var(--muted); }
-.deTitle { font-family: var(--serif); font-size: 1rem; color: var(--muted); }
-.deSub { font-size: 0.72rem; color: var(--muted); font-weight: 300; max-width: 280px; line-height: 1.65; }
-.emptyState { padding: 3rem; text-align: center; color: var(--muted); font-size: 0.78rem; font-weight: 300; }
+.deTitle { font-family: var(--sans); font-size: 1rem; color: var(--muted); font-weight: 500;}
+.deSub { font-size: 0.72rem; color: var(--muted); font-weight: 400; max-width: 280px; line-height: 1.65; }
+.emptyState { padding: 3rem; text-align: center; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
 
 /* ── Post brief modal ── */
 .modalOverlay {
@@ -211,9 +211,9 @@
   position: sticky; top: 0; background: var(--bg1); z-index: 10;
   display: flex; align-items: flex-start; justify-content: space-between;
 }
-.modalEy { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0.8; margin-bottom: 0.3rem; }
-.modalTitle { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; color: var(--cream); margin-bottom: 0.15rem; }
-.modalSub { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+.modalEy { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.modalTitle { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--cream); margin-bottom: 0.15rem; }
+.modalSub { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
 .modalClose {
   background: transparent; border: 0.5px solid var(--rule);
   color: var(--muted); width: 28px; height: 28px;
@@ -230,14 +230,14 @@
   position: sticky; bottom: 0; background: var(--bg1);
 }
 .msecLabel {
-  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--gold); opacity: 0.75;
+  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold);
   display: flex; align-items: center; gap: 0.6rem;
 }
 .msecLabel::after { content: ''; flex: 1; height: 0.5px; background: rgba(139,105,20,0.18); }
 .mfield { display: flex; flex-direction: column; gap: 0.35rem; }
 .mfield label { font-size: 0.72rem; color: var(--cream); }
-.hint { font-size: 0.62rem; color: var(--muted); font-weight: 300; }
+.hint { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
 .mfield input, .mfield textarea, .mfield select {
   background: var(--bg); border: 0.5px solid var(--rule);
   border-radius: 3px; padding: 0.6rem 0.75rem;
@@ -257,7 +257,7 @@
 .mdopt:hover { border-color: rgba(26,24,20,0.2); }
 .mdopt.on { border-color: var(--gold); background: rgba(139,105,20,0.07); }
 .mdoptIcon { font-size: 1rem; margin-bottom: 0.25rem; }
-.mdoptName { font-size: 0.58rem; color: var(--muted); }
+.mdoptName { font-size: 0.65rem; color: var(--muted); }
 .mdopt.on .mdoptName { color: var(--gold); }
 .compTypeOpts { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.4rem; }
 .ctopt {
@@ -269,15 +269,15 @@
 .ctopt.on { border-color: var(--gold); background: rgba(139,105,20,0.07); }
 .ctoptTitle { font-size: 0.7rem; font-weight: 500; color: var(--muted); margin-bottom: 0.15rem; }
 .ctopt.on .ctoptTitle { color: var(--gold); }
-.ctoptDesc { font-size: 0.6rem; color: var(--muted); font-weight: 300; line-height: 1.4; }
+.ctoptDesc { font-size: 0.65rem; color: var(--muted); font-weight: 400; line-height: 1.4; }
 .btnSubmitBrief {
-  background: var(--gold); color: var(--bg0); border: none;
+  background: var(--gold-fill); color: var(--ink); border: none;
   padding: 0.65rem 1.75rem; font-family: var(--sans);
   font-size: 0.75rem; font-weight: 500; letter-spacing: 0.07em;
   text-transform: uppercase; border-radius: 2px; cursor: pointer;
   transition: background 0.15s;
 }
-.btnSubmitBrief:hover { background: var(--gold2); }
+.btnSubmitBrief:hover { background: var(--gold-fill-hover); }
 .btnSubmitBrief:disabled { opacity: 0.6; cursor: not-allowed; }
 .btnCancelBrief {
   background: transparent; color: var(--muted);
@@ -297,8 +297,8 @@
   background: var(--bg1); border: 0.5px solid rgba(139,105,20,0.28);
   border-radius: 6px; width: 100%; max-width: 520px; padding: 1.75rem;
 }
-.applyTitle { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: var(--cream); margin-bottom: 0.35rem; }
-.applySub { font-size: 0.78rem; color: var(--muted); font-weight: 300; margin-bottom: 1.25rem; line-height: 1.6; }
+.applyTitle { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--cream); margin-bottom: 0.35rem; }
+.applySub { font-size: 0.78rem; color: var(--muted); font-weight: 400; margin-bottom: 1.25rem; line-height: 1.6; }
 .applyBriefRef {
   background: rgba(139,105,20,0.05); border: 0.5px solid rgba(139,105,20,0.18);
   border-radius: 3px; padding: 0.7rem 0.85rem; margin-bottom: 1.25rem;

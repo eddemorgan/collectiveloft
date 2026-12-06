@@ -426,7 +426,7 @@ function BriefsInner() {
                                   ) : <span style={{ fontFamily:'var(--sans)', fontSize:'0.78rem', fontWeight:600, color:'var(--cream)' }}>Anonymous</span>}
                                   {a?.headline && <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)', marginTop:'1px' }}>{a.headline}</div>}
                                 </div>
-                                <span style={{ fontFamily:'var(--sans)', fontSize:'0.6rem', color:'var(--muted)' }}>{new Date(app.created_at).toLocaleDateString('en-US', { month:'short', day:'numeric' })}</span>
+                                <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)' }}>{new Date(app.created_at).toLocaleDateString('en-US', { month:'short', day:'numeric' })}</span>
                               </div>
                               {app.message && (
                                 <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--cream)', lineHeight:1.65, marginBottom:'0.65rem', borderLeft:'2px solid var(--rule)', paddingLeft:'0.65rem' }}>
@@ -442,7 +442,7 @@ function BriefsInner() {
                                 </a>
                               )}
                               <button onClick={() => acceptApplicant(app)} disabled={acceptingId === app.id || termsSent}
-                                style={{ background:'var(--gold)', color:'#0D0D0D', border:'none', borderRadius:'3px', padding:'0.4rem 0.9rem', fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:600, letterSpacing:'0.06em', textTransform:'uppercase', cursor: termsSent ? 'not-allowed' : 'pointer', opacity: acceptingId === app.id || termsSent ? 0.4 : 1 }}>
+                                style={{ background:'var(--gold-fill)', color:'var(--ink)', border:'none', borderRadius:'3px', padding:'0.4rem 0.9rem', fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:600, letterSpacing:'0.06em', textTransform:'uppercase', cursor: termsSent ? 'not-allowed' : 'pointer', opacity: acceptingId === app.id || termsSent ? 0.4 : 1 }}>
                                 {acceptingId === app.id ? 'Opening terms…' : termsSent ? 'Terms in progress' : 'Accept & set terms ↗'}
                               </button>
                             </div>
@@ -549,10 +549,10 @@ function BriefsInner() {
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'1rem', padding:'0.7rem 0.9rem', background:'rgba(184,146,46,0.06)', border:'0.5px solid rgba(184,146,46,0.25)', borderRadius:'4px', marginBottom:'0.7rem' }}>
                   <span style={{ fontFamily:'var(--sans)', fontSize:'0.8rem', color:'var(--cream)', lineHeight:1.4 }}>This brief requires a work sample with your application</span>
                   <span style={{ display:'inline-flex', alignItems:'center', gap:'0.35rem', flexShrink:0 }}>
-                    <span style={{ position:'relative', width:'42px', height:'24px', borderRadius:'12px', background:'var(--gold)', opacity:0.6 }}>
+                    <span style={{ position:'relative', width:'42px', height:'24px', borderRadius:'12px', background:'var(--gold-fill)', opacity:0.6 }}>
                       <span style={{ position:'absolute', top:'2px', left:'20px', width:'20px', height:'20px', borderRadius:'50%', background:'#fff' }} />
                     </span>
-                    <span style={{ fontFamily:'var(--sans)', fontSize:'0.62rem', color:'var(--muted)' }}>🔒</span>
+                    <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)' }}>🔒</span>
                   </span>
                 </div>
                 <label>Attach a work sample</label>

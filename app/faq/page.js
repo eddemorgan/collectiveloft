@@ -154,16 +154,17 @@ export default function FAQPage() {
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-          --bg0: #F0ECE3;
-          --bg1: #E8E3D9;
-          --bg2: #DDD8CE;
+          /* Same palette as app/globals.css (R5.6); names kept local to this page. */
+          --bg0: #FFFFFF;
+          --bg1: #F6F3EC;
+          --bg2: #F0ECE3;
           --cream: #1A1814;
-          --gold: #8B6914;
-          --gold2: #A07C1A;
-          --teal: #2A7A68;
-          --muted: rgba(26,24,20,0.55);
+          --gold: #866514;
+          --gold2: #9C7A20;
+          --teal: #22695A;
+          --muted: #57503F;
           --faint: rgba(26,24,20,0.1);
-          --serif: 'Cormorant Garamond', Georgia, serif;
+          --serif: 'EB Garamond', Georgia, serif;
           --sans: 'DM Sans', system-ui, sans-serif;
         }
 
@@ -197,7 +198,7 @@ export default function FAQPage() {
           justify-content: space-between;
           padding: 1.25rem 3rem;
           border-bottom: 0.5px solid var(--faint);
-          background: rgba(240,236,227,0.92);
+          background: rgba(246,243,236,0.92);
           backdrop-filter: blur(12px);
         }
 
@@ -207,8 +208,8 @@ export default function FAQPage() {
           font-weight: 500;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: var(--bg0);
-          background: var(--gold);
+          color: var(--ink);
+          background: var(--gold-fill);
           border: none;
           padding: 0.55rem 1.25rem;
           border-radius: 2px;
@@ -216,7 +217,7 @@ export default function FAQPage() {
           text-decoration: none;
           transition: background 0.2s;
         }
-        .nav-cta:hover { background: var(--gold2); }
+        .nav-cta:hover { background: var(--gold-fill-hover); }
 
         .faq-hero {
           padding: 11rem 2rem 4rem;
@@ -242,7 +243,6 @@ export default function FAQPage() {
           letter-spacing: 0.18em; /* was 0.22em */
           text-transform: uppercase;
           color: var(--gold);
-          opacity: 0.8;
           margin-bottom: 1.5rem;
           position: relative;
         }
@@ -250,7 +250,7 @@ export default function FAQPage() {
         .faq-hero h1 {
           font-family: var(--serif);
           font-size: clamp(2.5rem, 6vw, 4.5rem);
-          font-weight: 300;
+          font-weight: 400;
           line-height: 1.1;
           color: var(--cream);
           margin-bottom: 1rem;
@@ -285,7 +285,6 @@ export default function FAQPage() {
           letter-spacing: 0.2em;
           text-transform: uppercase;
           color: var(--gold);
-          opacity: 0.75;
           padding-bottom: 1rem;
           margin-bottom: 0.5rem;
           border-bottom: 0.5px solid var(--faint);
@@ -333,7 +332,7 @@ export default function FAQPage() {
         .faq-cta h2 {
           font-family: var(--serif);
           font-size: clamp(1.8rem, 4vw, 2.8rem);
-          font-weight: 300;
+          font-weight: 400;
           line-height: 1.15;
           color: var(--cream);
           margin-bottom: 1.5rem;
@@ -347,8 +346,8 @@ export default function FAQPage() {
           font-weight: 500;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: var(--bg0);
-          background: var(--gold);
+          color: var(--ink);
+          background: var(--gold-fill);
           border: none;
           padding: 0.8rem 2rem;
           border-radius: 2px;
@@ -356,7 +355,7 @@ export default function FAQPage() {
           text-decoration: none;
           transition: background 0.2s, transform 0.15s;
         }
-        .btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+        .btn-primary:hover { background: var(--gold-fill-hover); transform: translateY(-1px); }
 
         footer {
           border-top: 0.5px solid var(--faint);
@@ -375,7 +374,7 @@ export default function FAQPage() {
           font-size: 0.75rem;
           font-weight: 400;
           letter-spacing: 0.08em;
-          color: rgba(26,24,20,0.4);
+          color: var(--muted);
           text-decoration: none;
           transition: color 0.2s;
         }
@@ -384,7 +383,7 @@ export default function FAQPage() {
         .footer-copy {
           font-family: var(--sans);
           font-size: 0.72rem;
-          color: rgba(26,24,20,0.25);
+          color: var(--muted);
           letter-spacing: 0.04em;
         }
 
@@ -434,7 +433,7 @@ export default function FAQPage() {
           <span className="faq-cta-mark">✦</span>
           <h2>Still have a question, or<br/>ready to <em>join the cohort?</em></h2>
           <a href="/#waitlist" className="btn-primary">Request early access ↗</a>
-          <div style={{ marginTop: '1.5rem', fontFamily: 'var(--sans)', fontSize: '0.8rem', color: 'rgba(26,24,20,0.4)' }}>
+          <div style={{ marginTop: '1.5rem', fontFamily: 'var(--sans)', fontSize: '0.8rem', color: 'var(--muted)' }}>
             Or email us directly at <a href="mailto:help@collectiveloft.com" style={{ color: 'var(--gold)' }}>help@collectiveloft.com</a>
           </div>
         </div>

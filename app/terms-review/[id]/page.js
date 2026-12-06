@@ -28,8 +28,8 @@ function FieldInput({ label, value, original, onChange, type }) {
   const changed = original !== undefined && value !== original && value !== ''
   return (
     <div style={{ marginBottom:'1rem' }}>
-      <label style={{ display:'block', fontFamily:'var(--sans)', fontSize:'0.62rem', letterSpacing:'0.08em', textTransform:'uppercase', color: changed ? 'var(--gold)' : 'var(--muted)', marginBottom:'0.35rem' }}>
-        {label}{changed && <span style={{ marginLeft:'0.4rem', fontSize:'0.55rem', opacity:0.7 }}>· modified</span>}
+      <label style={{ display:'block', fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.08em', textTransform:'uppercase', color: changed ? 'var(--gold)' : 'var(--muted)', marginBottom:'0.35rem' }}>
+        {label}{changed && <span style={{ marginLeft:'0.4rem', fontSize:'0.65rem', opacity:0.7 }}>· modified</span>}
       </label>
       <input
         type={type || 'text'}
@@ -54,8 +54,8 @@ function SelectInput({ label, value, original, onChange, options }) {
   const changed = original !== undefined && value !== original && value !== ''
   return (
     <div style={{ marginBottom:'1rem' }}>
-      <label style={{ display:'block', fontFamily:'var(--sans)', fontSize:'0.62rem', letterSpacing:'0.08em', textTransform:'uppercase', color: changed ? 'var(--gold)' : 'var(--muted)', marginBottom:'0.35rem' }}>
-        {label}{changed && <span style={{ marginLeft:'0.4rem', fontSize:'0.55rem', opacity:0.7 }}>· modified</span>}
+      <label style={{ display:'block', fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.08em', textTransform:'uppercase', color: changed ? 'var(--gold)' : 'var(--muted)', marginBottom:'0.35rem' }}>
+        {label}{changed && <span style={{ marginLeft:'0.4rem', fontSize:'0.65rem', opacity:0.7 }}>· modified</span>}
       </label>
       <select
         value={value || ''}
@@ -273,7 +273,7 @@ export default function TermsReviewPage() {
     <div style={{ display:'flex', flexDirection:'column', minHeight:'100vh' }}>
       <Nav />
       <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'1rem' }}>
-        <div style={{ fontFamily:'var(--serif)', fontSize:'1.5rem', color:'var(--cream)' }}>Terms not found</div>
+        <div style={{ fontFamily:'var(--serif)', fontSize:'1.5rem', color:'var(--cream)', fontWeight: 500}}>Terms not found</div>
         <div style={{ fontFamily:'var(--sans)', fontSize:'0.75rem', color:'var(--muted)' }}>This terms agreement doesn't exist or you don't have access to it.</div>
         <Link href="/briefs" style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--gold)', textDecoration:'none' }}>Back to Collabs</Link>
       </div>
@@ -297,10 +297,10 @@ export default function TermsReviewPage() {
 
         {/* Header */}
         <div style={{ marginBottom:'2.5rem' }}>
-          <div style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--gold)', opacity:0.7, marginBottom:'0.5rem' }}>
+          <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--gold)', marginBottom:'0.5rem' }}>
             Collective Loft · Terms under review
           </div>
-          <div style={{ fontFamily:'var(--serif)', fontSize:'2rem', color:'var(--cream)', lineHeight:1.2, marginBottom:'0.5rem' }}>
+          <div style={{ fontFamily:'var(--serif)', fontSize:'2rem', color:'var(--cream)', lineHeight:1.2, marginBottom:'0.5rem', fontWeight: 500}}>
             {term.project_title || 'Untitled project'}
           </div>
           <div style={{ fontFamily:'var(--sans)', fontSize:'0.75rem', color:'var(--muted)' }}>
@@ -333,7 +333,7 @@ export default function TermsReviewPage() {
 
         {/* Terms summary */}
         <div style={{ background:'rgba(26,24,20,0.03)', border:'0.5px solid var(--rule)', borderRadius:'6px', padding:'1.5rem', marginBottom:'2rem' }}>
-          <div style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'1rem' }}>Current terms</div>
+          <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'1rem' }}>Current terms</div>
 
           <SpecRow label="Compensation type" value={compLabel} />
           {term.collab_type === 'paid' && (
@@ -357,7 +357,7 @@ export default function TermsReviewPage() {
 
           {(term.deliverables || []).length > 0 && (
             <div style={{ paddingTop:'0.75rem', borderTop:'0.5px solid rgba(26,24,20,0.06)', marginTop:'0.5rem' }}>
-              <div style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.5rem' }}>Deliverables</div>
+              <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.5rem' }}>Deliverables</div>
               {term.deliverables.map((d, i) => (
                 <div key={i} style={{ display:'flex', gap:'0.5rem', alignItems:'flex-start', marginBottom:'0.3rem' }}>
                   <span style={{ color:'var(--gold)', fontSize:'0.65rem', marginTop:'0.1rem', flexShrink:0 }}>✓</span>
@@ -369,7 +369,7 @@ export default function TermsReviewPage() {
 
           {(term.milestones || []).length > 0 && (
             <div style={{ paddingTop:'0.75rem', borderTop:'0.5px solid rgba(26,24,20,0.06)', marginTop:'0.5rem' }}>
-              <div style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.5rem' }}>Milestones</div>
+              <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.5rem' }}>Milestones</div>
               {term.milestones.map((m, i) => (
                 <div key={i} style={{ display:'flex', justifyContent:'space-between', marginBottom:'0.3rem' }}>
                   <span style={{ fontFamily:'var(--sans)', fontSize:'0.75rem', color:'var(--cream)' }}>{m.desc || m.title || `Milestone ${i+1}`}</span>
@@ -383,13 +383,13 @@ export default function TermsReviewPage() {
         {/* Modify form -- only shown when in modify mode */}
         {modifyMode && myTurn && (
           <div style={{ background:'rgba(201,168,76,0.04)', border:'0.5px solid rgba(201,168,76,0.2)', borderRadius:'6px', padding:'1.5rem', marginBottom:'2rem' }}>
-            <div style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--gold)', marginBottom:'1.25rem', opacity:0.8 }}>
+            <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--gold)', marginBottom:'1.25rem' }}>
               Modifying terms — project title is locked. Changed fields highlight in gold.
             </div>
 
             {/* Locked project title */}
             <div style={{ marginBottom:'1rem' }}>
-              <label style={{ display:'block', fontFamily:'var(--sans)', fontSize:'0.62rem', letterSpacing:'0.08em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.35rem' }}>Project title (locked)</label>
+              <label style={{ display:'block', fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.08em', textTransform:'uppercase', color:'var(--muted)', marginBottom:'0.35rem' }}>Project title (locked)</label>
               <div style={{ fontFamily:'var(--sans)', fontSize:'0.82rem', color:'var(--muted)', padding:'0.6rem 0.85rem', background:'rgba(26,24,20,0.03)', border:'1px solid rgba(26,24,20,0.06)', borderRadius:'4px' }}>
                 {term.project_title || '—'}
               </div>
@@ -420,13 +420,13 @@ export default function TermsReviewPage() {
         {/* Action buttons */}
         {myTurn && !modifyMode && (
           <div style={{ display:'flex', gap:'0.75rem', flexWrap:'wrap', marginBottom:'2rem' }}>
-            <button onClick={handleAccept} disabled={!!acting} style={{ background:'var(--gold)', color:'#0D0D0D', border:'none', borderRadius:'4px', padding:'0.65rem 1.5rem', fontFamily:'var(--sans)', fontSize:'0.72rem', fontWeight:700, letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer', opacity:acting?0.5:1 }}>
+            <button onClick={handleAccept} disabled={!!acting} style={{ background:'var(--gold-fill)', color:'var(--ink)', border:'none', borderRadius:'4px', padding:'0.65rem 1.5rem', fontFamily:'var(--sans)', fontSize:'0.72rem', fontWeight:700, letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer', opacity:acting?0.5:1 }}>
               {acting === 'accepting' ? 'Opening studio…' : 'Accept & open studio ↗'}
             </button>
             <button onClick={startModify} disabled={!!acting} style={{ background:'none', border:'1px solid rgba(201,168,76,0.4)', borderRadius:'4px', padding:'0.65rem 1.25rem', fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--gold)', letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer' }}>
               Modify terms
             </button>
-            <button onClick={handleDecline} disabled={!!acting} style={{ background:'none', border:'1px solid rgba(194,112,128,0.3)', borderRadius:'4px', padding:'0.65rem 1.25rem', fontFamily:'var(--sans)', fontSize:'0.72rem', color:'#c27080', letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer', opacity:acting?0.5:1 }}>
+            <button onClick={handleDecline} disabled={!!acting} style={{ background:'none', border:'1px solid rgba(194,112,128,0.3)', borderRadius:'4px', padding:'0.65rem 1.25rem', fontFamily:'var(--sans)', fontSize:'0.72rem', color:'#A04F60', letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer', opacity:acting?0.5:1 }}>
               {acting === 'declining' ? 'Declining…' : 'Decline'}
             </button>
           </div>
@@ -434,7 +434,7 @@ export default function TermsReviewPage() {
 
         {myTurn && modifyMode && (
           <div style={{ display:'flex', gap:'0.75rem', flexWrap:'wrap', marginBottom:'2rem' }}>
-            <button onClick={handleSubmitModify} disabled={!!acting} style={{ background:'var(--gold)', color:'#0D0D0D', border:'none', borderRadius:'4px', padding:'0.65rem 1.5rem', fontFamily:'var(--sans)', fontSize:'0.72rem', fontWeight:700, letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer', opacity:acting?0.5:1 }}>
+            <button onClick={handleSubmitModify} disabled={!!acting} style={{ background:'var(--gold-fill)', color:'var(--ink)', border:'none', borderRadius:'4px', padding:'0.65rem 1.5rem', fontFamily:'var(--sans)', fontSize:'0.72rem', fontWeight:700, letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer', opacity:acting?0.5:1 }}>
               {acting === 'modifying' ? 'Sending…' : 'Send modified terms ↗'}
             </button>
             <button onClick={() => { setModifyMode(false); setDraft({}) }} disabled={!!acting} style={{ background:'none', border:'1px solid rgba(26,24,20,0.12)', borderRadius:'4px', padding:'0.65rem 1.25rem', fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--cream)', letterSpacing:'0.06em', textTransform:'uppercase', cursor:'pointer' }}>

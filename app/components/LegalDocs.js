@@ -19,8 +19,8 @@ import termsMd from '../../content/legal/terms.md'
 import privacyMd from '../../content/legal/privacy.md'
 
 const s = {
-  p: { fontSize:'0.78rem', color:'var(--cream)', lineHeight:1.75, fontWeight:300, marginBottom:'0.75rem' },
-  h: { fontFamily:'var(--serif)', fontSize:'1.05rem', fontWeight:700, color:'var(--cream)', marginBottom:'0.5rem', marginTop:'1.5rem', paddingTop:'1rem', borderTop:'0.5px solid var(--rule)' },
+  p: { fontSize:'0.78rem', color:'var(--cream)', lineHeight:1.75, fontWeight:400, marginBottom:'0.75rem' },
+  h: { fontFamily:'var(--sans)', fontSize:'1.05rem', fontWeight:600, color:'var(--cream)', marginBottom:'0.5rem', marginTop:'1.5rem', paddingTop:'1rem', borderTop:'0.5px solid var(--rule)' },
   sub: { fontSize:'0.72rem', fontWeight:600, color:'var(--gold)', marginBottom:'0.35rem', marginTop:'1rem', letterSpacing:'0.02em' },
   li: { fontSize:'0.76rem', color:'var(--muted)', lineHeight:1.65, paddingLeft:'1rem', position:'relative', marginBottom:'0.25rem' },
   caps: { fontSize:'0.74rem', color:'var(--cream)', lineHeight:1.7, fontWeight:500, marginBottom:'0.75rem' },
@@ -85,7 +85,7 @@ function renderBlocks(blocks, keyBase) {
         <ul key={key} style={{ listStyle:'none', padding:0, margin:'0 0 0.75rem 0' }}>
           {items.map((item, j) => (
             <li key={`${key}-${j}`} style={s.li}>
-              <span style={{ position:'absolute', left:0, color:'var(--gold)', fontSize:'0.55rem', top:'0.2rem' }}>○</span>
+              <span style={{ position:'absolute', left:0, color:'var(--gold)', fontSize:'0.65rem', top:'0.2rem' }}>○</span>
               {inline(item, `${key}-${j}`)}
             </li>
           ))}

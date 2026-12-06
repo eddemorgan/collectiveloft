@@ -46,22 +46,22 @@ export default function ReAccept({ profile, onDone }) {
   return (
     <div style={{ minHeight:'100vh', background:'var(--bg0, #F0ECE3)', display:'flex', alignItems:'center', justifyContent:'center', padding:'1.5rem' }}>
       <div style={{ maxWidth:'34rem', background:'var(--bg1, #E8E3D9)', border:'0.5px solid rgba(139,105,20,0.25)', borderRadius:'4px', padding:'2rem 2.2rem' }}>
-        <div style={{ color:'#8B6914', fontSize:'0.68rem', letterSpacing:'0.22em', textTransform:'uppercase', marginBottom:'0.9rem' }}>Updated terms</div>
+        <div style={{ color:'var(--gold)', fontSize:'0.68rem', letterSpacing:'0.22em', textTransform:'uppercase', marginBottom:'0.9rem' }}>Updated terms</div>
         <h1 style={{ fontFamily:'var(--serif)', fontWeight:600, fontSize:'1.7rem', margin:'0 0 0.8rem', color:'var(--cream, #1A1814)' }}>We updated the fine print.</h1>
         <p style={{ fontSize:'0.9rem', lineHeight:1.7, color:'rgba(26,24,20,0.7)', margin:'0 0 1rem' }}>
-          Our <Link href={TERMS_URL} target="_blank" style={{ color:'#8B6914' }}>Terms &amp; Conditions</Link> and{' '}
-          <Link href={PRIVACY_URL} target="_blank" style={{ color:'#8B6914' }}>Privacy Policy</Link> changed on {EFFECTIVE_DATE}.
+          Our <Link href={TERMS_URL} target="_blank" style={{ color:'var(--gold)' }}>Terms &amp; Conditions</Link> and{' '}
+          <Link href={PRIVACY_URL} target="_blank" style={{ color:'var(--gold)' }}>Privacy Policy</Link> changed on {EFFECTIVE_DATE}.
           You were emailed about this in advance. The short version: stronger protections in writing, including a release
           framework for member disputes, a liability cap, and an arbitration opt-out you can exercise within 30 days.
           Nothing about your membership or billing changes.
         </p>
         <label style={{ display:'flex', alignItems:'flex-start', gap:'0.6rem', margin:'0 0 0.7rem', cursor:'pointer', fontSize:'0.85rem', color:'var(--cream, #1A1814)', lineHeight:1.5 }}>
-          <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} style={{ marginTop:'3px', accentColor:'#8B6914' }} />
+          <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} style={{ marginTop:'3px', accentColor:'#866514' }} />
           <span>I agree to the updated Terms &amp; Conditions and Privacy Policy.</span>
         </label>
         {askMarketing && (
-          <label style={{ display:'flex', alignItems:'flex-start', gap:'0.6rem', margin:'0 0 1.1rem', cursor:'pointer', fontSize:'0.8rem', color:'rgba(26,24,20,0.6)', lineHeight:1.5 }}>
-            <input type="checkbox" checked={updates} onChange={e => setUpdates(e.target.checked)} style={{ marginTop:'2px', accentColor:'#8B6914' }} />
+          <label style={{ display:'flex', alignItems:'flex-start', gap:'0.6rem', margin:'0 0 1.1rem', cursor:'pointer', fontSize:'0.8rem', color:'var(--muted)', lineHeight:1.5 }}>
+            <input type="checkbox" checked={updates} onChange={e => setUpdates(e.target.checked)} style={{ marginTop:'2px', accentColor:'#866514' }} />
             <span>{MARKETING_CONSENT_TEXT} <span style={{ opacity:0.7 }}>(optional)</span></span>
           </label>
         )}
@@ -69,7 +69,7 @@ export default function ReAccept({ profile, onDone }) {
         <button
           onClick={submit}
           disabled={!agree || saving}
-          style={{ background: agree ? '#8B6914' : 'rgba(139,105,20,0.35)', color:'#F0ECE3', border:'none', padding:'0.8rem 1.6rem', borderRadius:'3px', fontSize:'0.8rem', fontWeight:600, letterSpacing:'0.06em', textTransform:'uppercase', cursor: agree ? 'pointer' : 'default' }}
+          style={{ background: agree ? '#B8922E' : 'rgba(184,146,46,0.35)', color:'#1A1814', border:'none', padding:'0.8rem 1.6rem', borderRadius:'3px', fontSize:'0.8rem', fontWeight:600, letterSpacing:'0.06em', textTransform:'uppercase', cursor: agree ? 'pointer' : 'default' }}
         >
           {saving ? 'Saving…' : 'Continue to Collective Loft'}
         </button>

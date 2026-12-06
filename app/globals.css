@@ -1,20 +1,34 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+/* Fonts load once, from the <link> in app/layout.js. (An @import here sat
+   after the reset rule, where browsers ignore it.) */
 
+/* The palette, per Requirements R5 and R5.6 (WCAG 2.2 AA), agreed Dec 2026.
+   Light by default. Contrast figures are against --bg unless noted.
+   Brand gold #B8922E fails as text on cream (2.6:1), so it is a FILL colour
+   only: buttons (with ink text, 6.1:1), the ✦, rules, progress bars. Gold
+   TEXT uses --gold (4.9:1); large gold headings and the wordmark's "Loft"
+   may use --gold2 (3.6:1, large text only). */
 :root {
-  --bg0:   #F0ECE3;
-  --bg:    #E8E3D9;
-  --bg1:   #DDD8CE;
-  --bg2:   #D4CEC3;
-  --cream: #1A1814;
-  --gold:  #8B6914;
-  --gold2: #A07C1A;
-  --teal:  #2A7A68;
-  --muted: rgba(26,24,20,0.55);
+  --bg0:   #FFFFFF;   /* cards, inputs, raised panels */
+  --bg:    #F6F3EC;   /* the page */
+  --bg1:   #F0ECE3;   /* alternate sections, hovers, chips */
+  --bg2:   #E8E3D9;   /* deepest panel: ink and --muted text only on it */
+  --cream: #1A1814;   /* body text. Named for the old dark theme; it is ink. */
+  --ink:   #1A1814;
+  --gold:  #866514;   /* gold text, links, small labels: 4.9:1 */
+  --gold2: #9C7A20;   /* large gold only (24px and up): 3.6:1 */
+  --gold-fill: #B8922E;        /* button and bar fills; text on it is --ink */
+  --gold-fill-hover: #A8842A;  /* ink on it 5.1:1 */
+  --teal:  #22695A;   /* 5.9:1 */
+  --muted: #57503F;   /* secondary text: 7.2:1 */
+  --tagline: #5C5448; /* the lockup tagline: 6.7:1 */
   --faint: rgba(26,24,20,0.1);
   --rule:  rgba(26,24,20,0.1);
-  --serif: 'Cormorant Garamond', Georgia, serif;
+  --dark:  #1A1814;   /* dark accent sections (closing call to action, footer) */
+  --dark-card: #24211C;
+  --dark-gold: #C9A84C; /* gold on the dark ground: 7.8:1 */
+  --serif: 'EB Garamond', Georgia, serif;  /* 24px and up only (R5.6) */
   --sans:  'DM Sans', system-ui, sans-serif;
 }
 

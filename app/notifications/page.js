@@ -22,9 +22,9 @@ function timeAgo(dateStr) {
 
 // Visual style per notification type
 const TYPE_STYLE = {
-  application:   { icon: '✉', iconColor: 'rgba(160,120,208,0.18)', tag: 'New application', tagColor: '#a078d0' },
-  term_review:   { icon: '📋', iconColor: 'rgba(201,168,76,0.18)', tag: 'Action required', tagColor: '#C9A84C' },
-  hello:         { icon: '✦', iconColor: 'rgba(201,168,76,0.14)', tag: 'Hello',           tagColor: '#8B6914' },
+  application:   { icon: '✉', iconColor: 'rgba(160,120,208,0.18)', tag: 'New application', tagColor: '#7A52B0' },
+  term_review:   { icon: '📋', iconColor: 'rgba(201,168,76,0.18)', tag: 'Action required', tagColor: '#866514' },
+  hello:         { icon: '✦', iconColor: 'rgba(201,168,76,0.14)', tag: 'Hello',           tagColor: 'var(--gold)' },
   rating_prompt: { icon: '★', iconColor: 'rgba(86,179,156,0.18)', tag: 'Rate now',        tagColor: '#56B39C' },
   default:       { icon: '◈', iconColor: 'rgba(86,140,195,0.18)', tag: null,              tagColor: '#568cc3' },
 }
@@ -51,7 +51,7 @@ function NotifCard({ notif, onOpen }) {
           <div style={{ display:'flex', alignItems:'center', gap:'0.5rem', marginBottom:'0.2rem', flexWrap:'wrap' }}>
             <span style={{ fontFamily:'var(--sans)', fontSize:'0.78rem', fontWeight:600, color:'var(--cream)' }}>{notif.title}</span>
             {!notif.read && style.tag && (
-              <span style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', color:style.tagColor, background:`${style.tagColor}22`, padding:'1px 6px', borderRadius:'2px' }}>
+              <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', color:style.tagColor, background:`${style.tagColor}22`, padding:'1px 6px', borderRadius:'2px' }}>
                 {style.tag}
               </span>
             )}
@@ -59,7 +59,7 @@ function NotifCard({ notif, onOpen }) {
           <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--cream)', lineHeight:1.5 }}>{notif.body}</div>
         </div>
         <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'0.3rem', flexShrink:0 }}>
-          <span style={{ fontFamily:'var(--sans)', fontSize:'0.62rem', color:'var(--muted)' }}>{timeAgo(notif.created_at)}</span>
+          <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color:'var(--muted)' }}>{timeAgo(notif.created_at)}</span>
           <span style={{ color:'var(--muted)', fontSize:'0.75rem' }}>↗</span>
         </div>
       </div>
@@ -81,7 +81,7 @@ function Tab({ label, count, active, onClick, accent }) {
       {label}
       {count > 0 && (
         <span style={{
-          fontFamily:'var(--sans)', fontSize:'0.58rem', fontWeight:700,
+          fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:700,
           background: accent ? 'rgba(201,168,76,0.15)' : 'rgba(26,24,20,0.1)',
           color: accent ? 'var(--gold)' : 'var(--muted)',
           padding:'1px 6px', borderRadius:'2px',
@@ -149,7 +149,7 @@ export default function NotificationsPage() {
 
       <div style={{ maxWidth:'640px', margin:'0 auto', padding:'2.5rem 1.5rem', width:'100%', flex:1 }}>
         <div style={{ marginBottom:'2rem' }}>
-          <div style={{ fontFamily:'var(--sans)', fontSize:'0.58rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--gold)', opacity:0.75, marginBottom:'0.4rem' }}>Collective Loft</div>
+          <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--gold)', marginBottom:'0.4rem' }}>Collective Loft</div>
           <div style={{ fontFamily:'var(--serif)', fontSize:'2rem', fontWeight:700, color:'var(--cream)', marginBottom:'0.3rem' }}>Message Center</div>
           {!loading && newCount > 0 && (
             <div style={{ display:'flex', justifyContent:'flex-end' }}>
@@ -165,7 +165,7 @@ export default function NotificationsPage() {
         ) : items.length === 0 ? (
           <div style={{ textAlign:'center', padding:'4rem 2rem', background:'var(--bg1)', border:'0.5px solid rgba(26,24,20,0.06)', borderRadius:'6px' }}>
             <div style={{ fontSize:'2rem', marginBottom:'0.75rem', opacity:0.3 }}>✉</div>
-            <div style={{ fontFamily:'var(--serif)', fontSize:'1.1rem', color:'var(--cream)', marginBottom:'0.4rem' }}>All caught up.</div>
+            <div style={{ fontFamily:'var(--sans)', fontSize:'1.1rem', color:'var(--cream)', marginBottom:'0.4rem', fontWeight: 500}}>All caught up.</div>
             <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--muted)', lineHeight:1.65 }}>No hellos, applications, terms, or rating prompts right now. When something needs your attention, it&apos;ll show up here.</div>
           </div>
         ) : (

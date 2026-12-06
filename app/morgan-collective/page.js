@@ -14,7 +14,7 @@ const SOCIALS = [
 ]
 
 const DIVISIONS = [
-  { name: 'Platform', color: '#B8922E', status: 'live', desc: 'The professional network. Discovery, matching, terms, and the Loft Studio. Live now.' },
+  { name: 'Platform', color: '#866514', status: 'live', desc: 'The professional network. Discovery, matching, terms, and the Loft Studio. Live now.' },
   { name: 'Studios', color: '#A0522D', status: 'planned', desc: 'Physical creative and recording space, in the cities where creatives gather.' },
   { name: 'Records', color: '#3D4F5C', status: 'planned', desc: 'An artist-first label. Fairer splits, shorter contracts, more ownership kept by the artist.' },
   { name: 'Publishing', color: '#5C6B3A', status: 'planned', desc: 'Protecting and monetizing the work creatives make across the ecosystem.' },
@@ -87,7 +87,7 @@ export default function MorganCollectivePage() {
 
           <div className={styles.flagship}>
             <div className={styles.flagHead}>
-              <div className={styles.flagName}><span style={{ color: 'var(--cream)' }}>Collective</span> <em style={{ color: '#B8922E' }}>Loft</em></div>
+              <div className={styles.flagName}><span style={{ color: 'var(--cream)' }}>Collective</span> <em style={{ color: '#9C7A20' }}>Loft</em></div>
               <div className={styles.flagSub}>Flagship &middot; The creative professional ecosystem</div>
             </div>
             <div className={styles.divisions}>

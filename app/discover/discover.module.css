@@ -126,7 +126,7 @@
 .discBtnLeft { display: flex; align-items: center; gap: 0.55rem; }
 .discIcon { font-size: 0.85rem; width: 18px; text-align: center; }
 .discName { font-size: 0.72rem; color: var(--muted); font-weight: 400; transition: color 0.15s; }
-.discBtn.active .discName { color: var(--gold); font-weight: 400; }
+.discBtn.active .discName { color: var(--gold-deep); font-weight: 400; }
 .discCountBadge {
   font-size: 0.65rem;
   color: var(--muted);
@@ -134,7 +134,7 @@
   border-radius: 10px;
   padding: 0.08rem 0.45rem;
 }
-.discBtn.active .discCountBadge { color: rgba(139,105,20,0.7); background: rgba(139,105,20,0.1); }
+.discBtn.active .discCountBadge { color: var(--gold-deep); background: rgba(139,105,20,0.1); }
 
 /* Toggles */
 .toggleRows { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -178,7 +178,7 @@
   font-size: 0.65rem;
   transition: all 0.15s;
 }
-.compOpt.checked .compBox { background: rgba(139,105,20,0.15); border-color: var(--gold); color: var(--gold); }
+.compOpt.checked .compBox { background: rgba(139,105,20,0.15); border-color: var(--gold); color: var(--gold-deep); }
 .compLbl { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
 .compOpt.checked .compLbl { color: var(--cream); }
 
@@ -235,7 +235,7 @@
   text-transform: uppercase;
 }
 .sortOpt:hover { border-color: var(--rule); }
-.sortOpt.active { border-color: rgba(139,105,20,0.3); color: var(--gold); background: rgba(139,105,20,0.06); }
+.sortOpt.active { border-color: rgba(139,105,20,0.3); color: var(--gold-deep); background: rgba(139,105,20,0.06); }
 
 /* ── Card grid ── */
 .cardGrid {
@@ -313,23 +313,23 @@
 .online  { background: var(--teal); }
 .offline { background: rgba(26,24,20,0.15); }
 
-.av_visual  { background: rgba(139,105,20,0.15);  color: var(--gold); }
+.av_visual  { background: rgba(139,105,20,0.15);  color: var(--gold-deep); }
 .av_music   { background: rgba(42,122,104,0.15);  color: var(--teal); }
-.av_writing { background: rgba(120,80,160,0.15);  color: #7850a0; }
-.av_design  { background: rgba(60,100,160,0.15);  color: #3c64a0; }
-.av_film    { background: rgba(160,80,90,0.15);   color: #a0505a; }
-.av_photo   { background: rgba(80,140,80,0.15);   color: #376F37; }
-.av_perf    { background: rgba(160,100,60,0.15);  color: #8F5530; }
-.av_tech    { background: rgba(60,140,130,0.15);  color: #2E7068; }
+.av_writing { background: rgba(120,80,160,0.15);  color: #6C4893; }
+.av_design  { background: rgba(60,100,160,0.15);  color: #34598F; }
+.av_film    { background: rgba(160,80,90,0.15);   color: #8C4550; }
+.av_photo   { background: rgba(80,140,80,0.15);   color: #316431; }
+.av_perf    { background: rgba(160,100,60,0.15);  color: #804B2A; }
+.av_tech    { background: rgba(60,140,130,0.15);  color: #286259; }
 
 .hl_visual  { color: var(--gold); }
 .hl_music   { color: var(--teal); }
-.hl_writing { color: #7850a0; }
-.hl_design  { color: #3c64a0; }
-.hl_film    { color: #a0505a; }
-.hl_photo   { color: #376F37; }
-.hl_perf    { color: #8F5530; }
-.hl_tech    { color: #2E7068; }
+.hl_writing { color: #6C4893; }
+.hl_design  { color: #34598F; }
+.hl_film    { color: #8C4550; }
+.hl_photo   { color: #316431; }
+.hl_perf    { color: #804B2A; }
+.hl_tech    { color: #286259; }
 
 .cardContent { padding-top: 24px; }
 .cardName { font-family: var(--sans); font-size: 0.92rem; font-weight: 700; color: var(--cream); margin-bottom: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -347,7 +347,7 @@
 }
 .tagOpen { border-color: rgba(42,122,104,0.3);   color: var(--teal); }
 .tagPaid { border-color: rgba(139,105,20,0.28);  color: var(--gold); }
-.tagDisc { border-color: rgba(139,105,20,0.15);  color: rgba(139,105,20,0.7); }
+.tagDisc { border-color: rgba(139,105,20,0.15);  color: var(--gold); }
 
 /* Stays on one line while it fits, and drops the button to its own line when
    the location runs long, rather than crushing all three together. */
@@ -368,7 +368,7 @@
   border-radius: 2px;
   background: rgba(139,105,20,0.08);
   border: 0.5px solid rgba(139,105,20,0.25);
-  color: var(--gold);
+  color: var(--gold-deep);
   font-family: var(--sans);
   cursor: pointer;
   transition: all 0.15s;

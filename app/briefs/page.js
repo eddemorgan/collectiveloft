@@ -300,7 +300,7 @@ function BriefsInner() {
                   {(b.disciplines || []).map(d => <span key={d} className={`${styles.dtag} ${styles[DISC_CLASS[d]||'dtV']}`}>{d}</span>)}
                   {b.compensation && <span className={`${styles.dtag} ${styles[COMP_CLASS[b.compensation]||'ctEx']}`}>{b.compensation}</span>}
                   {hasApplied && !isPoster && <span className={styles.dtag} style={{ background:'rgba(86,179,156,0.15)', color:'var(--teal)', borderColor:'rgba(86,179,156,0.3)' }}>Applied</span>}
-                  {termsSent && <span className={styles.dtag} style={{ background:'rgba(201,168,76,0.12)', color:'var(--gold)' }}>Terms sent</span>}
+                  {termsSent && <span className={styles.dtag} style={{ background:'rgba(201,168,76,0.12)', color:'var(--gold-deep)' }}>Terms sent</span>}
                   {isPoster && <button className={styles.biDelete} onClick={e => deleteBrief(e, b.id)} disabled={deletingId === b.id} title="Delete brief">✕</button>}
                 </div>
                 <div className={styles.biTitle}>{b.title}</div>
@@ -401,7 +401,7 @@ function BriefsInner() {
                       {termsSent ? 'Terms in negotiation' : applicants.length === 0 ? 'No applications yet' : `${applicants.length} application${applicants.length > 1 ? 's' : ''}`}
                     </div>
                     {termsSent ? (
-                      <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'rgba(201,168,76,0.7)', background:'rgba(201,168,76,0.06)', border:'0.5px solid rgba(201,168,76,0.15)', borderRadius:'4px', padding:'0.75rem 1rem', lineHeight:1.6 }}>
+                      <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--gold-deep)', background:'rgba(201,168,76,0.06)', border:'0.5px solid rgba(201,168,76,0.15)', borderRadius:'4px', padding:'0.75rem 1rem', lineHeight:1.6 }}>
                         Terms have been sent to one applicant and are under negotiation. Other applicants remain available if those terms fall through.
                       </div>
                     ) : applicants.length === 0 ? (
@@ -435,7 +435,7 @@ function BriefsInner() {
                               )}
                               {app.sample_url && (
                                 <a href={app.sample_url} target="_blank" rel="noopener noreferrer"
-                                  style={{ display:'inline-flex', alignItems:'center', gap:'0.4rem', fontFamily:'var(--sans)', fontSize:'0.7rem', fontWeight:600, color:'var(--gold)', textDecoration:'none', background:'rgba(201,168,76,0.08)', border:'0.5px solid rgba(201,168,76,0.25)', borderRadius:'3px', padding:'0.4rem 0.7rem', marginBottom:'0.65rem' }}
+                                  style={{ display:'inline-flex', alignItems:'center', gap:'0.4rem', fontFamily:'var(--sans)', fontSize:'0.7rem', fontWeight:600, color:'var(--gold-deep)', textDecoration:'none', background:'rgba(201,168,76,0.08)', border:'0.5px solid rgba(201,168,76,0.25)', borderRadius:'3px', padding:'0.4rem 0.7rem', marginBottom:'0.65rem' }}
                                   onMouseEnter={e => e.currentTarget.style.background='rgba(201,168,76,0.14)'}
                                   onMouseLeave={e => e.currentTarget.style.background='rgba(201,168,76,0.08)'}>
                                   📎 {app.sample_name || 'View work sample'} ↗

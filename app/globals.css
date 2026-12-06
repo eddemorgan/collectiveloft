@@ -18,6 +18,7 @@
   --ink:   #1A1814;
   --gold:  #866514;   /* gold text, links, small labels: 4.9:1 */
   --gold2: #9C7A20;   /* large gold only (24px and up): 3.6:1 */
+  --gold-deep: #765911;  /* gold text on a gold-tinted chip or active state: 4.6:1 or better */
   --gold-fill: #B8922E;        /* button and bar fills; text on it is --ink */
   --gold-fill-hover: #A8842A;  /* ink on it 5.1:1 */
   --teal:  #22695A;   /* 5.9:1 */

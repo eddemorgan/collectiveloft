@@ -25,12 +25,12 @@
 .coverImg { width:100%; height:100%; object-fit:cover; display:block; }
 .coverPattern { position:absolute; inset:0; background-image:repeating-linear-gradient(45deg,rgba(139,105,20,0.06) 0,rgba(139,105,20,0.06) 1px,transparent 1px,transparent 22px),repeating-linear-gradient(-45deg,rgba(139,105,20,0.06) 0,rgba(139,105,20,0.06) 1px,transparent 1px,transparent 22px); }
 .coverUploadBtn { position:absolute; bottom:1rem; right:1rem; z-index:10; background:rgba(240,236,227,0.85); border:0.5px solid rgba(139,105,20,0.25); color:var(--cream); padding:0.4rem 0.85rem; font-family:var(--sans); font-size:0.65rem; letter-spacing:0.07em; text-transform:uppercase; border-radius:2px; cursor:pointer; transition:all 0.15s; }
-.coverUploadBtn:hover { background:rgba(139,105,20,0.1); border-color:var(--gold); color:var(--gold); }
+.coverUploadBtn:hover { background:rgba(139,105,20,0.1); border-color:var(--gold); color:var(--gold-deep); }
 
 /* ── Identity strip ── */
 .identityStrip { padding:0 2rem 1.25rem; border-bottom:0.5px solid var(--rule); position:relative; animation:fadeUp 0.45s 0.05s ease both; }
 .avWrap { position:absolute; top:-38px; left:2rem; }
-.avCircle { width:80px; height:80px; border-radius:50%; border:3px solid var(--bg); background:rgba(139,105,20,0.15); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.6rem; font-weight:700; color:var(--gold); overflow:hidden; position:relative; flex-shrink:0; }
+.avCircle { width:80px; height:80px; border-radius:50%; border:3px solid var(--bg); background:rgba(139,105,20,0.15); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.6rem; font-weight:700; color:var(--gold-deep); overflow:hidden; position:relative; flex-shrink:0; }
 .avCircle img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
 .avOverlay { position:absolute; inset:0; background:rgba(26,24,20,0.35); display:flex; align-items:center; justify-content:center; color:var(--bg0); font-size:1.2rem; opacity:0; transition:opacity 0.15s; border-radius:50%; }
 .avCircle:hover .avOverlay { opacity:1; }
@@ -56,7 +56,7 @@
    its words. */
 .ptag { display:inline-block; align-self:flex-start; font-size:0.65rem; padding:0.15rem 0.55rem; border-radius:2px; border:0.5px solid var(--rule); color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; white-space:nowrap; }
 .ptagOpen { border-color:rgba(42,122,104,0.35); color:var(--teal); }
-.ptagDisc { border-color:rgba(139,105,20,0.2); color:rgba(139,105,20,0.75); }
+.ptagDisc { border-color:rgba(139,105,20,0.2); color:var(--gold); }
 
 /* ── Inline editing ── */
 .editableField { position:relative; display:inline; cursor:text; transition:opacity 0.15s; }
@@ -103,7 +103,7 @@
 .emptySlot { border:0.5px dashed var(--rule); display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
 .emptySlot:hover { border-color:rgba(139,105,20,0.35); background:rgba(139,105,20,0.03); }
 .slotPlus { font-size:1.4rem; color:var(--muted); transition:color 0.15s; }
-.emptySlot:hover .slotPlus { color:rgba(139,105,20,0.5); }
+.emptySlot:hover .slotPlus { color:var(--gold); }
 .slotImage { width:100%; height:100%; object-fit:cover; display:block; }
 .slotVideo { width:100%; height:100%; position:relative; }
 .slotVideoEl { width:100%; height:100%; object-fit:cover; }
@@ -142,15 +142,15 @@
 .discEditGrid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.4rem; margin-bottom:0.85rem; }
 .discEditOpt { border:0.5px solid var(--rule); border-radius:3px; padding:0.55rem 0.5rem; text-align:center; cursor:pointer; transition:all 0.15s; background:var(--bg1); font-size:0.68rem; color:var(--muted); user-select:none; }
 .discEditOpt:hover { border-color:rgba(26,24,20,0.2); }
-.discEditOpt.on { border-color:var(--gold); background:rgba(139,105,20,0.07); color:var(--gold); }
+.discEditOpt.on { border-color:var(--gold); background:rgba(139,105,20,0.07); color:var(--gold-deep); }
 .skillEditGrid { display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.85rem; }
 .skillEditOpt { font-size:0.65rem; padding:0.2rem 0.6rem; border-radius:2px; border:0.5px solid var(--rule); color:var(--muted); cursor:pointer; transition:all 0.15s; user-select:none; }
 .skillEditOpt:hover { border-color:rgba(26,24,20,0.2); }
-.skillEditOpt.on { border-color:rgba(139,105,20,0.4); color:var(--gold); background:rgba(139,105,20,0.07); }
+.skillEditOpt.on { border-color:rgba(139,105,20,0.4); color:var(--gold-deep); background:rgba(139,105,20,0.07); }
 .editActions { display:flex; gap:0.5rem; margin-top:0.5rem; }
 .saveBtn { background:var(--gold-fill); color:var(--ink); border:none; padding:0.45rem 1rem; font-family:var(--sans); font-size:0.68rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; border-radius:2px; cursor:pointer; }
 .cancelBtn { background:transparent; color:var(--muted); border:0.5px solid var(--rule); padding:0.45rem 0.85rem; font-family:var(--sans); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; border-radius:2px; cursor:pointer; }
-.editTagsBtn { font-size:0.65rem; color:rgba(139,105,20,0.6); background:transparent; border:none; cursor:pointer; padding:0.25rem 0; margin-top:0.5rem; display:block; letter-spacing:0.05em; transition:color 0.15s; }
+.editTagsBtn { font-size:0.65rem; color:var(--gold); background:transparent; border:none; cursor:pointer; padding:0.25rem 0; margin-top:0.5rem; display:block; letter-spacing:0.05em; transition:color 0.15s; }
 .editTagsBtn:hover { color:var(--gold); }
 .linksEditGrid { display:flex; flex-direction:column; gap:0.75rem; }
 .linkEditRow { display:flex; align-items:center; gap:1rem; }
@@ -166,7 +166,7 @@
 .cvCard:hover { border-color:rgba(139,105,20,0.2); }
 .cvCardTop { margin-bottom:0.85rem; }
 .cvRaterRow { display:flex; align-items:center; gap:0.75rem; }
-.cvAv { width:36px; height:36px; border-radius:50%; background:rgba(139,105,20,0.12); color:var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-size:0.75rem; font-weight:700; flex-shrink:0; }
+.cvAv { width:36px; height:36px; border-radius:50%; background:rgba(139,105,20,0.12); color:var(--gold-deep); display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-size:0.75rem; font-weight:700; flex-shrink:0; }
 .cvRaterInfo { flex:1; min-width:0; }
 .cvRaterName { font-size:0.78rem; font-weight:500; color:var(--cream); margin-bottom:0.1rem; }
 .cvRaterHeadline { font-size:0.65rem; color:var(--muted); font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -188,7 +188,7 @@
 .availTitle { font-size:0.65rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal); margin-bottom:0.45rem; }
 .availText { font-size:0.75rem; color:var(--cream); line-height:1.6; font-weight:400; }
 .discTags { display:flex; flex-wrap:wrap; gap:0.35rem; }
-.discTag { font-size:0.65rem; padding:0.2rem 0.55rem; border-radius:2px; background:rgba(139,105,20,0.08); border:0.5px solid rgba(139,105,20,0.22); color:var(--gold); letter-spacing:0.04em; text-transform:uppercase; }
+.discTag { font-size:0.65rem; padding:0.2rem 0.55rem; border-radius:2px; background:rgba(139,105,20,0.08); border:0.5px solid rgba(139,105,20,0.22); color:var(--gold-deep); letter-spacing:0.04em; text-transform:uppercase; }
 .skillList { display:flex; flex-direction:column; gap:0.45rem; }
 .skillRow { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; }
 .skillName { font-size:0.72rem; color:var(--cream); font-weight:400; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -197,7 +197,7 @@
 .endorsements { display:flex; flex-direction:column; gap:0.85rem; }
 .endorse { border-left:2px solid rgba(139,105,20,0.22); padding-left:0.75rem; }
 .endorseText { font-family:var(--sans); font-size:0.82rem; font-style:italic; color:var(--muted); line-height:1.6; margin-bottom:0.25rem; font-weight: 500;}
-.endorseBy { font-size:0.65rem; color:rgba(139,105,20,0.7); }
+.endorseBy { font-size:0.65rem; color:var(--gold); }
 .profileLinks { display:flex; flex-direction:column; gap:0.35rem; }
 .profileLink { display:flex; align-items:center; gap:0.5rem; font-size:0.7rem; color:var(--muted); font-weight:400; text-decoration:none; transition:color 0.15s; padding:0.2rem 0; }
 .profileLink:hover { color:var(--gold); }
@@ -214,7 +214,7 @@
 .lbContent { max-width:90vw; max-height:85vh; display:flex; flex-direction:column; align-items:center; gap:0.75rem; }
 .lbImage { max-width:100%; max-height:80vh; object-fit:contain; border-radius:4px; }
 .lbVideo { max-width:100%; max-height:80vh; border-radius:4px; }
-.lbCaption { font-size:0.75rem; color:rgba(240,236,227,0.5); font-weight:400; }
+.lbCaption { font-size:0.75rem; color:rgba(240,236,227,0.8); font-weight:400; }
 .lbAudio { display:flex; flex-direction:column; align-items:center; gap:1rem; padding:2rem; background:rgba(42,122,104,0.06); border:0.5px solid rgba(42,122,104,0.2); border-radius:6px; min-width:320px; }
 .lbAudioIcon { font-size:2.5rem; }
 .lbAudioTitle { font-family:var(--sans); font-size:1.1rem; color:var(--bg0); font-weight: 500;}
@@ -227,7 +227,7 @@
 
 /* ── Animations ── */
 @keyframes fadeUp { from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)} }
-.btnEditActive { background:rgba(139,105,20,0.15); border-color:rgba(139,105,20,0.4); color:var(--gold); }
+.btnEditActive { background:rgba(139,105,20,0.15); border-color:rgba(139,105,20,0.4); color:var(--gold-deep); }
 .btnSignOut { background:none; border:none; font-family:var(--sans); font-size:0.68rem; color:var(--gold); text-decoration:underline; cursor:pointer; letter-spacing:0.04em; padding:0; transition:opacity 0.15s; }
 .btnSignOut:hover { opacity:0.7; }
 
@@ -236,7 +236,7 @@
 .seekingRow { display:flex; align-items:flex-start; gap:0.75rem; }
 .seekingRowLabel { font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-weight:400; padding-top:0.2rem; flex-shrink:0; width:70px; }
 .seekingTags { display:flex; flex-wrap:wrap; gap:0.35rem; }
-.seekingTag { font-size:0.65rem; padding:0.15rem 0.55rem; border-radius:2px; border:0.5px solid rgba(139,105,20,0.3); color:var(--gold); background:rgba(139,105,20,0.06); font-family:var(--sans); letter-spacing:0.04em; }
+.seekingTag { font-size:0.65rem; padding:0.15rem 0.55rem; border-radius:2px; border:0.5px solid rgba(139,105,20,0.3); color:var(--gold-deep); background:rgba(139,105,20,0.06); font-family:var(--sans); letter-spacing:0.04em; }
 .seekingTagSkill { border-color:rgba(42,122,104,0.3); color:var(--teal); background:rgba(42,122,104,0.06); }
 
 /* Edit-profile modal. One form, one Save, one Cancel. Sized to scroll inside
@@ -260,7 +260,7 @@
 .epChips { display:flex; flex-wrap:wrap; gap:0.35rem; }
 .epChip { border:0.5px solid rgba(26,24,20,0.18); background:transparent; border-radius:999px; padding:0.28rem 0.7rem; font-family:var(--sans); font-size:0.72rem; color:var(--cream); cursor:pointer; transition:background 0.15s, border-color 0.15s; }
 .epChip:hover { border-color:rgba(139,105,20,0.45); }
-.epChipOn { background:rgba(201,168,76,0.16); border-color:rgba(139,105,20,0.55); color:var(--gold); }
+.epChipOn { background:rgba(201,168,76,0.16); border-color:rgba(139,105,20,0.55); color:var(--gold-deep); }
 .epError { font-family:var(--sans); font-size:0.75rem; color:#a05b47; border:0.5px solid rgba(160,91,71,0.35); border-radius:3px; padding:0.5rem 0.7rem; background:rgba(160,91,71,0.06); }
 .epActions { display:flex; justify-content:flex-end; gap:0.6rem; padding:0.9rem 1.25rem; border-top:0.5px solid rgba(26,24,20,0.1); }
 

@@ -160,7 +160,7 @@
 }
 .btnMagic:hover {
   border-color: rgba(139,105,20,0.3);
-  color: var(--gold);
+  color: var(--gold-deep);
   background: rgba(139,105,20,0.04);
 }
 

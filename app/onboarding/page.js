@@ -552,7 +552,7 @@ export default function LandingPage() {
         <div className={styles.heroRight}>
           {members.length === 0 ? (
             <div style={{ display:'flex', alignItems:'center', justifyContent:'center', flex:1 }}>
-              <div style={{ color:'rgba(240,236,227,0.18)', fontSize:'0.78rem', fontWeight:400, textAlign:'center', lineHeight:1.7 }}>
+              <div style={{ color: 'var(--muted)', fontSize:'0.78rem', fontWeight:400, textAlign:'center', lineHeight:1.7 }}>
                 Creatives joining now.<br />Be the first to build your profile.
               </div>
             </div>
@@ -652,7 +652,7 @@ export default function LandingPage() {
                   <strong style={{ color: 'var(--cream)' }}>{form.email}</strong>.
                   Click it to activate your account and access your profile for the first time.
                 </div>
-                <div className={styles.scS} style={{ marginTop: '0.5rem', fontSize: '0.72rem', color: 'rgba(240,236,227,0.35)' }}>
+                <div className={styles.scS} style={{ marginTop: '0.5rem', fontSize: '0.72rem', color: 'var(--muted)' }}>
                   Don't see it? Check your spam folder or contact{' '}
                   <a href="mailto:help@collectiveloft.com" style={{ color: 'var(--gold)', textDecoration: 'none' }}>
                     help@collectiveloft.com
@@ -842,7 +842,7 @@ export default function LandingPage() {
                   </section>
 
                   <section>
-                    <div className={styles.msl}>Work samples <span style={{ fontSize:'0.65rem', color:'rgba(240,236,227,0.25)', fontWeight:400, letterSpacing:'0', textTransform:'none' }}>— optional</span></div>
+                    <div className={styles.msl}>Work samples <span style={{ fontSize:'0.65rem', color: 'var(--muted)', fontWeight:400, letterSpacing:'0', textTransform:'none' }}>— optional</span></div>
                     <label
                       style={{
                         display:'block', border:'0.5px dashed rgba(26,24,20,0.15)', borderRadius:'4px',
@@ -895,7 +895,7 @@ export default function LandingPage() {
                     )}
 
                     <div className={styles.mf} style={{ marginTop: '0.85rem' }}>
-                      <label>Portfolio link <span style={{ color: 'rgba(240,236,227,0.25)', fontSize: '0.65rem' }}>— optional</span></label>
+                      <label>Portfolio link <span style={{ color: 'var(--muted)', fontSize: '0.65rem' }}>— optional</span></label>
                       <input type="url" placeholder="https://yoursite.com · SoundCloud · Behance" value={form.portfolio_link || ''} onChange={e => setForm(f => ({ ...f, portfolio_link: e.target.value }))} />
                     </div>
                   </section>
@@ -1149,7 +1149,7 @@ export default function LandingPage() {
                 <button onClick={onClose} style={{background:'transparent',border:'0.5px solid var(--rule)',color:'var(--muted)',width:'30px',height:'30px',borderRadius:'50%',cursor:'pointer',fontSize:'0.85rem',display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
               </div>
               {!scrolled && (
-                <div style={{background:'rgba(201,168,76,0.08)',borderBottom:'0.5px solid rgba(201,168,76,0.2)',padding:'0.6rem 1.5rem',fontSize:'0.68rem',color:'rgba(201,168,76,0.8)',flexShrink:0}}>
+                <div style={{background:'rgba(201,168,76,0.08)',borderBottom:'0.5px solid rgba(201,168,76,0.2)',padding:'0.6rem 1.5rem',fontSize:'0.68rem',color:'var(--gold-deep)',flexShrink:0}}>
                   ↓ Scroll to the bottom to read the full document and enable acceptance.
                 </div>
               )}
@@ -1188,20 +1188,20 @@ export default function LandingPage() {
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             padding: '0.65rem 1.25rem',
-            borderBottom: '0.5px solid rgba(240,236,227,0.08)',
+            borderBottom: '0.5px solid var(--rule)',
             background: '#0D0B09',
             flexShrink: 0,
           }}>
             <div style={{ fontFamily: 'var(--sans)', fontSize: '1rem', color: 'var(--cream)', fontWeight: 500}}>
               Collective <span style={{ color: 'var(--gold)' }}>Loft</span>
-              <span style={{ fontSize: '0.65rem', color: 'rgba(240,236,227,0.3)', marginLeft: '0.75rem', fontFamily: 'var(--sans)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Platform Demo</span>
+              <span style={{ fontSize: '0.65rem', color: 'var(--muted)', marginLeft: '0.75rem', fontFamily: 'var(--sans)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Platform Demo</span>
             </div>
             <button
               onClick={() => setDemoOpen(false)}
               style={{
                 background: 'transparent',
-                border: '0.5px solid rgba(240,236,227,0.15)',
-                color: 'rgba(240,236,227,0.5)',
+                border: '0.5px solid var(--rule)',
+                color: 'var(--muted)',
                 width: '30px', height: '30px', borderRadius: '50%',
                 cursor: 'pointer', fontSize: '0.85rem',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',

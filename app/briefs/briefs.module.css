@@ -106,22 +106,22 @@
 
 /* Discipline tags */
 .dtag { font-size: 0.65rem; padding: 0.1rem 0.42rem; border-radius: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
-.dtV { background: rgba(139,105,20,0.08);  border: 0.5px solid rgba(139,105,20,0.25);  color: var(--gold); }
+.dtV { background: rgba(139,105,20,0.08);  border: 0.5px solid rgba(139,105,20,0.25);  color: var(--gold-deep); }
 .dtM { background: rgba(42,122,104,0.08);  border: 0.5px solid rgba(42,122,104,0.25);  color: var(--teal); }
-.dtW { background: rgba(120,80,160,0.08);  border: 0.5px solid rgba(120,80,160,0.25);  color: #7850a0; }
-.dtD { background: rgba(60,100,160,0.08);  border: 0.5px solid rgba(60,100,160,0.25);  color: #3c64a0; }
-.dtF { background: rgba(160,80,90,0.08);   border: 0.5px solid rgba(160,80,90,0.25);   color: #a0505a; }
+.dtW { background: rgba(120,80,160,0.08);  border: 0.5px solid rgba(120,80,160,0.25);  color: #6C4893; }
+.dtD { background: rgba(60,100,160,0.08);  border: 0.5px solid rgba(60,100,160,0.25);  color: #34598F; }
+.dtF { background: rgba(160,80,90,0.08);   border: 0.5px solid rgba(160,80,90,0.25);   color: #8C4550; }
 .ctEx { background: rgba(42,122,104,0.06);  border: 0.5px solid rgba(42,122,104,0.22);  color: var(--teal); }
-.ctPd { background: rgba(139,105,20,0.06);  border: 0.5px solid rgba(139,105,20,0.22);  color: var(--gold); }
-.ctRs { background: rgba(120,80,160,0.06);  border: 0.5px solid rgba(120,80,160,0.22);  color: #7850a0; }
+.ctPd { background: rgba(139,105,20,0.06);  border: 0.5px solid rgba(139,105,20,0.22);  color: var(--gold-deep); }
+.ctRs { background: rgba(120,80,160,0.06);  border: 0.5px solid rgba(120,80,160,0.22);  color: #6C4893; }
 
 /* AV colours */
-.avGold  { background: rgba(139,105,20,0.15);  color: var(--gold); }
+.avGold  { background: rgba(139,105,20,0.15);  color: var(--gold-deep); }
 .avTeal  { background: rgba(42,122,104,0.15);  color: var(--teal); }
-.avPurp  { background: rgba(120,80,160,0.15);  color: #7850a0; }
-.avBlue  { background: rgba(60,100,160,0.15);  color: #3c64a0; }
-.avRose  { background: rgba(160,80,90,0.15);   color: #a0505a; }
-.avGreen { background: rgba(80,140,80,0.15);   color: #376F37; }
+.avPurp  { background: rgba(120,80,160,0.15);  color: #6C4893; }
+.avBlue  { background: rgba(60,100,160,0.15);  color: #34598F; }
+.avRose  { background: rgba(160,80,90,0.15);   color: #8C4550; }
+.avGreen { background: rgba(80,140,80,0.15);   color: #316431; }
 
 /* ── Detail panel ── */
 .detailPanel { overflow-y: auto; display: flex; flex-direction: column; background: var(--bg); }
@@ -310,7 +310,7 @@
   margin-left: auto;
   background: none;
   border: none;
-  color: rgba(160,80,90,0.6);
+  color: #8C4550;
   cursor: pointer;
   font-size: 0.7rem;
   padding: 0.1rem 0.3rem;
@@ -318,12 +318,12 @@
   transition: all 0.15s;
   flex-shrink: 0;
 }
-.biDelete:hover { color: #a0505a; background: rgba(160,80,90,0.08); }
+.biDelete:hover { color: #8C4550; background: rgba(160,80,90,0.08); }
 
 .btnDeleteBrief {
   background: transparent;
   border: 0.5px solid rgba(160,80,90,0.3);
-  color: #a0505a;
+  color: #8C4550;
   padding: 0.45rem 1rem;
   font-family: var(--sans);
   font-size: 0.65rem;

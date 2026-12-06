@@ -49,7 +49,7 @@ function Avatar({ p, size = 40 }) {
   return (
     <div style={{
       width: size, height: size, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-      background: 'rgba(201,168,76,0.15)', color: 'var(--gold)', display: 'flex',
+      background: 'rgba(201,168,76,0.15)', color: 'var(--gold-deep)', display: 'flex',
       alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--serif)',
       fontSize: size > 44 ? '1.1rem' : '0.85rem', fontWeight: 600,
     }}>
@@ -249,7 +249,7 @@ function HellosInner() {
                     <div style={{ display:'flex', alignItems:'center', gap:'0.5rem' }}>
                       <span style={{ fontFamily:'var(--sans)', fontSize:'0.8rem', fontWeight:600, color:'var(--cream)' }}>{fullName(c.person)}</span>
                       {c.unread > 0 && (
-                        <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:700, color:'var(--gold)', background:'rgba(201,168,76,0.15)', padding:'1px 6px', borderRadius:'2px' }}>{c.unread} new</span>
+                        <span style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', fontWeight:700, color:'var(--gold-deep)', background:'rgba(201,168,76,0.15)', padding:'1px 6px', borderRadius:'2px' }}>{c.unread} new</span>
                       )}
                     </div>
                     <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--muted)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>

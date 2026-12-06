@@ -39,7 +39,7 @@
   font-size: 0.65rem; font-weight: 500;
 }
 .stepDone .stepNum   { background: rgba(86,179,156,0.2);  color: var(--teal); border: 0.5px solid rgba(86,179,156,0.35); }
-.stepActive .stepNum { background: rgba(201,168,76,0.15); color: var(--gold); border: 0.5px solid rgba(201,168,76,0.4); }
+.stepActive .stepNum { background: rgba(201,168,76,0.15); color: var(--gold-deep); border: 0.5px solid rgba(201,168,76,0.4); }
 .stepUpcoming .stepNum { background: rgba(26,24,20,0.05); color: var(--muted); border: 0.5px solid rgba(26,24,20,0.1); }
 .stepLabel { font-size: 0.65rem; font-weight: 400; }
 .stepDone .stepLabel    { color: var(--muted); }
@@ -81,7 +81,7 @@
   border: 2px solid var(--bg1); margin-right: -5px; flex-shrink: 0;
 }
 .ctxAv:last-child { margin-right: 0; }
-.avGold { background: rgba(201,168,76,0.18); color: var(--gold); }
+.avGold { background: rgba(201,168,76,0.18); color: var(--gold-deep); }
 .avTeal { background: rgba(86,179,156,0.18); color: var(--teal); }
 .ctxInfo { flex: 1; }
 .ctxTitle { font-size: 0.78rem; font-weight: 500; color: var(--cream); margin-bottom: 0.1rem; }
@@ -191,7 +191,7 @@
   padding: 0.38rem 0.5rem;
   font-family: var(--sans);
   font-size: 0.68rem;
-  color: rgba(201,168,76,0.65);
+  color: var(--gold);
   text-align: center;
   outline: none;
   flex-shrink: 0;
@@ -261,7 +261,7 @@
   display: flex; align-items: center; justify-content: center;
   font-size: 0.65rem; cursor: pointer; transition: all 0.15s;
 }
-.delChkOn { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.35); color: var(--gold); }
+.delChkOn { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.35); color: var(--gold-deep); }
 .delText { font-size: 0.72rem; color: var(--faint); font-weight: 400; flex: 1; }
 .delTextOn { color: var(--dim); }
 
@@ -291,9 +291,9 @@
   text-transform: uppercase;
   margin-bottom: 0.4rem;
 }
-.badgeEx { background: rgba(86,179,156,0.1);  border: 0.5px solid rgba(86,179,156,0.3);  color: rgba(86,179,156,0.85); }
-.badgePd { background: rgba(201,168,76,0.1);  border: 0.5px solid rgba(201,168,76,0.3);  color: rgba(201,168,76,0.85); }
-.badgeRs { background: rgba(160,120,208,0.1); border: 0.5px solid rgba(160,120,208,0.3); color: rgba(160,120,208,0.85); }
+.badgeEx { background: rgba(86,179,156,0.1);  border: 0.5px solid rgba(86,179,156,0.3);  color: var(--teal); }
+.badgePd { background: rgba(201,168,76,0.1);  border: 0.5px solid rgba(201,168,76,0.3);  color: var(--gold-deep); }
+.badgeRs { background: rgba(160,120,208,0.1); border: 0.5px solid rgba(160,120,208,0.3); color: #6C4893; }
 .typeDesc { font-size: 0.65rem; color: var(--muted); line-height: 1.5; font-weight: 400; }
 
 /* RIGHTS */
@@ -411,7 +411,7 @@
   font-weight: 400;
   line-height: 1.45;
 }
-.protectionItem::before { content: '○'; color: rgba(86,179,156,0.55); font-size: 0.65rem; flex-shrink: 0; margin-top: 1px; }
+.protectionItem::before { content: '○'; color: var(--teal); font-size: 0.65rem; flex-shrink: 0; margin-top: 1px; }
 
 .btnSidebarSend {
   width: 100%;

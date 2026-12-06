@@ -177,9 +177,9 @@
   right: 0;
 }
 
-.avG { background: rgba(139,105,20,0.15); color: var(--gold); }
+.avG { background: rgba(139,105,20,0.15); color: var(--gold-deep); }
 .avT { background: rgba(42,122,104,0.15); color: var(--teal); }
-.avR { background: rgba(160,80,90,0.15); color: #a0505a; }
+.avR { background: rgba(160,80,90,0.15); color: #8C4550; }
 
 .mcName { font-size: 0.78rem; font-weight: 500; margin-bottom: 0.12rem; color: var(--cream); }
 .mcRole {
@@ -263,7 +263,7 @@
 }
 .manifestoTxt {
   font-family: var(--serif);
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-size: clamp(1.2rem, 2vw, 1.3rem); font-weight: 500;
   font-style: italic;
   color: var(--muted);
   line-height: 1.5;
@@ -282,7 +282,7 @@
   border-right: 0.5px solid var(--rule);
 }
 .hi:last-child { border-right: none; }
-.hiNum { font-family: var(--serif); font-size: 2rem; color: rgba(139,105,20,0.25); font-weight: 500; margin-bottom: 0.65rem; }
+.hiNum { font-family: var(--serif); font-size: 2rem; color: var(--gold); font-weight: 500; margin-bottom: 0.65rem; }
 .hiTitle { font-family: var(--sans); font-size: 0.88rem; color: var(--cream); margin-bottom: 0.35rem; font-weight: 500;}
 .hiDesc { font-size: 0.72rem; color: var(--muted); line-height: 1.65; font-weight: 400; }
 

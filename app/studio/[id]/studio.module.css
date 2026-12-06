@@ -60,7 +60,7 @@
   background: rgba(139,105,20,0.15);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--sans); font-size: 0.75rem; font-weight: 700;
-  color: var(--gold); flex-shrink: 0;
+  color: var(--gold-deep); flex-shrink: 0;
 }
 .sbName { font-size: 0.72rem; font-weight: 500; color: var(--cream); line-height: 1.2; }
 .sbRole { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
@@ -107,12 +107,12 @@
 .studioMeta { display: flex; align-items: center; gap: 0.65rem; font-size: 0.65rem; color: var(--muted); flex-wrap: wrap; }
 .statusPill { font-size: 0.65rem; padding: 0.12rem 0.5rem; border-radius: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
 .pillActive   { background: rgba(42,122,104,0.1);  border: 0.5px solid rgba(42,122,104,0.28);  color: var(--teal); }
-.pillComplete { background: rgba(139,105,20,0.1);  border: 0.5px solid rgba(139,105,20,0.28);  color: var(--gold); }
+.pillComplete { background: rgba(139,105,20,0.1);  border: 0.5px solid rgba(139,105,20,0.28);  color: var(--gold-deep); }
 .mainHdrRight { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; padding-top: 0.15rem; }
 .collabAvs { display: flex; }
 .collabAv { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 500; border: 2px solid var(--bg); margin-left: -5px; }
 .collabAv:first-child { margin-left: 0; }
-.avGold { background: rgba(139,105,20,0.15); color: var(--gold); }
+.avGold { background: rgba(139,105,20,0.15); color: var(--gold-deep); }
 .avTeal { background: rgba(42,122,104,0.15); color: var(--teal); }
 .btnProposeClose { font-size: 0.65rem; padding: 0.3rem 0.75rem; border-radius: 2px; background: transparent; border: 0.5px solid var(--rule); color: var(--muted); cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.15s; white-space: nowrap; }
 .btnProposeClose:hover { border-color: rgba(160,80,90,0.4); color: #a0505a; }
@@ -250,7 +250,7 @@
 .endorseTags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .endorseTag { font-size: 0.68rem; padding: 0.28rem 0.75rem; border-radius: 2px; border: 0.5px solid var(--rule); color: var(--muted); cursor: pointer; transition: all 0.15s; font-family: var(--sans); background: transparent; }
 .endorseTag:hover { border-color: rgba(26,24,20,0.25); }
-.on { border-color: rgba(139,105,20,0.4) !important; color: var(--gold) !important; background: rgba(139,105,20,0.07) !important; }
+.on { border-color: rgba(139,105,20,0.4) !important; color: var(--gold-deep) !important; background: rgba(139,105,20,0.07) !important; }
 .rmField { display: flex; flex-direction: column; gap: 0.35rem; }
 .rmField label { font-size: 0.72rem; color: var(--cream); }
 .rmField textarea { background: var(--bg); border: 0.5px solid var(--rule); border-radius: 3px; padding: 0.6rem 0.75rem; font-family: var(--sans); font-size: 0.8rem; color: var(--cream); outline: none; width: 100%; resize: vertical; min-height: 80px; line-height: 1.6; transition: border-color 0.15s; }
@@ -309,7 +309,7 @@
 
 .msColActions { display: flex; align-items: center; gap: 0.2rem; }
 .msActBtn { background: none; border: none; cursor: pointer; font-size: 0.68rem; padding: 0.2rem 0.3rem; border-radius: 2px; color: var(--muted); transition: all 0.15s; font-family: var(--sans); }
-.msActBtn:hover { color: var(--gold); background: rgba(139,105,20,0.08); }
+.msActBtn:hover { color: var(--gold-deep); background: rgba(139,105,20,0.08); }
 .msActBtn:disabled { opacity: 0.2; cursor: not-allowed; }
 .msActDelete:hover { color: #a0505a !important; background: rgba(160,80,90,0.08) !important; }
 

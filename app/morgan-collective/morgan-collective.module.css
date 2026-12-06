@@ -29,7 +29,7 @@
 .secBody b { color: var(--cream); font-weight: 600; }
 .secBody p { margin-bottom: 16px; }
 
-.pullquote { font-family: var(--serif); font-style: italic; font-size: clamp(22px,3.4vw,32px); font-weight: 500; line-height: 1.35; color: var(--cream); margin: 12px 0; padding-left: 24px; border-left: 2px solid #C9A84C; }
+.pullquote { font-family: var(--serif); font-style: italic; font-size: clamp(24px,3.4vw,32px); font-weight: 500; line-height: 1.35; color: var(--cream); margin: 12px 0; padding-left: 24px; border-left: 2px solid #C9A84C; }
 
 /* FOUNDERS */
 .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 12px; }

@@ -80,7 +80,7 @@ export default function GuidePage() {
           </p>
           <p className={styles.p}>
             Membership is <strong>$10 a month</strong>, and what it buys is the right to{' '}
-            <strong>start things</strong>: posting a Collab Brief, and reaching out to someone first. There is a
+            <strong>start things</strong>: posting a Collab Brief, and proposing Collab Terms to someone. Saying hello is free for everyone, so you can get to know a person before either of you commits to anything. There is a
             7-day free trial, your
             card is not charged until it ends, and you can cancel anytime before then at no cost. Checkout runs
             through Paddle, our merchant of record, which also handles any sales tax or VAT for your country, so
@@ -89,12 +89,12 @@ export default function GuidePage() {
           <p className={styles.p}>
             That split is deliberate. The person starting a project has a budget. The person answering is looking
             for work, and charging them to be found is the thing this platform was built to argue against. It also
-            puts the filter where it belongs: people who exploit creatives do it by contacting a great many at
-            once, and that is exactly the side that costs money here.
+            puts the filter where it belongs: a free hello is capped at ten new conversations a day, and putting a
+            formal collaboration in front of someone is the step that costs money.
           </p>
           <div className={styles.callout}>
             <div className={styles.calloutLbl}>Founding members</div>
-            <p>If you joined through a founding claim link, your first 90 days carry full membership, including posting briefs and reaching out. No card is needed. When the 90 days end you become a free member, keeping your profile, your rating and your badge, and you add a card whenever you want to start something of your own again.</p>
+            <p>If you joined through a founding claim link, your first 90 days carry full membership, including posting briefs and proposing Collab Terms. No card is needed. When the 90 days end you become a free member, keeping your profile, your rating and your badge, and you add a card whenever you want to start something of your own again.</p>
           </div>
           <p className={styles.p}>
             Manage or cancel your plan anytime from your profile. Cancelling stops the next renewal, you keep

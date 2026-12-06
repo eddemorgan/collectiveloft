@@ -53,7 +53,7 @@ export default function SubscriptionGuard({ children }) {
         .single()
 
       // No paywall here any more. Membership decides what you can START, not
-      // whether you can be here: posting a brief and reaching out first are the
+      // whether you can be here: posting a brief and proposing Collab Terms are the
       // paid actions, gated at their own buttons and enforced by the insert
       // policies on briefs and collab_terms. A free member is a real member,
       // and locking them out would empty the room of exactly the people the

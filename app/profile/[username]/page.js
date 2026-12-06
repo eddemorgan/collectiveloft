@@ -10,6 +10,8 @@ import { locationLabel } from '../../../lib/labels'
 import { eduDomain } from '../../../lib/students'
 import { MARKETING_CONSENT_TEXT } from '../../../lib/legal'
 import MemberMenu from '../../components/MemberMenu'
+import { useMembership } from '../../hooks/useMembership'
+import { upgradeHref } from '../../../lib/membership'
 import styles from './profile.module.css'
 
 const SKILL_LEVEL_LABELS = ['', 'Beginner', 'Developing', 'Proficient', 'Advanced', 'Expert']
@@ -632,7 +634,7 @@ export default function ProfilePage() {
   const [loading,          setLoading]          = useState(true)
   const [notFound,         setNotFound]         = useState(false)
   const [activeTab,        setActiveTab]        = useState('about')
-  const [connected,        setConnected]        = useState(false)
+  const { canInitiate } = useMembership()
   const [isOwner,          setIsOwner]          = useState(false)
   // Inline pencil editing is retired: text edits live in the one modal form.
   // editMode stays only so the old Editable spans render as plain text.
@@ -1166,8 +1168,9 @@ export default function ProfilePage() {
             </div>
             {!isOwner&&(
               <div className={styles.actionBtns}>
-                <button className={styles.btnMessage}>Message</button>
-                <button className={styles.btnConnect} onClick={()=>setConnected(true)} style={connected?{background:'var(--teal)'}:{}}>{connected?'✦ Sent':'+ Connect'}</button>
+                {/* Saying hello is free for every member. Proposing Collab Terms is the paid step (Terms 3.0). */}
+                <button className={styles.btnMessage} onClick={()=>router.push(`/hellos?with=${profile.id}`)}>Say hello</button>
+                <button className={styles.btnConnect} onClick={()=>router.push(canInitiate?`/terms?with=${profile.id}`:upgradeHref('reach'))}>Propose terms</button>
               </div>
             )}
           </div>

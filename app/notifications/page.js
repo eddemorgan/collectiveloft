@@ -24,6 +24,7 @@ function timeAgo(dateStr) {
 const TYPE_STYLE = {
   application:   { icon: '✉', iconColor: 'rgba(160,120,208,0.18)', tag: 'New application', tagColor: '#a078d0' },
   term_review:   { icon: '📋', iconColor: 'rgba(201,168,76,0.18)', tag: 'Action required', tagColor: '#C9A84C' },
+  hello:         { icon: '✦', iconColor: 'rgba(201,168,76,0.14)', tag: 'Hello',           tagColor: '#8B6914' },
   rating_prompt: { icon: '★', iconColor: 'rgba(86,179,156,0.18)', tag: 'Rate now',        tagColor: '#56B39C' },
   default:       { icon: '◈', iconColor: 'rgba(86,140,195,0.18)', tag: null,              tagColor: '#568cc3' },
 }
@@ -165,7 +166,7 @@ export default function NotificationsPage() {
           <div style={{ textAlign:'center', padding:'4rem 2rem', background:'var(--bg1)', border:'0.5px solid rgba(26,24,20,0.06)', borderRadius:'6px' }}>
             <div style={{ fontSize:'2rem', marginBottom:'0.75rem', opacity:0.3 }}>✉</div>
             <div style={{ fontFamily:'var(--serif)', fontSize:'1.1rem', color:'var(--cream)', marginBottom:'0.4rem' }}>All caught up.</div>
-            <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--muted)', lineHeight:1.65 }}>No applications, terms, or rating prompts right now. When something needs your attention, it&apos;ll show up here.</div>
+            <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--muted)', lineHeight:1.65 }}>No hellos, applications, terms, or rating prompts right now. When something needs your attention, it&apos;ll show up here.</div>
           </div>
         ) : (
           <>

@@ -155,7 +155,7 @@ export default function SubscribePage() {
   // has, which is the honest way round to write it.
   const features = [
     'Post a brief. Say what you are making and who you need, and let the right people come to you.',
-    'Reach out first, to anyone here, and set the terms yourself.',
+    'Propose Collab Terms to anyone here, and set the terms yourself. Saying hello is free for everyone.',
     'Start as many collaborations as you can carry. No cap, no per-project fee.',
     'You keep everything a free member has: your profile, your portfolio, your rating, and every collaboration already running.',
   ]

@@ -44,7 +44,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: 'How much does Collective Loft cost?',
-        a: 'Joining is free. Membership is $10 per month after a 7-day free trial, and enrolled students pay nothing at all. What the $10 buys is the right to start things: posting a Collab Brief, and reaching out to someone first. Being found, answering, agreeing terms, working in the Loft Studio, getting paid and building a rating are free for every member, always.',
+        a: 'Joining is free. Membership is $10 per month after a 7-day free trial, and enrolled students pay nothing at all. What the $10 buys is the right to start things: posting a Collab Brief, and proposing Collab Terms to someone. Saying hello, being found, answering, agreeing terms, working in the Loft Studio, getting paid and building a rating are free for every member, always.',
       },
       {
         q: 'Why does Collective Loft charge a subscription?',
@@ -60,7 +60,7 @@ const FAQ_GROUPS = [
       },
       {
         q: 'Is there a free version?',
-        a: 'Joining is free, and a free member is a real member. You get a profile, you appear in Discover and Discipline Matching, other members can reach you, and when they do you can agree terms, work in the Loft Studio, get paid, and build a rating from finished work. It never expires and never needs a card. Membership at $10 a month buys the right to START things: posting a Collab Brief, and reaching out to someone first. The person starting a project has a budget. The person answering is looking for work, and charging them to be found is the thing this platform was built to argue against.',
+        a: 'Joining is free, and a free member is a real member. You get a profile, you appear in Discover and Discipline Matching, other members can reach you, and when they do you can agree terms, work in the Loft Studio, get paid, and build a rating from finished work. It never expires and never needs a card. Saying hello to anyone here is free too. Membership at $10 a month buys the right to START things: posting a Collab Brief, and proposing Collab Terms to someone. The person starting a project has a budget. The person answering is looking for work, and charging them to be found is the thing this platform was built to argue against.',
       },
       {
         q: 'What happens if I cancel?',
@@ -89,7 +89,7 @@ const FAQ_GROUPS = [
       },
       {
         q: 'What happens when the founding 90 days end?',
-        a: 'You become a free member, keeping your profile, your portfolio, your rating and your founding badge, which stays permanently. What ends is the ability to start things: posting briefs and reaching out first. Add a card at $10 a month whenever you want that back.',
+        a: 'You become a free member, keeping your profile, your portfolio, your rating and your founding badge, which stays permanently. What ends is the ability to start things: posting briefs and proposing Collab Terms. Saying hello stays free. Add a card at $10 a month whenever you want that back.',
       },
     ],
   },

@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { canInitiate as canInitiateFn, membershipTier } from '../../lib/membership'
 
-// Whether the signed-in member may start things: post a brief, or reach out
-// first. Everything else on the platform is open to every member, so this is
+// Whether the signed-in member may start things: post a brief, or propose
+// Collab Terms. Saying hello is free and never asks this. Everything else on the platform is open to every member, so this is
 // the only membership question the UI ever needs to ask.
 //
 // It is a courtesy, not a control. The insert policies on briefs and

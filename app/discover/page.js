@@ -5,8 +5,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
-import { useMembership } from '../hooks/useMembership'
-import { upgradeHref } from '../../lib/membership'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import styles from './discover.module.css'
@@ -82,7 +80,6 @@ function distanceMiles(lat1, lng1, lat2, lng2) {
 
 export default function DiscoverPage() {
   const router = useRouter()
-  const { canInitiate } = useMembership()
   const { loading: authLoading, user } = useAuth()
 
   const [creatives,     setCreatives]     = useState([])
@@ -207,13 +204,12 @@ export default function DiscoverPage() {
     setLocation(''); setSearch(''); setSortMode('recent'); clearRadius()
   }
 
-  // Reaching out is the paid action. A free member is sent to the upgrade page
-  // with the reason, rather than to a terms form the database will refuse.
-  function handleReachOut(e, id) {
+  // Saying hello is free for every member (2026-12-06). Collab Terms stay the
+  // paid step, and live inside the conversation once two people have talked.
+  function handleHello(e, id) {
     e.preventDefault()
     e.stopPropagation()
-    if (!canInitiate) { router.push(upgradeHref('reach')); return }
-    router.push(`/terms?with=${id}`)
+    router.push(`/hellos?with=${id}`)
   }
 
   if (authLoading) return null
@@ -398,8 +394,8 @@ export default function DiscoverPage() {
                         <div className={styles.cardFooter}>
                           <span className={styles.cardLocation}>📍 {loc}</span>
                           <span className={styles.cardCollabs}>◎ {c.collabs_count || 0} collabs</span>
-                          <button className={styles.cardConnect} onClick={e => handleReachOut(e, c.id)}>
-                            Reach out
+                          <button className={styles.cardConnect} onClick={e => handleHello(e, c.id)}>
+                            Say hello
                           </button>
                         </div>
                       </div>

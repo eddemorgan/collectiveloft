@@ -65,7 +65,7 @@ export default function StudentsPage() {
         <h2 className={styles.h2}>Not a student discount. The whole thing.</h2>
         <p className={styles.p}>
           Free students hold full membership. You appear in Discover and Matching. You post briefs
-          that say what you&rsquo;re making and who you need. You reach out first. You agree
+          that say what you&rsquo;re making and who you need. You say hello to anyone and propose terms. You agree
           compensation, rights, and timeline in writing before a single note or frame gets made,
           and then you work in a Loft Studio built for exactly that: files, milestones, and
           messages in one room. When it&rsquo;s done, you rate each other, and the finished work

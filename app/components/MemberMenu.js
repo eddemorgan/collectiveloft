@@ -30,6 +30,7 @@ export default function MemberMenu() {
           <Link href="/briefs" onClick={toggle}>Collabs<span className={styles.mSub}>Open briefs and invitations</span></Link>
           <Link href="/matching" onClick={toggle}>Matching</Link>
           <Link href="/my-studios" onClick={toggle}>My Loft Studios</Link>
+          <Link href="/hellos" onClick={toggle}>Hellos<span className={styles.mSub}>Say hello, free for every member</span></Link>
           <Link href="/notifications" onClick={toggle}>Notifications</Link>
         </div>
         <div className={styles.menuSec}>

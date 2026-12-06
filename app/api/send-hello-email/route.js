@@ -4,6 +4,7 @@ import { helloEmailHtml } from '../../../lib/emails'
 // Emails the recipient of a hello.
 // Guard: the caller must be the hello's sender, and the hello must be fresh.
 // The recipient comes from the database row, never from the request body.
+// Each hello is emailed at most once (emailed_at is claimed before sending).
 // Throttle: a conversation produces at most one email every 6 hours per
 // direction, so a back-and-forth chat does not flood anyone's inbox. The
 // Message Center notice still updates on every hello.
@@ -39,6 +40,15 @@ export async function POST(request) {
       .gte('created_at', since)
       .lt('created_at', hello.created_at)
     if (recent > 0) return Response.json({ ok: true, skipped: 'emailed recently' })
+
+    // Claim the hello so a repeated call can never send its email twice.
+    const { data: claimed } = await supabase
+      .from('hellos')
+      .update({ emailed_at: new Date().toISOString() })
+      .eq('id', hello.id)
+      .is('emailed_at', null)
+      .select('id')
+    if (!claimed || claimed.length === 0) return Response.json({ ok: true, skipped: 'already emailed' })
 
     const { data: recipient } = await supabase
       .from('profiles').select('email, firstname, deleted_at').eq('id', hello.recipient_id).single()

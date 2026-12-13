@@ -67,7 +67,7 @@ export default function HelpPage() {
             <span className={styles.mark}>&#10022;</span>
             <span>
               <span className={styles.wm}>Collective <em>Loft</em></span>
-              <span className={styles.tag}>Where creatives find each other</span>
+              <span className={styles.tag}>Ideas need people. Find yours.</span>
             </span>
           </Link>
           <Link href="/" className={styles.navBack}>&larr; Back to Collective Loft</Link>

@@ -61,7 +61,7 @@ export default async function Image() {
             display: 'flex',
           }}
         >
-          Where creatives find each other
+          Ideas need people. Find yours.
         </div>
         <div
           style={{

@@ -76,7 +76,7 @@ export default function CloseAccountPage() {
           <span className={styles.mark}>✦</span>
           <span>
             <span className={styles.wm}>Collective <em>Loft</em></span>
-            <span className={styles.tag}>Where creatives find each other</span>
+            <span className={styles.tag}>Ideas need people. Find yours.</span>
           </span>
         </Link>
       </nav>

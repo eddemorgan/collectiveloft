@@ -37,17 +37,18 @@ const SOCIALS = [
   },
 ]
 
-export default function Footer() {
+// dark: the home page ends on a dark section (mockup B), so its footer is dark too.
+export default function Footer({ dark = false }) {
   const { member, profileHref } = useIsMember()
   return (
-    <footer className={styles.foot}>
+    <footer className={`${styles.foot} ${dark ? styles.dark : ''}`}>
       <div className={styles.footInner}>
         <div className={styles.footTop}>
           <Link href="/" className={styles.brand}>
             <span className={styles.mark}>✦</span>
             <span>
               <span className={styles.wm}>Collective <em>Loft</em></span>
-              <span className={styles.tag}>Where creatives find each other</span>
+              <span className={styles.tag}>Ideas need people. Find yours.</span>
             </span>
           </Link>
           <div className={styles.footLinks}>
@@ -56,7 +57,7 @@ export default function Footer() {
               <Link href="/how-it-works">How It Works</Link>
               <Link href="/browse">Discover</Link>
               <Link href="/guide">Member Guide</Link>
-              <a href="https://collectiveloft.com/blog">The Brief</a>
+              <a href="https://collectiveloft.com/blog">The Journal</a>
             </div>
             <div className={styles.fcol}>
               <div className={styles.fcolL}>Company</div>
@@ -82,7 +83,7 @@ export default function Footer() {
           </div>
         </div>
         <div className={styles.footBot}>
-          <div className={styles.fine}>© {new Date().getFullYear()} Collective Loft</div>
+          <div className={styles.fine}>© {new Date().getFullYear()} Morgan Collective Group LLC. Collective Loft is a Morgan Collective Group business.</div>
           <div className={styles.socials}>
             {SOCIALS.map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={styles.social}>
@@ -91,7 +92,7 @@ export default function Footer() {
             ))}
           </div>
           <div className={styles.fine}>
-            <a href="https://www.persnicketypenguin.com" target="_blank" rel="noopener noreferrer" className={styles.credit}>A Persnickety Penguin Website</a>
+            <a href="https://www.persnicketypenguin.com" target="_blank" rel="noopener noreferrer" className={styles.credit}>Site by Persnickety Penguin</a>
           </div>
         </div>
       </div>

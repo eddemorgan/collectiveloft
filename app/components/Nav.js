@@ -111,7 +111,7 @@ export default function Nav() {
           lineHeight: 1,
           color: '#5C5448',
         }}>
-          Where creatives find each other
+          Ideas need people. Find yours.
         </span>
       </Link>
  

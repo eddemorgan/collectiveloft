@@ -37,7 +37,7 @@ export default function MemberMenu() {
           <div className={styles.menuLabel}>Learn</div>
           <Link href="/guide" onClick={toggle}>Member guide<span className={styles.mSub}>Everything from your profile to getting paid</span></Link>
           <Link href="/how-it-works" onClick={toggle}>How it works</Link>
-          <a href="https://collectiveloft.com/blog" onClick={toggle}>The Brief<span className={styles.mSub}>Our journal for the creative class</span></a>
+          <a href="https://collectiveloft.com/blog" onClick={toggle}>The Journal<span className={styles.mSub}>On making things with other people</span></a>
         </div>
         <div className={styles.menuSec}>
           <div className={styles.menuLabel}>Company</div>

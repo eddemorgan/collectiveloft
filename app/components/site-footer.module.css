@@ -23,3 +23,12 @@
 .socials { display: flex; gap: 18px; align-items: center; justify-content: center; }
 .social { color: var(--muted); display: inline-flex; transition: color 0.2s, transform 0.2s; }
 .social:hover { color: var(--gold); transform: translateY(-2px); }
+
+/* Dark footer (home page, mockup B). Gold on the dark ground is #C9A84C (7.8:1);
+   secondary text is cream at 80% (R5.6/C18: 72 to 80%, never the old 38%). */
+.dark { background: var(--dark); border-top-color: rgba(201,168,76,0.3); margin-top: 0; }
+.dark .footTop { border-bottom-color: rgba(201,168,76,0.25); }
+.dark .wm { color: #F0ECE3; }
+.dark .wm em, .dark .mark, .dark .fcolL { color: var(--dark-gold); }
+.dark .tag, .dark .fine, .dark .fcol a, .dark .social { color: rgba(240,236,227,0.8); }
+.dark .fcol a:hover, .dark .credit:hover, .dark .social:hover { color: #F0ECE3; }

@@ -5,16 +5,20 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import styles from './landing.module.css'
 import Footer from './components/Footer'
+import WorkCarousel from './components/WorkCarousel'
 import { supabase } from '../lib/supabase'
 
-const DISCIPLINES = ['Visual Art','Music','Writing','Design & Web','Film & Video','Photography','Performance','Creative Tech']
-
+// The home page, per C17: mockup B from the Loft repositioning (light page,
+// dark closing section and footer). Copy is the agreed pitch (R3) and the
+// C2 to C6 wording; sizes and colours follow R5.6.
 export default function Home() {
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const toggle = () => setMenuOpen(o => !o)
 
-  // Signed-in members get "My Profile" instead of Sign in / Join.
+  // A signed-in member typing collectiveloft.com is going home, and home is
+  // their profile, not the brochure. replace() rather than push(), so the
+  // back button does not bounce them off this page again.
   const [member, setMember] = useState(null)
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
@@ -28,9 +32,6 @@ export default function Home() {
         ? `/profile/${profile.firstname.toLowerCase()}-${profile.lastname.toLowerCase()}`
         : '/onboarding'
       setMember({ href })
-      // A signed-in member typing collectiveloft.com is going home, and home
-      // is their profile, not the brochure. replace() rather than push(), so
-      // the back button does not bounce them off the landing page again.
       router.replace(href)
     })
   }, [])
@@ -39,142 +40,119 @@ export default function Home() {
     <div className={styles.page}>
       <nav className={styles.nav}>
         <div className={styles.navInner}>
-          <Link href="/" className={styles.brand}>
-            <span className={styles.mark}>✦</span>
-            <span>
-              <span className={styles.wm}>Collective <em>Loft</em></span>
-              <span className={styles.tag}>Where creatives find each other</span>
-            </span>
+          <Link href="/" className={styles.lock} aria-label="Collective Loft, home">
+            <span className={styles.wm}><span className={styles.star}>✦</span> Collective <em>Loft</em></span>
+            <span className={styles.lockRule} />
+            <span className={styles.tag}>Ideas need people. Find yours.</span>
           </Link>
           <div className={styles.navRight}>
+            <Link href="/how-it-works" className={styles.navLink}>How it works</Link>
+            <Link href="/browse" className={styles.navLink}>Browse creatives</Link>
+            <a href="https://collectiveloft.com/blog" className={styles.navLink}>The Journal</a>
             {member ? (
-              <Link href={member.href} className={styles.join}>My Profile</Link>
+              <Link href={member.href} className={styles.btn}>My profile</Link>
             ) : (
               <>
-                <Link href="/login" className={styles.signin}>Sign in</Link>
-                <Link href="/signup" className={styles.join}>Join Collective Loft</Link>
+                <Link href="/login" className={styles.navLink}>Sign in</Link>
+                <Link href="/signup" className={styles.btn}>Join free</Link>
               </>
             )}
-            <button
-              className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
-              onClick={toggle}
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-            >
-              <span></span><span></span><span></span>
-            </button>
           </div>
+          <button
+            className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
+            onClick={toggle}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </nav>
 
-      <div
-        className={`${styles.scrim} ${menuOpen ? styles.scrimOpen : ''}`}
-        onClick={toggle}
-      />
-      <aside className={`${styles.menu} ${menuOpen ? styles.menuOpen : ''}`}>
+      <div className={`${styles.scrim} ${menuOpen ? styles.scrimOpen : ''}`} onClick={toggle} />
+      <aside className={`${styles.menu} ${menuOpen ? styles.menuOpen : ''}`} aria-hidden={!menuOpen}>
         <div className={styles.menuSec}>
-          <div className={styles.menuLabel}>The platform</div>
           <Link href="/how-it-works" onClick={toggle}>How it works<span className={styles.mSub}>From first hello to finished work</span></Link>
-          <Link href="/browse" onClick={toggle}>Discover creatives<span className={styles.mSub}>Browse who&apos;s already here</span></Link>
-          <a href="https://collectiveloft.com/blog" onClick={toggle}>The Brief<span className={styles.mSub}>Our journal for the creative class</span></a>
+          <Link href="/browse" onClick={toggle}>Browse creatives<span className={styles.mSub}>See who&apos;s here and what they make</span></Link>
+          <a href="https://collectiveloft.com/blog" onClick={toggle}>The Journal<span className={styles.mSub}>On making things with other people</span></a>
         </div>
         <div className={styles.menuSec}>
-          <div className={styles.menuLabel}>Company</div>
-          <Link href="/about" onClick={toggle}>About Collective Loft<span className={styles.mSub}>Why we built this, and who it&apos;s for</span></Link>
+          <Link href="/about" onClick={toggle}>About Collective Loft</Link>
           <Link href="/morgan-collective" onClick={toggle}>Morgan Collective Group</Link>
-          <Link href="/help" onClick={toggle}>Help &amp; support</Link>
+          <Link href="/help" onClick={toggle}>Help</Link>
         </div>
         <div className={styles.menuSec}>
           {member ? (
-            <Link href={member.href} onClick={toggle} className={styles.menuJoin}>My Profile</Link>
+            <Link href={member.href} onClick={toggle} className={styles.menuJoin}>My profile</Link>
           ) : (
             <>
+              <Link href="/signup" onClick={toggle} className={styles.menuJoin}>Join free</Link>
               <Link href="/login" onClick={toggle} className={styles.menuSi}>Already a member? Sign in</Link>
-              <Link href="/signup" onClick={toggle} className={styles.menuJoin}>Join Collective Loft</Link>
             </>
           )}
         </div>
       </aside>
 
-      <header className={styles.hero}>
-        <div className={styles.heroRule} />
-        <div className={styles.heroInner}>
-          <div className={styles.heroEyebrow}>A professional network for the creative class</div>
-          <div className={styles.heroPromise}>Your people are here.</div>
-          <h1 className={styles.heroH1}>Find collaborators, not bosses.</h1>
-          <p className={styles.heroSub}>
-            For the people looking for a collaborator, and the people who want to be <span className={styles.k}>found by one</span>. Musicians, photographers, writers, performers, designers, filmmakers. You set real terms before the work starts, then build it together in a <span className={styles.k}>Loft Studio</span>.
-          </p>
-          <div className={styles.heroCta}>
-            {member ? (
-              <>
-                <Link href="/discover" className={styles.btnPrimary}>Open Discover</Link>
-                <Link href="/briefs" className={styles.btnGhost}>See the Collab Briefs</Link>
-              </>
-            ) : (
-              <>
-                <Link href="/signup" className={styles.btnPrimary}>Join Collective Loft</Link>
-                <Link href="/browse" className={styles.btnGhost}>See who is already here</Link>
-              </>
-            )}
-          </div>
-          <div className={styles.discRow}>
-            {DISCIPLINES.map(d => <span key={d} className={styles.disc}>{d}</span>)}
-          </div>
-          <p className={styles.heroFor}>
-            You do not have to be the one hiring. Being findable is the point.
-          </p>
-        </div>
-      </header>
-
-      <section className={styles.beat} id="beat">
-        <div className={styles.beatInner}>
-          <div className={styles.beatHead}>
-            <div className={styles.beatEyebrow}>Every collaboration leaves a record</div>
-            <h2 className={styles.beatTitle}>Do the work. Build the proof.</h2>
-            <p className={styles.beatSub}>You put yourself out there, find your people, agree on real terms, and make something together. When it&apos;s done, you walk away with more than the work.</p>
-          </div>
-          <div className={styles.beatGrid}>
-            <div className={styles.card}>
-              <div className={styles.cardN}>Terms honored</div>
-              <div className={styles.cardT}>Make an agreement</div>
-              <div className={styles.cardD}>Every collaboration starts with real terms: <b>compensation, rights, and timeline</b>, agreed before the work begins. On record, for both sides.</div>
+      <main>
+        <section className={styles.light}>
+          <div className={styles.hero}>
+            <div>
+              <div className={styles.eyebrow}>For anyone who calls themselves creative</div>
+              <h1 className={styles.h1}>Ideas need <em>people.</em></h1>
+              <p className={styles.sub}>Collective Loft is where you find them.</p>
+              <p className={styles.wantIn}>Or be the one they&rsquo;re looking for. <span>It&rsquo;s free.</span></p>
             </div>
-            <div className={styles.card}>
-              <div className={styles.cardN}>Work finished</div>
-              <div className={styles.cardT}>Build something real</div>
-              <div className={styles.cardD}>Two people work together in a Loft Studio, sharing <b>files, milestones, and messages</b> in one place.</div>
-            </div>
-            <div className={styles.card}>
-              <div className={styles.cardN}>Reputation earned</div>
-              <div className={styles.cardT}>Collect ratings</div>
-              <div className={styles.cardD}>When the work is complete, you rate each other. Future collaborators can read the feedback and <b>you can build a reputation</b>.</div>
+            <div>
+              <p className={styles.body}>
+                A film that needs a score. A brand that needs a photographer. A story that needs an illustrator.
+                See someone&rsquo;s work first, say hello for free, agree on the deal before you start, then make it together.
+              </p>
+              <div className={styles.ctas}>
+                <Link href="/signup" className={styles.btn}>Join free</Link>
+                <Link href="/browse" className={styles.ghost}>Browse creatives</Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className={styles.heart}>
-        <div className={styles.heartInner}>
-          <p className={styles.heartLine}>Built for creatives, <em>selectively curated by design.</em> A safe space to find your people and do your best work.</p>
-          <p className={styles.heartSub}>Collective Loft started as a way to help one artist succeed. Somewhere along the way it became something bigger: a home for the creative class. And a commitment to the people who make it.</p>
-          <Link href="/about" className={styles.heartMore}>Read why we built this →</Link>
-        </div>
-      </section>
+          <WorkCarousel />
+        </section>
 
-      <section className={styles.close}>
-        <div className={styles.closeInner}>
-          <h2 className={styles.closeH}>Your next collaborator<br />is already <em>here.</em></h2>
-          <p className={styles.closeSub}>Build a profile. Say what you make, and what you are working on right now. That is how the right people find you, and how you find them.</p>
+        <section className={styles.how} aria-labelledby="how-title">
+          <div className={styles.inner}>
+            <h2 id="how-title" className={styles.howTitle}>How it works</h2>
+            <ol className={styles.steps}>
+              <li>
+                <div className={styles.num}>1</div>
+                <h3>See the work, say hello</h3>
+                <p>Browse by what people make. Saying hello is free, and commits you to nothing.</p>
+              </li>
+              <li>
+                <div className={styles.num}>2</div>
+                <h3>Agree on the deal</h3>
+                <p>Pay, a skill swap, or a share of the earnings. Who owns what, and when it&rsquo;s due. In writing, before anyone starts.</p>
+              </li>
+              <li>
+                <div className={styles.num}>3</div>
+                <h3>Make it, then build your track record</h3>
+                <p>Work together in a Loft Studio, your shared workspace. Every finished project adds to your track record.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section className={styles.close}>
+          <h2 className={styles.closeH}>Your people are <em>out there.</em></h2>
+          <p className={styles.closeP}>Build a profile around what you make and what you&rsquo;re working on right now. That&rsquo;s how the right people find you.</p>
           {member ? (
-            <Link href="/discover" className={styles.btnPrimary}>Find your next collaborator</Link>
+            <Link href="/discover" className={styles.btnDark}>Find your people</Link>
           ) : (
-            <Link href="/signup" className={styles.btnPrimary}>Join Collective Loft</Link>
+            <Link href="/signup" className={styles.btnDark}>Join free</Link>
           )}
-        </div>
-      </section>
+          <p className={styles.safe}>Every agreement is in writing, and reviews come only from finished projects.</p>
+        </section>
+      </main>
 
-      <Footer />
+      <Footer dark />
     </div>
   )
 }

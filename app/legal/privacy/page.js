@@ -15,7 +15,7 @@ export default function PrivacyPage() {
             <span className={styles.mark}>&#10022;</span>
             <span>Collective <em>Loft</em></span>
           </span>
-          <span className={styles.tag}>Where creatives find each other</span>
+          <span className={styles.tag}>Ideas need people. Find yours.</span>
         </Link>
       </nav>
 

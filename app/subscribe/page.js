@@ -169,7 +169,7 @@ export default function SubscribePage() {
             <span className={styles.wm}>Collective <em>Loft</em></span>
           </span>
           <span className={styles.logoRule} />
-          <span className={styles.tag}>Where creatives find each other</span>
+          <span className={styles.tag}>Ideas need people. Find yours.</span>
         </Link>
       </nav>
 

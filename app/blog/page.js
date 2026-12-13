@@ -4,7 +4,7 @@ import styles from './blog.module.css'
 import Footer from '../components/Footer'
 
 export const metadata = {
-  title: 'The Brief — Collective Loft',
+  title: 'The Journal | Collective Loft',
   description: 'Writing for the creative class. On collaboration, rights, craft, and the infrastructure creatives deserve.',
 }
 
@@ -36,7 +36,7 @@ export default function BlogIndex({ searchParams }) {
             <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Loft</em></span>
           </span>
           <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(139,105,20,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: "Arial, sans-serif", fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: 'var(--muted)' }}>Where creatives find each other</span>
+          <span style={{ fontFamily: "Arial, sans-serif", fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: 'var(--muted)' }}>Ideas need people. Find yours.</span>
         </Link>
         <div className={styles.navLinks}>
           <Link href="/blog" className={styles.navLink}>Blog</Link>
@@ -45,7 +45,7 @@ export default function BlogIndex({ searchParams }) {
       </nav>
 
       <header className={styles.header}>
-<div className={styles.headerTitle}>The Brief</div>
+<div className={styles.headerTitle}>The Journal</div>
 <h1 className={styles.headerLabel}>By Collective Loft</h1>
 <p className={styles.headerSub}>For the Creative Class — on collaboration, rights, craft, and the infrastructure creatives deserve.</p>
       </header>

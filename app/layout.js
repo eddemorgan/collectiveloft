@@ -4,10 +4,10 @@ import SubscriptionGuard from './components/SubscriptionGuard'
 
 export const metadata = {
   metadataBase: new URL('https://collectiveloft.com'),
-  title: 'Collective Loft — Where Creatives Find Collaborators',
+  title: 'Collective Loft | Ideas need people. Find yours.',
   description: 'A professional network where artists, musicians, writers, designers, and filmmakers find each other, agree on terms, and collaborate.',
   openGraph: {
-    title: 'Collective Loft — Where Creatives Find Collaborators',
+    title: 'Collective Loft | Ideas need people. Find yours.',
     description: 'A professional network where artists, musicians, writers, designers, and filmmakers find each other, agree on terms, and collaborate.',
     url: 'https://collectiveloft.com',
     siteName: 'Collective Loft',

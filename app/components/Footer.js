@@ -53,7 +53,7 @@ export default function Footer() {
           <div className={styles.footLinks}>
             <div className={styles.fcol}>
               <div className={styles.fcolL}>Platform</div>
-              <Link href="/how-it-works">How it works</Link>
+              <Link href="/how-it-works">How It Works</Link>
               <Link href="/browse">Discover</Link>
               <Link href="/guide">Member Guide</Link>
               <a href="https://collectiveloft.com/blog">The Brief</a>
@@ -75,7 +75,7 @@ export default function Footer() {
               ) : (
                 <>
                   <Link href="/signup">Join</Link>
-                  <Link href="/login">Sign in</Link>
+                  <Link href="/login">Sign In</Link>
                 </>
               )}
             </div>

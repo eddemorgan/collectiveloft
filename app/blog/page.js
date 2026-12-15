@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import { getAllPosts, getFeaturedPost, LAYERS } from '../../lib/posts'
+import { getAllPosts, getFeaturedPost, LAYERS, formatDate } from '../../lib/posts'
+import SiteNav from '../components/SiteNav'
 import styles from './blog.module.css'
 import Footer from '../components/Footer'
 
 export const metadata = {
   title: 'The Journal | Collective Loft',
-  description: 'Writing for the creative class. On collaboration, rights, craft, and the infrastructure creatives deserve.',
+  description: 'For creative people, on working together, rights and craft.',
 }
 
 export default function BlogIndex({ searchParams }) {
@@ -29,25 +30,12 @@ export default function BlogIndex({ searchParams }) {
 
   return (
     <div className={styles.page}>
-      <nav className={styles.nav}>
-        <Link href="/" className={styles.navLogo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', lineHeight: 1 }}>
-            <span style={{ color: 'var(--gold)' }}>✦</span>
-            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Loft</em></span>
-          </span>
-          <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(139,105,20,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: "Arial, sans-serif", fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: 'var(--muted)' }}>Ideas need people. Find yours.</span>
-        </Link>
-        <div className={styles.navLinks}>
-          <Link href="/blog" className={styles.navLink}>Blog</Link>
-          <Link href="/#waitlist" className={styles.navCta}>Request early access</Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       <header className={styles.header}>
 <div className={styles.headerTitle}>The Journal</div>
 <h1 className={styles.headerLabel}>By Collective Loft</h1>
-<p className={styles.headerSub}>For the Creative Class — on collaboration, rights, craft, and the infrastructure creatives deserve.</p>
+<p className={styles.headerSub}>For creative people, on working together, rights and craft.</p>
       </header>
 
       <div className={styles.filterBar}>
@@ -58,7 +46,7 @@ export default function BlogIndex({ searchParams }) {
             href={`/blog?layer=${layer.number}`}
             className={`${styles.filterChip} ${activeLayer === layer.number && !activeCategory ? styles.filterActive : ''}`}
           >
-            Layer {layer.number} — {layer.name}
+            {layer.name}
           </Link>
         ))}
       </div>
@@ -83,7 +71,7 @@ export default function BlogIndex({ searchParams }) {
                   <div className={styles.featuredContent}>
                     <div className={styles.postMeta}>
                       <span className={styles.postCategory}>{featured.category}</span>
-                      <span className={styles.postDate}>{featured.date}</span>
+                      <span className={styles.postDate}>{formatDate(featured.date)}</span>
                     </div>
                     <h2 className={styles.featuredTitle}>{featured.title}</h2>
                     <p className={styles.featuredExcerpt}>{featured.excerpt}</p>
@@ -98,7 +86,6 @@ export default function BlogIndex({ searchParams }) {
               postsByLayer.map(layer => layer.posts.length > 0 && (
                 <section key={layer.number} className={styles.layerSection}>
                   <div className={styles.layerHeader}>
-                    <div className={styles.layerLabel}>Layer {layer.number}</div>
                     <h2 className={styles.layerName}>{layer.name}</h2>
                     <Link href={`/blog?layer=${layer.number}`} className={styles.layerSeeAll}>See all →</Link>
                   </div>
@@ -113,7 +100,7 @@ export default function BlogIndex({ searchParams }) {
                         <div className={styles.postCardContent}>
                           <div className={styles.postMeta}>
                             <span className={styles.postCategory}>{post.category}</span>
-                            <span className={styles.postDate}>{post.date}</span>
+                            <span className={styles.postDate}>{formatDate(post.date)}</span>
                           </div>
                           <h3 className={styles.postTitle}>{post.title}</h3>
                           <p className={styles.postExcerpt}>{post.excerpt}</p>
@@ -129,7 +116,7 @@ export default function BlogIndex({ searchParams }) {
                 {activeCategory && <h2 className={styles.filteredTitle}>{activeCategory}</h2>}
                 {activeLayer && !activeCategory && (
                   <h2 className={styles.filteredTitle}>
-                    Layer {activeLayer} — {LAYERS.find(l => l.number === activeLayer)?.name}
+                    {LAYERS.find(l => l.number === activeLayer)?.name}
                   </h2>
                 )}
                 {filtered.length === 0 ? (
@@ -146,7 +133,7 @@ export default function BlogIndex({ searchParams }) {
                         <div className={styles.postCardContent}>
                           <div className={styles.postMeta}>
                             <span className={styles.postCategory}>{post.category}</span>
-                            <span className={styles.postDate}>{post.date}</span>
+                            <span className={styles.postDate}>{formatDate(post.date)}</span>
                           </div>
                           <h3 className={styles.postTitle}>{post.title}</h3>
                           <p className={styles.postExcerpt}>{post.excerpt}</p>

@@ -9,9 +9,9 @@ import Footer from '../components/Footer'
 import styles from './terms.module.css'
 
 const COLLAB_TYPES = [
-  { key: 'exchange', icon: '⇄', name: 'Creative exchange', badge: 'Exchange', badgeClass: 'badgeEx', desc: 'Both parties contribute work of equal value. No money changes hands.' },
+  { key: 'exchange', icon: '⇄', name: 'Skill swap',         badge: 'Swap', badgeClass: 'badgeEx', desc: 'Both parties contribute work of equal value. No money changes hands.' },
   { key: 'paid',     icon: '$', name: 'Paid collaboration', badge: 'Paid',     badgeClass: 'badgePd', desc: 'One party pays the other. Fee, milestones, and rights are agreed upfront.' },
-  { key: 'revenue',  icon: '%', name: 'Revenue share',      badge: 'Rev share',badgeClass: 'badgeRs', desc: 'No upfront fee. Both parties share in the revenue the work generates.' },
+  { key: 'revenue',  icon: '%', name: 'Share the earnings', badge: 'Share',badgeClass: 'badgeRs', desc: 'No upfront fee. Both parties share in the revenue the work generates.' },
 ]
 
 const RIGHTS_OPTS = [
@@ -141,7 +141,7 @@ function TermsPage() {
 
   const partnerFirst = partner?.firstname || 'your collaborator'
   const myFirst      = myProfile?.firstname || 'You'
-  const summaryComp  = collabType === 'exchange' ? 'Creative exchange' : collabType === 'paid' ? 'Paid · fee agreed' : 'Revenue share'
+  const summaryComp  = collabType === 'exchange' ? 'Skill swap' : collabType === 'paid' ? 'Paid · fee agreed' : 'Share the earnings'
 
   return (
     <div className={styles.page} style={{ display:'flex', flexDirection:'column', minHeight:'100vh' }}>
@@ -176,7 +176,7 @@ function TermsPage() {
 
           <div className={styles.exampleStrip}>
             <div className={styles.exampleCard}>
-              <div className={styles.exLabel}>Creative exchange example</div>
+              <div className={styles.exLabel}>Skill swap example</div>
               <div className={styles.exTitle}>Poet + cover artist</div>
               <div className={styles.exPeople}>James Delacroix & Marisol Vega</div>
               <div className={styles.exTerms}>James gets a <strong>painting for his book cover</strong>. Marisol gets a <strong>poem about one of her works</strong>. No money moves.</div>
@@ -188,7 +188,7 @@ function TermsPage() {
               <div className={styles.exTerms}>Simone pays <strong>$1,500 across 3 milestones</strong>. Rights transfer fully on final payment.</div>
             </div>
             <div className={styles.exampleCard}>
-              <div className={styles.exLabel}>Revenue share example</div>
+              <div className={styles.exLabel}>Share the earnings example</div>
               <div className={styles.exTitle}>Filmmaker + composer</div>
               <div className={styles.exPeople}>Leila Mora & René Pellegrini</div>
               <div className={styles.exTerms}>No upfront fee. René scores the film and receives <strong>15% of festival prize money and streaming revenue</strong>.</div>
@@ -404,7 +404,7 @@ function TermsPage() {
           <div className={styles.summaryHeader}>Live agreement summary</div>
           <div className={`${styles.summaryCard} ${projectTitle || collabType ? styles.hasContent : ''}`}>
             <div className={styles.scHdr}>
-              <div className={styles.scType}>{collabType === 'exchange' ? 'Creative exchange' : collabType === 'paid' ? 'Paid collaboration' : 'Revenue share'}</div>
+              <div className={styles.scType}>{collabType === 'exchange' ? 'Skill swap' : collabType === 'paid' ? 'Paid project' : 'Share the earnings'}</div>
               <div className={styles.scTitle}>{projectTitle || 'Untitled project'}</div>
             </div>
             <div className={styles.scRows}>

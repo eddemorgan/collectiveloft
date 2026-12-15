@@ -54,7 +54,7 @@ export async function POST(request) {
     const { error } = await sendMail({
       userId: brief.poster_id,
       to: poster.email,
-      subject: `${applicantName} applied to your brief on Collective Loft`,
+      subject: `${applicantName} asked to join your project on Collective Loft`,
       html: applicationEmailHtml({
         posterFirst: poster.firstname || '',
         applicantName,

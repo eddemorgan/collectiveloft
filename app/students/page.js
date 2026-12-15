@@ -51,8 +51,8 @@ export default function StudentsPage() {
         <div className={styles.eyebrow}>For students</div>
         <h1 className={styles.h1}>Enrolled? <em>It&rsquo;s free.</em></h1>
         <p className={styles.sub}>
-          Collective Loft is where creatives find collaborators, agree real terms before the work
-          starts, and finish things that build a reputation. If you&rsquo;re a student, the whole
+          Collective Loft is where creatives find collaborators, agree on the deal before the work
+          starts, and finish projects that build a track record. If you&rsquo;re a student, the whole
           platform costs you nothing. Verify your school email and you&rsquo;re in.
         </p>
         {member
@@ -64,7 +64,7 @@ export default function StudentsPage() {
       <section className={styles.section}>
         <h2 className={styles.h2}>Not a student discount. The whole thing.</h2>
         <p className={styles.p}>
-          Free students hold full membership. You appear in Discover and Matching. You post briefs
+          Free students hold full membership. You appear in Discover and in other members&rsquo; suggestions. You post briefs
           that say what you&rsquo;re making and who you need. You say hello to anyone and propose terms. You agree
           compensation, rights, and timeline in writing before a single note or frame gets made,
           and then you work in a Loft Studio built for exactly that: files, milestones, and
@@ -83,10 +83,9 @@ export default function StudentsPage() {
         <div className={styles.sectionInner}>
           <h2 className={styles.h2}>Why free? Because the fee was never about you.</h2>
           <p className={styles.p}>
-            Membership costs $10 a month because the fee is a filter. People who exploit creatives
-            do it by blasting hundreds of them at once, and making that cost money is what keeps
-            this room clean. Students aren&rsquo;t the problem the fee exists to solve.
-            You&rsquo;re the reason the room exists. So you get the room.
+            Membership is $10 a month, and it&rsquo;s paid by the people who start projects, because
+            they&rsquo;re the ones with a budget. Most students aren&rsquo;t there yet, and you&rsquo;re
+            exactly who this was built for. So you get membership free while you&rsquo;re in school.
           </p>
           <p className={styles.p}>
             One more thing, because you grew up being the product: your data is never sold, rented,

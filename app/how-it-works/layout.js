@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "How Collective Loft Works \u2014 From First Hello to Finished Work",
-  description: "How creatives find each other on Collective Loft, agree on real terms, open a Loft Studio, and finish the work with a rating and a record.",
+  title: "How it works | Collective Loft",
+  description: "Have an idea? See someone\u2019s work first, say hello for free, agree on the deal in writing, then make it together in a Loft Studio. Joining is free.",
 }
 
 export default function Layout({ children }) {

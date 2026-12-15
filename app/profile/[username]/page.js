@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '../../../lib/supabase'
 import Footer from '../../components/Footer'
-import { locationLabel } from '../../../lib/labels'
+import { locationLabel, compLabel, discLabel, parseKeywords } from '../../../lib/labels'
 import { eduDomain } from '../../../lib/students'
 import { MARKETING_CONSENT_TEXT } from '../../../lib/legal'
 import MemberMenu from '../../components/MemberMenu'
@@ -25,6 +25,7 @@ const DISC_OPTS = [
   { id:'photo',   icon:'📷', label:'Photography' },
   { id:'perf',    icon:'🎭', label:'Performance' },
   { id:'tech',    icon:'💻', label:'Creative Tech' },
+  { id:'other',   icon:'✦',  label:'Other' },
 ]
 
 const SKILLS_BY_DISC = {
@@ -78,9 +79,9 @@ function CompletedCollabCard({ studio, profileId }) {
   const collab = studio.initiator_id === profileId ? studio.partner : studio.initiator
   const collabName = collab ? `${collab.firstname} ${collab.lastname}` : 'Collaborator'
   const collabInit = collab ? `${(collab.firstname||'?')[0]}${(collab.lastname||'?')[0]}`.toUpperCase() : '??'
-  const typeLabel = studio.collab_type === 'exchange' ? 'Creative exchange'
+  const typeLabel = studio.collab_type === 'exchange' ? 'Skill swap'
     : studio.collab_type === 'paid' ? 'Paid'
-    : 'Revenue share'
+    : 'Share the earnings'
 
   return (
     <Link href={`/studio/${studio.id}`} style={{ textDecoration: 'none', display: 'block' }}>
@@ -173,6 +174,7 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
   const [skills,    setSkills]    = useState(profile.skills || [])
   const [seekDiscs, setSeekDiscs] = useState(profile.seeking_disciplines || [])
   const [seekSkills,setSeekSkills]= useState(profile.seeking_skills || [])
+  const [kw,        setKw]        = useState((profile.keywords || []).join(', '))
   // The account-settings home of the updates choice, which Terms 11 and
   // Privacy 7.1 and 10 promise exists. Starts from what the member chose.
   const [updates,   setUpdates]   = useState(!!profile.marketing_opt_in)
@@ -237,6 +239,7 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
     setError('')
     if (!firstname.trim()) { setError('Your first name is the one thing the profile cannot do without.'); return }
     if (discs.length === 0) { setError('Pick at least one discipline. It is how anyone finds you.'); return }
+    if (discs.includes('Other') && parseKeywords(kw).length === 0) { setError('With Other as a discipline, add a keyword or two. They are how people find you.'); return }
     if (emailChanged && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError('That email address does not look complete.'); return }
     setSaving(true)
 
@@ -251,6 +254,7 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
     if (JSON.stringify(skills)     !== JSON.stringify(profile.skills || []))              patch.skills = skills
     if (JSON.stringify(seekDiscs)  !== JSON.stringify(profile.seeking_disciplines || [])) patch.seeking_disciplines = seekDiscs
     if (JSON.stringify(seekSkills) !== JSON.stringify(profile.seeking_skills || []))      patch.seeking_skills = seekSkills
+    if (JSON.stringify(parseKeywords(kw)) !== JSON.stringify(profile.keywords || []))    patch.keywords = parseKeywords(kw)
     // Ticking records fresh consent with the exact wording shown. Unticking
     // turns updates off but keeps the earlier consent record, which Privacy 6
     // retains for 3 years as proof of what was agreed.
@@ -351,7 +355,7 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
             <label className={styles.epLabel}>Disciplines</label>
             <div className={styles.epChips}>
               {DISC_OPTS.map(d => (
-                <button key={d.id} type="button" className={`${styles.epChip} ${discs.includes(d.label)?styles.epChipOn:''}`} onClick={()=>toggleDisc(d.label)}>{d.icon} {d.label}</button>
+                <button key={d.id} type="button" className={`${styles.epChip} ${discs.includes(d.label)?styles.epChipOn:''}`} onClick={()=>toggleDisc(d.label)}>{d.icon} {discLabel(d.label)}</button>
               ))}
             </div>
           </div>
@@ -368,10 +372,16 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
           )}
 
           <div className={styles.epField}>
-            <label className={styles.epLabel}>Looking to collaborate with</label>
+            <label className={styles.epLabel}>Keywords{discs.includes('Other') ? ' (needed for Other)' : ''}</label>
+            <input className={styles.editInput} type="text" maxLength={240} value={kw} onChange={e=>setKw(e.target.value)} placeholder="A few words, separated by commas: brand strategy, ceramics, set design" />
+            <div style={{ fontSize:'0.65rem', color:'var(--muted)', marginTop:'0.3rem' }}>Up to 8. People find you by these in Discover.</div>
+          </div>
+
+          <div className={styles.epField}>
+            <label className={styles.epLabel}>Who you&rsquo;re looking for</label>
             <div className={styles.epChips}>
               {DISC_OPTS.map(d => (
-                <button key={d.id} type="button" className={`${styles.epChip} ${seekDiscs.includes(d.label)?styles.epChipOn:''}`} onClick={()=>toggleSeekDisc(d.label)}>{d.icon} {d.label}</button>
+                <button key={d.id} type="button" className={`${styles.epChip} ${seekDiscs.includes(d.label)?styles.epChipOn:''}`} onClick={()=>toggleSeekDisc(d.label)}>{d.icon} {discLabel(d.label)}</button>
               ))}
             </div>
             {seekDiscs.length > 0 && (
@@ -440,8 +450,8 @@ function BriefModal({ brief, isOwner, onClose, onDelete }) {
       <div style={{background:'var(--bg1)',border:'0.5px solid var(--rule)',borderRadius:'6px',width:'100%',maxWidth:'560px',maxHeight:'85vh',overflowY:'auto',padding:'2rem',position:'relative'}}>
         <button onClick={onClose} style={{position:'absolute',top:'1rem',right:'1rem',background:'none',border:'none',color:'var(--muted)',fontSize:'1rem',cursor:'pointer',lineHeight:1}}>✕</button>
         <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap',marginBottom:'0.75rem'}}>
-          {(brief.disciplines||[]).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(201,168,76,0.12)',color:'var(--gold-deep)'}}>{d}</span>)}
-          {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(86,179,156,0.12)',color:'var(--teal)'}}>{brief.compensation}</span>}
+          {(brief.disciplines||[]).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(201,168,76,0.12)',color:'var(--gold-deep)'}}>{discLabel(d)}</span>)}
+          {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:'rgba(86,179,156,0.12)',color:'var(--teal)'}}>{compLabel(brief.compensation)}</span>}
           <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'2px 8px',borderRadius:'2px',background:brief._isApplied?'rgba(160,120,208,0.15)':'rgba(201,168,76,0.08)',color:brief._isApplied?'#a078d0':'var(--muted)'}}>{brief._isApplied?'Applied':'Active'}</span>
         </div>
         <div style={{fontFamily:'var(--serif)',fontSize:'1.4rem',color:'var(--cream)',marginBottom:'1.25rem',lineHeight:1.3, fontWeight: 500}}>{brief.title}</div>
@@ -471,8 +481,8 @@ function ActiveBriefCard({ brief, onDelete, profileSlug }) {
         onMouseEnter={e=>e.currentTarget.style.color='#A04F60'}
         onMouseLeave={e=>e.currentTarget.style.color='rgba(194,112,128,0.5)'}>✕</button>
       <div style={{display:'flex',gap:'0.4rem',flexWrap:'wrap',marginBottom:'0.5rem'}}>
-        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold-deep)'}}>{d}</span>)}
-        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{brief.compensation}</span>}
+        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold-deep)'}}>{discLabel(d)}</span>)}
+        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{compLabel(brief.compensation)}</span>}
         <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.06)',color:'var(--muted)'}}>Active</span>
       </div>
       <div style={{fontFamily:'var(--sans)',fontSize:'0.82rem',fontWeight:600,color:'var(--cream)',marginBottom:'0.3rem',paddingRight:'1.5rem'}}>{brief.title}</div>
@@ -506,7 +516,7 @@ function NegotiationCard({ term, currentUserId }) {
         <div style={{fontFamily:'var(--sans)',fontSize:'0.82rem',fontWeight:600,color:'var(--cream)',marginBottom:'0.25rem'}}>{term.project_title||'Untitled project'}</div>
         <div style={{fontFamily:'var(--sans)',fontSize:'0.7rem',color:'var(--muted)'}}>
           With {partner ? `${partner.firstname} ${partner.lastname}` : 'collaborator'}
-          {' · '}{term.collab_type==='exchange'?'Creative exchange':term.collab_type==='paid'?'Paid':'Revenue share'}
+          {' · '}{term.collab_type==='exchange'?'Skill swap':term.collab_type==='paid'?'Paid':'Share the earnings'}
         </div>
       </div>
     </Link>
@@ -519,8 +529,8 @@ function AppliedBriefCard({ brief, onSelect }) {
       onMouseEnter={e=>{e.currentTarget.style.background='rgba(26,24,20,0.04)';e.currentTarget.style.borderColor='rgba(160,120,208,0.35)'}}
       onMouseLeave={e=>{e.currentTarget.style.background='rgba(26,24,20,0.03)';e.currentTarget.style.borderColor='rgba(160,120,208,0.15)'}}>
       <div style={{display:'flex',gap:'0.4rem',flexWrap:'wrap',marginBottom:'0.5rem'}}>
-        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold-deep)'}}>{d}</span>)}
-        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{brief.compensation}</span>}
+        {(brief.disciplines||[]).slice(0,2).map(d=><span key={d} style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(201,168,76,0.1)',color:'var(--gold-deep)'}}>{discLabel(d)}</span>)}
+        {brief.compensation&&<span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(86,179,156,0.1)',color:'var(--teal)'}}>{compLabel(brief.compensation)}</span>}
         <span style={{fontFamily:'var(--sans)',fontSize:'0.65rem',fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',padding:'1px 6px',borderRadius:'2px',background:'rgba(160,120,208,0.12)',color:'#7A52B0'}}>Applied</span>
       </div>
       <div style={{fontFamily:'var(--sans)',fontSize:'0.82rem',fontWeight:600,color:'var(--cream)',marginBottom:'0.3rem'}}>{brief.title}</div>
@@ -578,7 +588,7 @@ function SeekingEditor({ seekingDiscs, seekingSkills, onSave }) {
                 cursor:'pointer', transition:'all 0.15s', userSelect:'none',
               }}>
               <div style={{ fontSize:'1rem', marginBottom:'0.2rem' }}>{d.icon}</div>
-              <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color: discs.includes(d.label) ? 'var(--gold)' : 'var(--muted)' }}>{d.label}</div>
+              <div style={{ fontFamily:'var(--sans)', fontSize:'0.65rem', color: discs.includes(d.label) ? 'var(--gold)' : 'var(--muted)' }}>{discLabel(d.label)}</div>
             </div>
           ))}
         </div>
@@ -1070,7 +1080,7 @@ export default function ProfilePage() {
         <div className={styles.navLinks}>
           <Link href="/discover">Discover</Link>
           <Link href="/briefs">Collabs</Link>
-          <Link href="/matching">Matching</Link>
+          <Link href="/matching">Suggested for you</Link>
           <Link href="/my-studios">My Loft Studios</Link>
           {isOwner && saving && <span className={styles.saveIndicator}>Saving…</span>}
           {isOwner && saveMsg && !saving && <span className={styles.saveIndicator}>{saveMsg}</span>}
@@ -1217,7 +1227,7 @@ export default function ProfilePage() {
             {disciplines.length > 0 && (
               <div className={styles.tagRow}>
                 <span className={styles.tagRowLabel} style={{color:'var(--gold)'}}>Disciplines</span>
-                {disciplines.slice(0,3).map(d=><span key={d} className={`${styles.ptag} ${styles.ptagDisc}`}>{d}</span>)}
+                {disciplines.slice(0,3).map(d=><span key={d} className={`${styles.ptag} ${styles.ptagDisc}`}>{discLabel(d)}</span>)}
               </div>
             )}
             {skills.length > 0 && (
@@ -1233,7 +1243,7 @@ export default function ProfilePage() {
       <div className={styles.tabsBar}>
         {['about','work','briefs','collabs','community'].map(tab=>(
           <div key={tab} className={`${styles.tab} ${activeTab===tab?styles.active:''}`} onClick={()=>setActiveTab(tab)}>
-            {tab === 'community' ? 'Community Voice' : tab.charAt(0).toUpperCase()+tab.slice(1)}
+            {tab === 'community' ? 'Reviews' : tab.charAt(0).toUpperCase()+tab.slice(1)}
           </div>
         ))}
         <Link href="/my-studios" className={styles.tab}>My Loft Studios</Link>
@@ -1271,7 +1281,7 @@ export default function ProfilePage() {
                           <div className={styles.seekingRow}>
                             <span className={styles.seekingRowLabel}>Disciplines</span>
                             <div className={styles.seekingTags}>
-                              {(profile.seeking_disciplines||[]).map(d => <span key={d} className={styles.seekingTag}>{d}</span>)}
+                              {(profile.seeking_disciplines||[]).map(d => <span key={d} className={styles.seekingTag}>{discLabel(d)}</span>)}
                             </div>
                           </div>
                         )}
@@ -1335,12 +1345,12 @@ export default function ProfilePage() {
                 <div className={styles.secLabel}>Disciplines &amp; skills</div>
                 {editingDiscs?(
                   <div>
-                    <div className={styles.discEditGrid}>{DISC_OPTS.map(d=><div key={d.id} className={`${styles.discEditOpt} ${draftDiscs.includes(d.label)?styles.on:''}`} onClick={()=>toggleDraftDisc(d.label)}><span>{d.icon}</span> {d.label}</div>)}</div>
+                    <div className={styles.discEditGrid}>{DISC_OPTS.map(d=><div key={d.id} className={`${styles.discEditOpt} ${draftDiscs.includes(d.label)?styles.on:''}`} onClick={()=>toggleDraftDisc(d.label)}><span>{d.icon}</span> {discLabel(d.label)}</div>)}</div>
                     <div className={styles.editActions}><button className={styles.saveBtn} onClick={saveDiscs}>Save disciplines</button><button className={styles.cancelBtn} onClick={()=>{setEditingDiscs(false);setDraftDiscs(disciplines);setDraftSkills(skills)}}>Cancel</button></div>
                   </div>
                 ):(
                   <div className={styles.discTags} style={{marginBottom:'1rem'}}>
-                    {disciplines.map(d=><span key={d} className={styles.discTag}>{d}</span>)}
+                    {disciplines.map(d=><span key={d} className={styles.discTag}>{discLabel(d)}</span>)}
                     {isOwner&&editMode&&<button className={styles.editTagsBtn} onClick={()=>{setDraftDiscs(disciplines);setDraftSkills(skills);setEditingDiscs(true)}}>✎ Edit</button>}
                   </div>
                 )}
@@ -1408,11 +1418,11 @@ export default function ProfilePage() {
           {activeTab==='community'&&(
             <div className={styles.contentSection}>
               <div className={styles.secLabel}>
-                Community Voice
+                Reviews
                 {ratings.length > 0 && <span style={{marginLeft:'0.5rem',fontFamily:'var(--sans)',fontSize:'0.65rem',color:'var(--muted)',letterSpacing:'normal',textTransform:'none'}}>({ratings.length} {ratings.length === 1 ? 'review' : 'reviews'})</span>}
               </div>
               {ratings.length === 0 ? (
-                <div className={styles.emptyState}>No reviews yet. Completed collabs will appear here.</div>
+                <div className={styles.emptyState}>No reviews yet. Reviews from finished projects will appear here.</div>
               ) : (() => {
                 const filtered = starFilter.length === 0 ? ratings : ratings.filter(r => starFilter.includes(r.stars))
                 const toggleStar = (n) => setStarFilter(prev => prev.includes(n) ? prev.filter(s => s !== n) : [...prev, n])
@@ -1548,10 +1558,11 @@ export default function ProfilePage() {
           {(profile.seeking||profile.compensation?.length)&&(
             <div className={styles.availCard}>
               <div className={styles.availTitle}>Open to collaborate</div>
-              <div className={styles.availText}>{[profile.seeking&&`Seeking ${profile.seeking}.`,locationLabel(profile.location_preference)&&`${locationLabel(profile.location_preference)}.`,profile.compensation?.length&&`${profile.compensation.join(' or ')}.`].filter(Boolean).join(' ')}</div>
+              <div className={styles.availText}>{[profile.seeking&&`Looking for ${profile.seeking}.`,locationLabel(profile.location_preference)&&`${locationLabel(profile.location_preference)}.`,profile.compensation?.length&&`${profile.compensation.map(compLabel).join(' or ')}.`].filter(Boolean).join(' ')}</div>
             </div>
           )}
-          {disciplines.length>0&&<div><div className={styles.sbLabel}>Disciplines</div><div className={styles.discTags}>{disciplines.map(d=><span key={d} className={styles.discTag}>{d}</span>)}</div></div>}
+          {disciplines.length>0&&<div><div className={styles.sbLabel}>Disciplines</div><div className={styles.discTags}>{disciplines.map(d=><span key={d} className={styles.discTag}>{discLabel(d)}</span>)}</div></div>}
+          {(profile.keywords||[]).length>0&&<div><div className={styles.sbLabel}>Keywords</div><div className={styles.discTags}>{profile.keywords.map(k=><span key={k} className={styles.discTag}>{k}</span>)}</div></div>}
           {skills.length>0&&(
             <div>
               <div className={styles.sbLabel}>Skills</div>

@@ -260,7 +260,7 @@ export default function StudioPage() {
     } else if (studio.collab_type === 'revenue') {
       lines.push(`**Revenue split:** ${studio.my_share || '?'}% / ${studio.their_share || '?'}%`)
     } else {
-      lines.push(`**Arrangement:** Creative exchange`)
+      lines.push(`**Arrangement:** Skill swap`)
     }
     lines.push(`**Rights:** ${studio.rights || 'Not specified'}`)
     if ((studio.deliverables || []).length > 0) {
@@ -628,7 +628,7 @@ export default function StudioPage() {
         <div className={styles.navLinks}>
           <Link href="/discover">Discover</Link>
           <Link href="/briefs">Collabs</Link>
-          <Link href="/matching">Matching</Link>
+          <Link href="/matching">Suggested for you</Link>
           <Link href="/my-studios">My Loft Studios</Link>
           {myProfile && (
             <Link href={`/profile/${myProfile.id}`}>My Profile</Link>
@@ -783,7 +783,7 @@ export default function StudioPage() {
                 <div className={styles.briefCard}>
                   <div className={styles.briefCardTitle}>{studio.project_title||'Untitled'}</div>
                   <div className={styles.briefCardText}>
-                    {studio.collab_type==='exchange'?'Creative exchange':studio.collab_type==='paid'?`Paid · $${studio.fee_from||''}${studio.fee_to?'–'+studio.fee_to:''}` : 'Revenue share'}
+                    {studio.collab_type==='exchange'?'Skill swap':studio.collab_type==='paid'?`Paid · $${studio.fee_from||''}${studio.fee_to?'–'+studio.fee_to:''}` : 'Share the earnings'}
                     {studio.timeline?` · ${studio.timeline}`:''}
                     {studio.deadline?` · Due ${fullDateStr(studio.deadline)}`:''}
                   </div>
@@ -1057,7 +1057,7 @@ export default function StudioPage() {
                     </div>
                     <div className={styles.termsRow}>
                       <span className={styles.termsKey}>Type</span>
-                      <span className={styles.termsVal}>{studio.collab_type==='exchange'?'Creative exchange':studio.collab_type==='paid'?'Paid':'Revenue share'}</span>
+                      <span className={styles.termsVal}>{studio.collab_type==='exchange'?'Skill swap':studio.collab_type==='paid'?'Paid':'Share the earnings'}</span>
                     </div>
                     {studio.collab_type === 'paid' && studio.fee_from && (
                       <div className={styles.termsRow}>
@@ -1361,7 +1361,7 @@ export default function StudioPage() {
               <div className={styles.rmField}>
                 <label>Written review <span className={styles.opt}>— minimum 20 characters</span></label>
                 <textarea value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder={`Tell other creatives what it was actually like working with ${partnerFirst}.`} rows={4}/>
-                <div className={styles.hint}>This appears on {partnerFirst}'s profile under Community Voice.</div>
+                <div className={styles.hint}>This appears on {partnerFirst}'s profile under Reviews.</div>
               </div>
             </div>
             <div className={styles.rmFooter}>

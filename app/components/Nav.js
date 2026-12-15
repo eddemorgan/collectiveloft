@@ -118,7 +118,7 @@ export default function Nav() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
         <Link href="/discover"   style={navLinkStyle(isActive('/discover'))}>Discover</Link>
         <Link href="/briefs"     style={navLinkStyle(isActive('/briefs'))}>Collabs</Link>
-        <Link href="/matching"   style={navLinkStyle(isActive('/matching'))}>Matching</Link>
+        <Link href="/matching"   style={navLinkStyle(isActive('/matching'))}>Suggested for you</Link>
         <Link href="/my-studios" style={navLinkStyle(isActive('/my-studios'))}>My Loft Studios</Link>
  
         {user && profileSlug && (

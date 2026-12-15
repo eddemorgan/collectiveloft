@@ -10,10 +10,11 @@ import { upgradeHref } from '../../lib/membership'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import styles from './briefs.module.css'
+import { compLabel, discLabel } from '../../lib/labels'
 
 const DISC_CLASS = {
   'Visual Art':'dtV','Music':'dtM','Writing':'dtW','Design & Web':'dtD',
-  'Film & Video':'dtF','Photography':'dtV','Performance':'dtW','Creative Tech':'dtD',
+  'Film & Video':'dtF','Photography':'dtV','Performance':'dtW','Creative Tech':'dtD','Other':'dtV',
 }
 const AV_COLORS = ['avGold','avTeal','avPurp','avBlue','avRose','avGreen']
 const COMP_CLASS = {
@@ -24,6 +25,7 @@ const DISC_OPTS = [
   { icon:'✍️', label:'Writing' },{ icon:'🖥', label:'Design & Web' },
   { icon:'🎬', label:'Film & Video' },{ icon:'📷', label:'Photography' },
   { icon:'🎭', label:'Performance' },{ icon:'💻', label:'Creative Tech' },
+  { icon:'✦', label:'Other' },
 ]
 
 function daysLeft(deadline) {
@@ -276,7 +278,7 @@ function BriefsInner() {
       </div>
 
       <div className={styles.filterTabs}>
-        {[['all','All briefs'],['Visual Art','Visual art'],['Music','Music'],['Writing','Writing'],['Design & Web','Design & web'],['Film & Video','Film & Video'],['paid','Paid only']].map(([key, label]) => (
+        {[['all','All briefs'],['Visual Art','Art & craft'],['Music','Music & audio'],['Writing','Writing & content'],['Design & Web','Design & brand'],['Film & Video','Film & Video'],['paid','Paid only']].map(([key, label]) => (
           <div key={key} className={`${styles.ftab} ${activeFilter === key ? styles.active : ''}`}
             onClick={() => { setActiveFilter(key); setSelectedId(null) }}>{label}</div>
         ))}
@@ -297,9 +299,9 @@ function BriefsInner() {
             return (
               <div key={b.id} className={`${styles.briefItem} ${selectedId === b.id ? styles.selected : ''}`} onClick={() => setSelectedId(b.id)}>
                 <div className={styles.biTags}>
-                  {(b.disciplines || []).map(d => <span key={d} className={`${styles.dtag} ${styles[DISC_CLASS[d]||'dtV']}`}>{d}</span>)}
-                  {b.compensation && <span className={`${styles.dtag} ${styles[COMP_CLASS[b.compensation]||'ctEx']}`}>{b.compensation}</span>}
-                  {hasApplied && !isPoster && <span className={styles.dtag} style={{ background:'rgba(86,179,156,0.15)', color:'var(--teal)', borderColor:'rgba(86,179,156,0.3)' }}>Applied</span>}
+                  {(b.disciplines || []).map(d => <span key={d} className={`${styles.dtag} ${styles[DISC_CLASS[d]||'dtV']}`}>{discLabel(d)}</span>)}
+                  {b.compensation && <span className={`${styles.dtag} ${styles[COMP_CLASS[b.compensation]||'ctEx']}`}>{compLabel(b.compensation)}</span>}
+                  {hasApplied && !isPoster && <span className={styles.dtag} style={{ background:'rgba(86,179,156,0.15)', color:'var(--teal)', borderColor:'rgba(86,179,156,0.3)' }}>Asked to join</span>}
                   {termsSent && <span className={styles.dtag} style={{ background:'rgba(201,168,76,0.12)', color:'var(--gold-deep)' }}>Terms sent</span>}
                   {isPoster && <button className={styles.biDelete} onClick={e => deleteBrief(e, b.id)} disabled={deletingId === b.id} title="Delete brief">✕</button>}
                 </div>
@@ -310,7 +312,7 @@ function BriefsInner() {
                     <div className={`${styles.biAv} ${styles[avCls]}`}>{ini}</div>
                     <span>{poster ? `${poster.firstname} ${poster.lastname}` : 'Anonymous'}</span>
                   </div>
-                  <span>{b.applicants_count || 0} applicants{dl !== null ? ` · ${dl} days left` : ''}</span>
+                  <span>{b.applicants_count || 0} asked to join{dl !== null ? ` · ${dl} days left` : ''}</span>
                 </div>
               </div>
             )
@@ -338,7 +340,7 @@ function BriefsInner() {
               <div className={styles.detailInner}>
                 <div className={styles.detailHdr}>
                   <div className={styles.detailTags}>
-                    {(selected.disciplines || []).map(d => <span key={d} className={`${styles.dtag} ${styles[DISC_CLASS[d]||'dtV']}`}>{d}</span>)}
+                    {(selected.disciplines || []).map(d => <span key={d} className={`${styles.dtag} ${styles[DISC_CLASS[d]||'dtV']}`}>{discLabel(d)}</span>)}
                     {selected.compensation && <span className={`${styles.dtag} ${styles[COMP_CLASS[selected.compensation]||'ctEx']}`}>{selected.compensation}</span>}
                   </div>
                   <div className={styles.detailTitle}>{selected.title}</div>
@@ -347,7 +349,7 @@ function BriefsInner() {
                       <button className={styles.btnApply}
                         onClick={() => !hasApplied && setApplyOpen(true)}
                         style={hasApplied ? { background:'rgba(86,179,156,0.2)', color:'var(--teal)', border:'0.5px solid rgba(86,179,156,0.3)', cursor:'default' } : {}}>
-                        {hasApplied ? 'Application sent ✦' : 'Apply to this brief'}
+                        {hasApplied ? 'Request sent ✦' : 'Ask to join'}
                       </button>
                     )}
                     {isPoster && (
@@ -391,21 +393,21 @@ function BriefsInner() {
                     {selected.compensation && <div className={styles.specRow}><span className={styles.specK}>Compensation</span><span className={`${styles.specV} ${styles.gold}`}>{selected.compensation}{selected.fee_range ? ` · ${String(selected.fee_range).trim().startsWith('$') ? '' : '$'}${selected.fee_range}` : ''}</span></div>}
                     {selected.location_preference && <div className={styles.specRow}><span className={styles.specK}>Location</span><span className={styles.specV}>{selected.location_preference}</span></div>}
                     {selected.deadline && <div className={styles.specRow}><span className={styles.specK}>Deadline</span><span className={styles.specV}>{new Date(selected.deadline).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })}</span></div>}
-                    <div className={styles.specRow}><span className={styles.specK}>Applications</span><span className={`${styles.specV} ${styles.teal}`}>{selected.applicants_count || 0} received</span></div>
+                    <div className={styles.specRow}><span className={styles.specK}>Requests to join</span><span className={`${styles.specV} ${styles.teal}`}>{selected.applicants_count || 0} received</span></div>
                   </div>
                 </div>
 
                 {isPoster && (
                   <div className={styles.dsec}>
                     <div className={styles.dsecLabel}>
-                      {termsSent ? 'Terms in negotiation' : applicants.length === 0 ? 'No applications yet' : `${applicants.length} application${applicants.length > 1 ? 's' : ''}`}
+                      {termsSent ? 'Terms in negotiation' : applicants.length === 0 ? 'No requests yet' : `${applicants.length} request${applicants.length > 1 ? 's' : ''} to join`}
                     </div>
                     {termsSent ? (
                       <div style={{ fontFamily:'var(--sans)', fontSize:'0.72rem', color:'var(--gold-deep)', background:'rgba(201,168,76,0.06)', border:'0.5px solid rgba(201,168,76,0.15)', borderRadius:'4px', padding:'0.75rem 1rem', lineHeight:1.6 }}>
-                        Terms have been sent to one applicant and are under negotiation. Other applicants remain available if those terms fall through.
+                        Terms have been sent to one person and are under negotiation. Everyone else who asked stays available if those terms fall through.
                       </div>
                     ) : applicants.length === 0 ? (
-                      <div style={{ fontSize:'0.72rem', color:'var(--muted)', fontStyle:'italic' }}>Applications will appear here once creatives apply.</div>
+                      <div style={{ fontSize:'0.72rem', color:'var(--muted)', fontStyle:'italic' }}>Requests to join will appear here.</div>
                     ) : (
                       <div style={{ display:'flex', flexDirection:'column', gap:'0.75rem', marginTop:'0.5rem' }}>
                         {applicants.map(app => {
@@ -484,7 +486,7 @@ function BriefsInner() {
                   {DISC_OPTS.map(d => (
                     <div key={d.label} className={`${styles.mdopt} ${postDiscs.includes(d.label)?styles.on:''}`} onClick={() => toggleDisc(d.label)}>
                       <div className={styles.mdoptIcon}>{d.icon}</div>
-                      <div className={styles.mdoptName}>{d.label}</div>
+                      <div className={styles.mdoptName}>{discLabel(d.label)}</div>
                     </div>
                   ))}
                 </div>
@@ -493,20 +495,20 @@ function BriefsInner() {
               <div className={styles.mfield}><label>Who do you need?</label><textarea placeholder="Describe the collaborator you want to attract…" rows={3} value={postForm.needing} onChange={e => setPostForm(f => ({ ...f, needing: e.target.value }))} /></div>
               <div className={styles.mfield}>
                 <div onClick={() => setRequireSample(v => !v)} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'1rem', cursor:'pointer', padding:'0.75rem 0.9rem', background:'rgba(26,24,20,0.02)', border:'0.5px solid rgba(26,24,20,0.1)', borderRadius:'4px' }}>
-                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.82rem', color:'var(--cream)', lineHeight:1.4 }}>Require an example of their work in the application to the brief</span>
+                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.82rem', color:'var(--cream)', lineHeight:1.4 }}>Require an example of their work when someone asks to join</span>
                   <span style={{ position:'relative', flexShrink:0, width:'42px', height:'24px', borderRadius:'12px', transition:'background 0.15s', background: requireSample ? 'var(--gold)' : 'rgba(26,24,20,0.2)' }}>
                     <span style={{ position:'absolute', top:'2px', left: requireSample ? '20px' : '2px', width:'20px', height:'20px', borderRadius:'50%', background:'#fff', transition:'left 0.15s', boxShadow:'0 1px 2px rgba(0,0,0,0.2)' }} />
                   </span>
                 </div>
                 <div style={{ fontFamily:'var(--sans)', fontSize:'0.68rem', color:'var(--muted)', marginTop:'0.4rem', lineHeight:1.5 }}>
-                  When on, applicants must upload a relevant work sample to apply — so you can see work specific to what you're asking for.
+                  When on, people must upload a relevant work sample to ask to join, so you see work specific to what you're asking for.
                 </div>
               </div>
               <div className={styles.msecLabel}>Compensation</div>
               <div className={styles.compTypeOpts}>
                 {['Creative exchange','Paid','Revenue share'].map(c => (
                   <div key={c} className={`${styles.ctopt} ${postComp===c?styles.on:''}`} onClick={() => setPostComp(c)}>
-                    <div className={styles.ctoptTitle}>{c}</div>
+                    <div className={styles.ctoptTitle}>{compLabel(c)}</div>
                     <div className={styles.ctoptDesc}>{c==='Creative exchange'?'Trade skills. No money moves.':c==='Paid'?'Fee agreed upfront.':'Split the outcome.'}</div>
                   </div>
                 ))}
@@ -534,7 +536,7 @@ function BriefsInner() {
       {applyOpen && selected && (
         <div className={styles.applyModal} onClick={e => { if (e.target === e.currentTarget) setApplyOpen(false) }}>
           <div className={styles.applyInner}>
-            <div className={styles.applyTitle}>Apply to this brief</div>
+            <div className={styles.applyTitle}>Ask to join this project</div>
             <div className={styles.applySub}>Write directly to the poster. Explain why you're drawn to this project and what you'd bring to it.</div>
             <div className={styles.applyBriefRef}><strong>Brief:</strong> {selected.title}</div>
             <div className={styles.mfield}>
@@ -547,7 +549,7 @@ function BriefsInner() {
             {selected?.require_work_sample && (
               <div className={styles.mfield}>
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'1rem', padding:'0.7rem 0.9rem', background:'rgba(184,146,46,0.06)', border:'0.5px solid rgba(184,146,46,0.25)', borderRadius:'4px', marginBottom:'0.7rem' }}>
-                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.8rem', color:'var(--cream)', lineHeight:1.4 }}>This brief requires a work sample with your application</span>
+                  <span style={{ fontFamily:'var(--sans)', fontSize:'0.8rem', color:'var(--cream)', lineHeight:1.4 }}>This project needs a work sample with your request</span>
                   <span style={{ display:'inline-flex', alignItems:'center', gap:'0.35rem', flexShrink:0 }}>
                     <span style={{ position:'relative', width:'42px', height:'24px', borderRadius:'12px', background:'var(--gold-fill)', opacity:0.6 }}>
                       <span style={{ position:'absolute', top:'2px', left:'20px', width:'20px', height:'20px', borderRadius:'50%', background:'#fff' }} />

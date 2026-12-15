@@ -54,23 +54,23 @@ export default function AboutPage() {
       <div className={styles.divider}><span className={styles.dividerMark}>&#10022; &#10022; &#10022;</span></div>
 
       <section className={styles.body}>
-        <p className={styles.para}>Collective Loft runs on one stubborn idea: creatives deserve a protected place to find each other and do real work. Not another feed. Not another gig marketplace. A room with a lock on the door.</p>
+        <p className={styles.para}>Collective Loft runs on one stubborn idea: creatives deserve a protected place to find each other and do real work. Not another feed. Not another gig marketplace. A place where the deal is written down before anyone starts.</p>
       </section>
 
       <section className={styles.pullSection}>
-        <p className={styles.pull}>That lock is why there&rsquo;s a membership. It isn&rsquo;t a paywall, <em>it&rsquo;s what keeps the people who exploit creatives out.</em></p>
+        <p className={styles.pull}>Every agreement is in writing, and <em>reviews come only from finished projects.</em></p>
       </section>
 
       <section className={styles.body}>
-        <p className={styles.para}>Everyone inside has agreed to real terms, has skin in the game, and is here to build something real. The fee is the filter. It&rsquo;s what keeps this a safe place to work.</p>
+        <p className={styles.para}>Joining is free, and a free member is a real member. You can be found, hired and paid without spending a cent. Membership is $10 a month, and it&rsquo;s for the person starting a project, because they&rsquo;re the one with a budget. The person answering is looking for work, and we don&rsquo;t charge people to be found.</p>
       </section>
 
       <section className={styles.close}>
         <p className={styles.closeLead}>This was built out of love, and it&rsquo;s run the same way.</p>
-        <p className={styles.closeBody}>If you make things, this is your place. Come find your people, set your terms, and do the work that&rsquo;s yours, protected, and on equal footing, the way it always should have been.</p>
+        <p className={styles.closeBody}>If you make things, this is your place. Come find your people, agree on the deal, and do the work that&rsquo;s yours, protected, and on equal footing, the way it always should have been.</p>
         {member
           ? <Link href="/discover" className={styles.btnPrimary}>Find your next collaborator &rarr;</Link>
-          : <Link href="/signup" className={styles.btnPrimary}>Join Collective Loft &rarr;</Link>}
+          : <Link href="/signup" className={styles.btnPrimary}>Join free &rarr;</Link>}
         <p className={styles.signature}>Built in Chicago, with care, by Edde and Stephanie Morgan.</p>
       </section>
 

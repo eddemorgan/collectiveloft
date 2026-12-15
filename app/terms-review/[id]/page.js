@@ -285,9 +285,9 @@ export default function TermsReviewPage() {
   const partner = getPartner(term)
   const partnerSlug = partner ? `${partner.firstname.trim().toLowerCase()}-${partner.lastname.trim().toLowerCase()}` : null
 
-  const compLabel = term.collab_type === 'exchange' ? 'Creative exchange'
+  const compLabel = term.collab_type === 'exchange' ? 'Skill swap'
     : term.collab_type === 'paid' ? 'Paid'
-    : 'Revenue share'
+    : 'Share the earnings'
 
   return (
     <div style={{ display:'flex', flexDirection:'column', minHeight:'100vh' }}>

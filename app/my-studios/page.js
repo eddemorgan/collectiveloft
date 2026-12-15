@@ -7,6 +7,7 @@ import { supabase } from '../../lib/supabase'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import styles from './my-studios.module.css'
+import { discLabel } from '../../lib/labels'
 
 const DISC_COLORS = {
   'Visual Art':    { bg: 'rgba(201,168,76,0.18)',  color: 'var(--gold)' },
@@ -109,7 +110,7 @@ export default function MyStudiosPage() {
           </div>
           <div className={styles.cardTitle}>{studio.project_title || 'Untitled project'}</div>
           <div className={styles.cardWith}>
-            With {partner ? `${partner.firstname} ${partner.lastname}` : 'collaborator'} · {partner?.headline || (partner?.disciplines || [])[0] || ''}
+            With {partner ? `${partner.firstname} ${partner.lastname}` : 'collaborator'} · {partner?.headline || discLabel((partner?.disciplines || [])[0]) || ''}
           </div>
           <div className={styles.cardProgBg}>
             <div className={`${styles.cardProgFill} ${fillClass}`} style={{ width: `${studio.status === 'complete' ? 100 : prog}%` }} />
@@ -125,7 +126,7 @@ export default function MyStudiosPage() {
           </div>
           <div className={styles.cardFooter}>
             <span className={styles.cardBriefSnippet}>
-              {studio.project_title || 'Untitled'} · {studio.collab_type === 'exchange' ? 'Creative exchange' : studio.collab_type === 'paid' ? `Paid · $${studio.fee_from || ''}` : 'Revenue share'}
+              {studio.project_title || 'Untitled'} · {studio.collab_type === 'exchange' ? 'Skill swap' : studio.collab_type === 'paid' ? `Paid · $${studio.fee_from || ''}` : 'Share the earnings'}
             </span>
             <span className={`${styles.statusPill} ${pillClass}`}>{pillText}</span>
           </div>
@@ -145,7 +146,7 @@ export default function MyStudiosPage() {
               <div className={styles.sbAv} style={{ background: myDiscColor.bg, color: myDiscColor.color }}>{myInitials}</div>
               <div>
                 <div className={styles.sbPname}>{myProfile.firstname} {myProfile.lastname}</div>
-                <div className={styles.sbProle}>{(myProfile.disciplines || [])[0] || 'Creative'}</div>
+                <div className={styles.sbProle}>{discLabel((myProfile.disciplines || [])[0]) || 'Creative'}</div>
               </div>
             </div>
           )}

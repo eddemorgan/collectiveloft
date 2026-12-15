@@ -16,35 +16,23 @@ const SOCIALS = [
 
 const STEPS = [
   {
-    n: '01',
-    title: 'Put yourself out there',
-    what: 'You join, then build a profile around your discipline and what you’re making right now.',
-    why: <>Membership is the front door to a space built and protected for creatives. <b>It’s what keeps the people who exploit creatives out.</b> Once you’re in, your “right now” is what makes the right people find you.</>,
+    n: '1',
+    title: 'See the work, say hello',
+    what: <>Browse creatives by what they make, or post a Collab Brief, a short post on what you&rsquo;re making and who you&rsquo;re looking for. Collective Loft also suggests people who fit your project, and shows you why.</>,
+    why: <>Saying hello is free, and commits you to nothing. <b>You see someone&rsquo;s work before you ever write to them.</b> No more cold DMs into the void.</>,
   },
   {
-    n: '02',
-    title: 'Find your people',
-    what: 'Discover and match with collaborators, scored on discipline, skill, and what you’re both looking for.',
-    why: <>No more cold DMs into the void. The platform surfaces the people who actually fit what you’re making, and shows you <b>why</b> each one is a match.</>,
+    n: '2',
+    title: 'Agree on the deal',
+    protect: 'In writing, before anyone starts',
+    what: <>Pay, a skill swap, or a share of the earnings. Who owns what, what gets delivered, and when it&rsquo;s due. One of you proposes Collab Terms, the written agreement, and the other accepts it, changes it or says no.</>,
+    why: <><b>Nothing starts on a handshake.</b> You both know exactly what was agreed before a single note or brushstroke, and the agreement is dated and kept on record.</>,
   },
   {
-    n: '03',
-    title: 'Agree on real terms',
-    protect: 'Protected on purpose',
-    what: 'Before any work begins, you negotiate compensation, rights, and timeline. All of it on record.',
-    why: <>This is the protection. <b>No more handshake deals that fall apart.</b> Both sides know exactly what was agreed before a single note or brushstroke.</>,
-  },
-  {
-    n: '04',
-    title: 'Open a Loft Studio',
-    what: 'A shared workspace opens the moment you agree. Brief, files, milestones, and messages, all in one place.',
-    why: <>Real infrastructure for the work, not a group chat that gets lost. <b>The Studio is where it actually gets made.</b></>,
-  },
-  {
-    n: '05',
-    title: 'Finish, and build your reputation',
-    what: 'You complete the work as agreed, then you rate each other.',
-    why: <>Every finished collaboration makes you more trusted, more visible, more sought-after. <b>Being great to work with becomes something people can see</b>, and it compounds.</>,
+    n: '3',
+    title: 'Make it, then build your track record',
+    what: <>The moment you both agree, a Loft Studio opens: your shared workspace, with the project summary, files, milestones and messages in one place. When the work is done, you review each other.</>,
+    why: <>Every finished project adds to your track record, and reviews come only from finished projects. <b>Being good to work with becomes something people can see.</b></>,
   },
 ]
 
@@ -63,14 +51,15 @@ export default function HowItWorksPage() {
           </Link>
           {member
             ? <Link href="/discover" className={styles.join}>Open Discover</Link>
-            : <Link href="/signup" className={styles.join}>Join Collective Loft</Link>}
+            : <Link href="/signup" className={styles.join}>Join free</Link>}
         </div>
       </nav>
 
       <header className={styles.hero}>
         <div className={styles.eyebrow}>How it works</div>
-        <h1 className={styles.title}>From first hello to <em>finished work.</em></h1>
-        <p className={styles.lede}>Collective Loft turns “we should work together” into something real, with the right people, real terms, and a place to actually make it. Here’s the whole journey.</p>
+        <h1 className={styles.title}>Ideas need people. <em>Here&rsquo;s how you find them.</em></h1>
+        <p className={styles.lede}>You have an idea: a film that needs a score, a brand that needs a photographer, a story that needs an illustrator. Here&rsquo;s how you find the person for it, agree on the deal, and make it together.</p>
+        <p className={styles.wantIn}>Or be the one they&rsquo;re looking for. <b>It&rsquo;s free.</b></p>
       </header>
 
       <section className={styles.steps}>
@@ -87,12 +76,31 @@ export default function HowItWorksPage() {
         ))}
       </section>
 
+      <section className={styles.price} aria-labelledby="price-title">
+        <h2 id="price-title" className={styles.priceTitle}>What it costs</h2>
+        <div className={styles.priceGrid}>
+          <div className={styles.priceItem}>
+            <div className={styles.priceName}>Free</div>
+            <p>Saying hello is free. A free account can be found, hired and paid, and work in a Loft Studio. It never expires and never needs a card.</p>
+          </div>
+          <div className={styles.priceItem}>
+            <div className={styles.priceName}>Membership, $10 a month</div>
+            <p>Lets you start projects of your own: post a Collab Brief and propose Collab Terms. Your first 7 days are free.</p>
+          </div>
+          <div className={styles.priceItem}>
+            <div className={styles.priceName}>Students</div>
+            <p>Membership is free with a school email. We send a code to that address, and you&rsquo;re in.</p>
+          </div>
+        </div>
+        <p className={styles.priceWhy}>Why it works this way: the person starting a project has a budget. The person answering is looking for work, and we don&rsquo;t charge people to be found.</p>
+      </section>
+
       <section className={styles.close}>
-        <h2 className={styles.closeH}>Built for creatives, <em>protected on purpose.</em></h2>
-        <p className={styles.closeSub}>Your people are out there. Membership keeps this a safe place to find them and do your best work.</p>
+        <h2 className={styles.closeH}>Ideas need people. <em>Find yours.</em></h2>
+        <p className={styles.closeSub}>Every agreement is in writing, and reviews come only from finished projects.</p>
         {member
-          ? <Link href="/discover" className={styles.btnPrimary}>Find your next collaborator</Link>
-          : <Link href="/signup" className={styles.btnPrimary}>Join Collective Loft</Link>}
+          ? <Link href="/discover" className={styles.btnPrimary}>Find your people</Link>
+          : <Link href="/signup" className={styles.btnPrimary}>Join free</Link>}
       </section>
 
       <Footer />

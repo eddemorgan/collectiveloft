@@ -8,17 +8,19 @@ import { useAuth } from '../hooks/useAuth'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import styles from './discover.module.css'
+import { compLabel, discLabel } from '../../lib/labels'
 
 const DISCIPLINES = [
   { key: 'all',          icon: '✦',  label: 'All disciplines' },
-  { key: 'Visual Art',   icon: '🎨', label: 'Visual Art' },
-  { key: 'Music',        icon: '🎵', label: 'Music' },
-  { key: 'Writing',      icon: '✍️', label: 'Writing' },
-  { key: 'Design & Web', icon: '🖥',  label: 'Design & Web' },
+  { key: 'Visual Art',   icon: '🎨', label: 'Art & Craft' },
+  { key: 'Music',        icon: '🎵', label: 'Music & Audio' },
+  { key: 'Writing',      icon: '✍️', label: 'Writing & Content' },
+  { key: 'Design & Web', icon: '🖥',  label: 'Design & Brand' },
   { key: 'Film & Video', icon: '🎬', label: 'Film & Video' },
   { key: 'Photography',  icon: '📷', label: 'Photography' },
   { key: 'Performance',  icon: '🎭', label: 'Performance' },
-  { key: 'Creative Tech',icon: '💻', label: 'Creative Tech' },
+  { key: 'Creative Tech',icon: '💻', label: 'Web, Games & Tech' },
+  { key: 'Other',        icon: '✦',  label: 'Other' },
 ]
 
 const COVER_PATTERNS = {
@@ -183,7 +185,7 @@ export default function DiscoverPage() {
       if (histCompleted && (c.collabs_count || 0) === 0) return false
       if (payoutReady && !c.connect_onboarded) return false
       if (search) {
-        const hay = `${c.firstname} ${c.lastname} ${c.headline} ${(c.disciplines||[]).join(' ')} ${locationStr(c)} ${c.rightnow || ''}`.toLowerCase()
+        const hay = `${c.firstname} ${c.lastname} ${c.headline} ${(c.disciplines||[]).join(' ')} ${(c.disciplines||[]).map(discLabel).join(' ')} ${(c.skills||[]).join(' ')} ${(c.keywords||[]).join(' ')} ${locationStr(c)} ${c.rightnow || ''}`.toLowerCase()
         if (!hay.includes(search.toLowerCase())) return false
       }
       return true
@@ -228,7 +230,7 @@ export default function DiscoverPage() {
           <div className={styles.resultCount}><span>{filtered.length}</span> creatives</div>
           <div className={styles.searchWrap}>
             <div className={styles.searchIcon}>⌕</div>
-            <input className={styles.searchInput} type="text" placeholder="Search by name or keyword…" value={search} onChange={e => setSearch(e.target.value)} />
+            <input className={styles.searchInput} type="text" placeholder="Search by name, skill or keyword…" value={search} onChange={e => setSearch(e.target.value)} />
           </div>
         </div>
       </div>
@@ -268,7 +270,7 @@ export default function DiscoverPage() {
               {['Creative exchange', 'Paid', 'Revenue share'].map(c => (
                 <div key={c} className={`${styles.compOpt} ${activeComp.includes(c) ? styles.checked : ''}`} onClick={() => toggleComp(c)}>
                   <div className={styles.compBox}>{activeComp.includes(c) ? '✓' : ''}</div>
-                  <span className={styles.compLbl}>{c}</span>
+                  <span className={styles.compLbl}>{compLabel(c)}</span>
                 </div>
               ))}
             </div>
@@ -364,7 +366,7 @@ export default function DiscoverPage() {
                   c.founding_member && { label: '✦ Founding Member', cls: styles.tagPaid, style: { background: 'rgba(184,146,46,0.14)', color: 'var(--gold-deep)', fontWeight: 700, border: '0.5px solid rgba(184,146,46,0.4)' } },
                   c.availability === 'open' && { label: 'Open to collab', cls: styles.tagOpen },
                   c.connect_onboarded && { label: '✓ Payout ready', cls: styles.tagPaid, style: { background: 'rgba(42,122,104,0.12)', color: '#22695A', fontWeight: 700 } },
-                  ...(c.compensation || []).slice(0,1).map(comp => ({ label: comp, cls: comp === 'Paid' ? styles.tagPaid : styles.tagDisc }))
+                  ...(c.compensation || []).slice(0,1).map(comp => ({ label: compLabel(comp), cls: comp === 'Paid' ? styles.tagPaid : styles.tagDisc }))
                 ].filter(Boolean)
 
                 return (
@@ -375,7 +377,7 @@ export default function DiscoverPage() {
                     <div className={styles.cardBody}>
                       {disc && (
                         <span className={styles.cardDisc}>
-                          {dicon ? `${dicon} ` : ''}{disc}
+                          {dicon ? `${dicon} ` : ''}{discLabel(disc)}
                         </span>
                       )}
                       <div className={styles.cardAvWrap}>

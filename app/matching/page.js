@@ -8,17 +8,19 @@ import { useAuth } from '../hooks/useAuth'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import styles from './matching.module.css'
+import { discLabel } from '../../lib/labels'
 
 const DISCIPLINES = [
   { key: 'all',           label: 'All disciplines',  icon: '✦' },
-  { key: 'Visual Art',    label: 'Visual Art',        icon: '🎨' },
-  { key: 'Music',         label: 'Music',             icon: '🎵' },
-  { key: 'Writing',       label: 'Writing',           icon: '✍️' },
-  { key: 'Design & Web',  label: 'Design & Web',      icon: '🖥' },
+  { key: 'Visual Art',    label: 'Art & Craft',       icon: '🎨' },
+  { key: 'Music',         label: 'Music & Audio',     icon: '🎵' },
+  { key: 'Writing',       label: 'Writing & Content', icon: '✍️' },
+  { key: 'Design & Web',  label: 'Design & Brand',    icon: '🖥' },
   { key: 'Film & Video',  label: 'Film & Video',      icon: '🎬' },
   { key: 'Photography',   label: 'Photography',       icon: '📷' },
   { key: 'Performance',   label: 'Performance',       icon: '🎭' },
-  { key: 'Creative Tech', label: 'Creative Tech',     icon: '💻' },
+  { key: 'Creative Tech', label: 'Web, Games & Tech', icon: '💻' },
+  { key: 'Other',         label: 'Other',             icon: '✦' },
 ]
 
 const DISC_KEY_MAP = {
@@ -30,6 +32,7 @@ const DISC_KEY_MAP = {
   'Photography':   'photo',
   'Performance':   'perf',
   'Creative Tech': 'tech',
+  'Other':         'visual',
 }
 
 // Discipline affinity map -- which disciplines naturally collaborate
@@ -55,10 +58,10 @@ const SEEKING_CUES = /\b(looking for|look for|seeking|in search of|searching for
 
 // Discipline text patterns (what a collaborator in that discipline is called)
 const DISC_TEXT_MATCHERS = {
-  'Visual Art':    [/\bvisual artists?\b/, /\bpainters?\b/, /\billustrators?\b/, /\bfine artists?\b/, /\bcover artists?\b/, /\bartists?\b/, /\bprintmak/, /\bmuralist/],
-  'Music':         [/\bmusicians?\b/, /\bcomposers?\b/, /\bproducers?\b/, /\bsongwriters?\b/, /\bbeat ?makers?\b/, /\bvocalists?\b/, /\binstrumentalist/, /\bsound designers?\b/],
-  'Writing':       [/\bwriters?\b/, /\beditors?\b/, /\bauthors?\b/, /\bpoets?\b/, /\bcopywriters?\b/, /\bghostwriters?\b/, /\bnovelists?\b/, /\bscreenwriters?\b/],
-  'Design & Web':  [/\bdesigners?\b/, /\bweb ?devs?\b/, /\bweb developers?\b/, /\bux\b/, /\bui\b/, /\bbrand(?:ing)? (?:designer|expert|specialist)/, /\btypographer/],
+  'Visual Art':    [/\bvisual artists?\b/, /\bpainters?\b/, /\billustrators?\b/, /\bfine artists?\b/, /\bcover artists?\b/, /\bartists?\b/, /\bprintmak/, /\bmuralist/, /\bceramic/, /\bpotters?\b/, /\bjewel/, /\btextile/, /\bmakers?\b/],
+  'Music':         [/\bmusicians?\b/, /\bcomposers?\b/, /\bproducers?\b/, /\bsongwriters?\b/, /\bbeat ?makers?\b/, /\bvocalists?\b/, /\binstrumentalist/, /\bsound designers?\b/, /\bpodcast/],
+  'Writing':       [/\bwriters?\b/, /\beditors?\b/, /\bauthors?\b/, /\bpoets?\b/, /\bcopywriters?\b/, /\bghostwriters?\b/, /\bnovelists?\b/, /\bscreenwriters?\b/, /\bcontent (?:creators?|writers?)\b/],
+  'Design & Web':  [/\bdesigners?\b/, /\bweb ?devs?\b/, /\bweb developers?\b/, /\bux\b/, /\bui\b/, /\bbrand(?:ing)? (?:designer|expert|specialist)/, /\btypographer/, /\bmarket(?:ers?|ing)\b/, /\bfashion designers?\b/, /\binterior designers?\b/, /\barchitects?\b/],
   'Film & Video':          [/\bfilm ?makers?\b/, /\bdirectors?\b/, /\bcinematographers?\b/, /\bvideographers?\b/, /\bfilm editors?\b/, /\bd(?:irector of photography|\.?o\.?p\.?)\b/],
   'Photography':   [/\bphotographers?\b/, /\bportrait (?:photographer|shooter)/, /\blandscape photographer/, /\bphoto(?:grapher)? for\b/],
   'Performance':   [/\bperformers?\b/, /\bdancers?\b/, /\bactors?\b/, /\bactress(?:es)?\b/, /\bchoreographers?\b/, /\btheatre? (?:artist|performer)/, /\bvoice actors?\b/],
@@ -150,22 +153,22 @@ function computeScore(profile, myProfile, skillVocab) {
   // I'm looking for their discipline
   const discIWant = overlap(theirDiscs, mySeeking)
   const iWantThem = discIWant.length > 0
-  if (iWantThem) { score += 20; reasons.push({ pts: 20, text: `You're looking for ${discIWant.join(', ')} — that's their discipline` }) }
+  if (iWantThem) { score += 20; reasons.push({ pts: 20, text: `You're looking for ${discIWant.map(discLabel).join(', ')}, which is their discipline` }) }
 
   // I'm looking for their specific skills
   const skillsIWant = theirSkills.filter(s => mySeekSkills.includes(s))
   const iWantTheirSkills = skillsIWant.length > 0
-  if (iWantTheirSkills) { score += 15; reasons.push({ pts: 15, text: `They have skills you're seeking: ${skillsIWant.join(', ')}` }) }
+  if (iWantTheirSkills) { score += 15; reasons.push({ pts: 15, text: `They have skills you're looking for: ${skillsIWant.join(', ')}` }) }
 
   // They're looking for my discipline (bidirectional)
   const discTheyWant = overlap(myDiscs, theirSeeking)
   const theyWantMe = discTheyWant.length > 0
-  if (theyWantMe) { score += 20; reasons.push({ pts: 20, text: `They're looking for ${discTheyWant.join(', ')} — that's your discipline` }) }
+  if (theyWantMe) { score += 20; reasons.push({ pts: 20, text: `They're looking for ${discTheyWant.map(discLabel).join(', ')}, which is your discipline` }) }
 
   // They're looking for my specific skills (bidirectional)
   const skillsTheyWant = mySkills.filter(s => theirSeekSkills.includes(s))
   const theyWantMySkills = skillsTheyWant.length > 0
-  if (theyWantMySkills) { score += 10; reasons.push({ pts: 10, text: `They're seeking skills you have: ${skillsTheyWant.join(', ')}` }) }
+  if (theyWantMySkills) { score += 10; reasons.push({ pts: 10, text: `They're looking for skills you have: ${skillsTheyWant.join(', ')}` }) }
 
   // ── RIGHT NOW INTENT (freshest, most deliberate signal) ─────────────────────
   // Only counts text that expresses SEEKING. Matches their disciplines AND skills.
@@ -173,16 +176,21 @@ function computeScore(profile, myProfile, skillVocab) {
   const rnDiscHit = overlap(theirDiscs, myRN.disciplines)
   const rnSkillHit = theirSkills.filter(s => myRN.skills.map(x => x.toLowerCase()).includes(s))
   const rightNowHit = rnDiscHit.length > 0 || rnSkillHit.length > 0
-  if (rnDiscHit.length > 0) { score += 30; reasons.push({ pts: 30, text: `Your "what I'm working on right now" is seeking ${rnDiscHit.join(', ')} — their discipline` }) }
-  if (rnSkillHit.length > 0) { score += 20; reasons.push({ pts: 20, text: `Your "what I'm working on right now" is seeking ${rnSkillHit.join(', ')} — a skill they have` }) }
+  if (rnDiscHit.length > 0) { score += 30; reasons.push({ pts: 30, text: `What you're working on right now needs ${rnDiscHit.map(discLabel).join(', ')}, which is their discipline` }) }
+  if (rnSkillHit.length > 0) { score += 20; reasons.push({ pts: 20, text: `What you're working on right now needs ${rnSkillHit.join(', ')}, a skill they have` }) }
 
   // Bidirectional: their Right Now seeking points at my discipline/skills.
   const theirRN = parseRightNow(profile.rightnow, skillVocab)
   const theirRnDiscHit = overlap(myDiscs, theirRN.disciplines)
   const theirRnSkillHit = mySkills.filter(s => theirRN.skills.map(x => x.toLowerCase()).includes(s))
   const theyWantMeRightNow = theirRnDiscHit.length > 0 || theirRnSkillHit.length > 0
-  if (theirRnDiscHit.length > 0) { score += 15; reasons.push({ pts: 15, text: `Their current focus is seeking ${theirRnDiscHit.join(', ')} — your discipline` }) }
-  if (theirRnSkillHit.length > 0) { score += 10; reasons.push({ pts: 10, text: `Their current focus is seeking ${theirRnSkillHit.join(', ')} — a skill you have` }) }
+  if (theirRnDiscHit.length > 0) { score += 15; reasons.push({ pts: 15, text: `What they're working on right now needs ${theirRnDiscHit.map(discLabel).join(', ')}, which is your discipline` }) }
+  if (theirRnSkillHit.length > 0) { score += 10; reasons.push({ pts: 10, text: `What they're working on right now needs ${theirRnSkillHit.join(', ')}, a skill you have` }) }
+
+  // ── KEYWORDS (C8): their own words, found in what I'm making or looking for ──
+  const myText = `${myProfile.rightnow || ''} ${myProfile.seeking || ''}`.toLowerCase()
+  const kwHit = (profile.keywords || []).filter(k => k && k.length > 2 && myText.includes(k.toLowerCase()))
+  if (kwHit.length > 0) { score += 15; reasons.push({ pts: 15, text: `Their keywords match what you're after: ${kwHit.join(', ')}` }) }
 
   // ── DISCIPLINE AFFINITY (only when no direct intent match) ───────────────────
   if (!iWantThem && !theyWantMe && !rightNowHit) {
@@ -193,8 +201,8 @@ function computeScore(profile, myProfile, skillVocab) {
       if (!affinity) return
       theirDiscs.forEach(theirDisc => {
         if (myDisc === theirDisc) return
-        if (affinity.strong.includes(theirDisc) && affinityBonus < 12)   { affinityBonus = 12; affinityPair = `${myDisc} + ${theirDisc}` }
-        else if (affinity.moderate.includes(theirDisc) && affinityBonus < 6) { affinityBonus = 6; affinityPair = `${myDisc} + ${theirDisc}` }
+        if (affinity.strong.includes(theirDisc) && affinityBonus < 12)   { affinityBonus = 12; affinityPair = `${discLabel(myDisc)} + ${discLabel(theirDisc)}` }
+        else if (affinity.moderate.includes(theirDisc) && affinityBonus < 6) { affinityBonus = 6; affinityPair = `${discLabel(myDisc)} + ${discLabel(theirDisc)}` }
       })
     })
     if (affinityBonus > 0) { score += affinityBonus; reasons.push({ pts: affinityBonus, text: `${affinityPair} are disciplines that naturally collaborate` }) }
@@ -202,7 +210,7 @@ function computeScore(profile, myProfile, skillVocab) {
 
   // ── ACTIVITY SIGNALS ─────────────────────────────────────────────────────────
   if (profile.availability === 'open') { score += 5; reasons.push({ pts: 5, text: `Open to collaborate right now` }) }
-  if ((profile.collabs_count || 0) > 0) { score += 5; reasons.push({ pts: 5, text: `Has completed collaborations on Collective Loft` }) }
+  if ((profile.collabs_count || 0) > 0) { score += 5; reasons.push({ pts: 5, text: `Has finished projects on Collective Loft` }) }
 
   // ── PENALTY: same discipline only, no seeking overlap ────────────────────────
   const allSame = theirDiscs.every(d => myDiscs.includes(d)) && theirDiscs.length > 0
@@ -254,7 +262,7 @@ export default function MatchingPage() {
       }
       let query = supabase
         .from('profiles')
-        .select('id, firstname, lastname, headline, disciplines, skills, city, state, country, avatar_url, availability, collabs_count, compensation, seeking, seeking_disciplines, seeking_skills, bio, rightnow')
+        .select('id, firstname, lastname, headline, disciplines, skills, city, state, country, avatar_url, availability, collabs_count, compensation, seeking, seeking_disciplines, seeking_skills, bio, rightnow, keywords')
         .is('deleted_at', null)
         .order('created_at', { ascending: false })
       if (user) query = query.neq('id', user.id)
@@ -327,13 +335,13 @@ export default function MatchingPage() {
       <div className={styles.pageHdr}>
         <div>
           <div className={styles.eyebrow}>Collective Loft</div>
-          <div className={styles.hdrTitle}>Discipline Matching</div>
-          <div className={styles.hdrSub}>Creatives ranked by how well they fit what you're making right now — not by popularity.</div>
+          <div className={styles.hdrTitle}>Suggested for you</div>
+          <div className={styles.hdrSub}>Creatives ranked by how well they fit what you're making right now, not by popularity.</div>
         </div>
         {myDiscs.length > 0 && (
           <div className={styles.youAre}>
             <span className={styles.yaLabel}>You are</span>
-            {myDiscs.map(d => <span key={d} className={styles.yaTag}>{d}</span>)}
+            {myDiscs.map(d => <span key={d} className={styles.yaTag}>{discLabel(d)}</span>)}
           </div>
         )}
       </div>
@@ -381,9 +389,9 @@ export default function MatchingPage() {
             <div className={styles.filterLabel}>Compensation</div>
             <div className={styles.toggleRows}>
               {[
-                { key: 'exchange', label: 'Creative exchange' },
+                { key: 'exchange', label: 'Skill swap' },
                 { key: 'paid',     label: 'Paid' },
-                { key: 'revshare', label: 'Revenue share' },
+                { key: 'revshare', label: 'Share the earnings' },
               ].map(t => (
                 <div key={t.key} className={styles.toggleRow} onClick={() => toggleSwitch(t.key)}>
                   <span className={styles.toggleLbl}>{t.label}</span>
@@ -407,8 +415,8 @@ export default function MatchingPage() {
           <div className={styles.howBanner}>
             <span className={styles.howIcon}>✦</span>
             <div className={styles.howText}>
-              <strong>How matching works:</strong> We look at your disciplines, skills, collab history, and who's actively making. Matches improve as your profile fills out — the more real work you do on the platform, the better your matches get.
-              <br /><span className={styles.howNote}>Connections on Collective Loft only form from completed collabs — not follows or requests. Matching is how you find who to work with next.</span>
+              <strong>How suggestions work:</strong> We look at your disciplines, skills, project history, and who's actively making. Suggestions improve as your profile fills out: the more real work you do on the platform, the better they get.
+              <br /><span className={styles.howNote}>Your track record on Collective Loft comes only from finished projects, not follows or requests. Suggestions are how you find who to work with next.</span>
             </div>
           </div>
 
@@ -435,7 +443,7 @@ export default function MatchingPage() {
             <div className={styles.noResults}>
               <div className={styles.nrIcon}>✦</div>
               <div className={styles.nrTitle}>No matches for these filters.</div>
-              <div className={styles.nrSub}>Try widening your filters — even unexpected disciplines can spark the right collab.</div>
+              <div className={styles.nrSub}>Try widening your filters. Unexpected disciplines can spark the right project.</div>
             </div>
           ) : (
             <div className={styles.matchGrid}>
@@ -476,7 +484,7 @@ export default function MatchingPage() {
                         {(p.disciplines || []).length > 0 && (
                           <div className={styles.mcReasons}>
                             {p.disciplines.map(d => (
-                              <div key={d} className={styles.mcReason}>Discipline: {d}</div>
+                              <div key={d} className={styles.mcReason}>Discipline: {discLabel(d)}</div>
                             ))}
                             {p.availability === 'open' && <div className={styles.mcReason}>Open to collaborate now</div>}
                           </div>
@@ -516,7 +524,7 @@ export default function MatchingPage() {
             </div>
             <div className={styles.whyList}>
               {(whyMatch.matchReasons || []).filter(r => r.pts > 0).length === 0 ? (
-                <div className={styles.whyEmpty}>This match is based on general discipline compatibility. Add more detail to your profile — especially "what I'm working on right now" and your collaboration preferences — to get sharper matches.</div>
+                <div className={styles.whyEmpty}>This suggestion is based on which disciplines tend to work well together. Add more to your profile, especially what you're working on right now and who you're looking for, to get sharper suggestions.</div>
               ) : (
                 (whyMatch.matchReasons || []).filter(r => r.pts > 0).map((r, idx) => (
                   <div key={idx} className={styles.whyRow}>

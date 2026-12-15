@@ -156,8 +156,8 @@ export default function SubscribePage() {
   const features = [
     'Post a brief. Say what you are making and who you need, and let the right people come to you.',
     'Propose Collab Terms to anyone here, and set the terms yourself. Saying hello is free for everyone.',
-    'Start as many collaborations as you can carry. No cap, no per-project fee.',
-    'You keep everything a free member has: your profile, your portfolio, your rating, and every collaboration already running.',
+    'Start as many projects as you can carry. No cap, no per-project fee.',
+    'You keep everything a free member has: your profile, your portfolio, your track record, and every project already running.',
   ]
 
   return (
@@ -185,7 +185,7 @@ export default function SubscribePage() {
           <h1 className={styles.title}>{reason.headline}</h1>
           <p className={styles.why}>{reason.line}</p>
           <p className={styles.why}>
-            Membership is what keeps the people who exploit creatives out. They work by contacting a great many creatives at once, so that is exactly the side that costs money here. Being found, answering, agreeing terms, doing the work and getting paid stay free, for everyone, always.
+            Membership is for the person starting a project, because they&apos;re the one with a budget. Being found, answering, agreeing the deal, doing the work and getting paid stay free, for everyone, always.
           </p>
           <p className={styles.why}>
             Collective Loft is the first room of something bigger. A place to record. A label and a publishing arm built to protect the people who make the work. That&apos;s the plan, and it only happens if this room works first. You&apos;re early.

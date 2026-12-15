@@ -140,8 +140,8 @@ export default function SignupPage() {
           <div className={styles.eyebrow}>Collective Loft</div>
           <div className={styles.title}>Create your account.</div>
           <div className={styles.sub}>
-            Join a curated network of creatives. 7-day free trial, then $10/month.
-            Students join free: sign up with your school email and we verify it, no card ever.
+            Joining is free, no card needed. Membership ($10 a month, with a 7-day free trial) is only for starting projects of your own.
+            Students get it free with a school email.
           </div>
 
           {error && <div className={styles.errorBox}>{error}</div>}

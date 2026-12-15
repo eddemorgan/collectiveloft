@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getAllPosts, getPostBySlug, LAYERS } from '../../../lib/posts'
+import { getAllPosts, getPostBySlug, LAYERS, formatDate } from '../../../lib/posts'
+import SiteNav from '../../components/SiteNav'
 import styles from './post.module.css'
 import Footer from '../../components/Footer'
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }) {
   const post = getPostBySlug(params.slug)
   if (!post) return {}
   return {
-    title: `${post.title} — Collective Loft`,
+    title: `${post.title} | Collective Loft`,
     description: post.excerpt,
   }
 }
@@ -31,20 +32,7 @@ export default function PostPage({ params }) {
 
   return (
     <div className={styles.page}>
-      <nav className={styles.nav}>
-        <Link href="/" className={styles.navLogo} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', lineHeight: 1 }}>
-            <span style={{ color: 'var(--gold)' }}>✦</span>
-            <span style={{ color: '#1A1814' }}>Collective <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Loft</em></span>
-          </span>
-          <span style={{ alignSelf: 'stretch', height: '0.5px', background: 'rgba(139,105,20,0.35)', margin: '5px 0' }} />
-          <span style={{ fontFamily: "Arial, sans-serif", fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', lineHeight: 1, color: 'var(--muted)' }}>Ideas need people. Find yours.</span>
-        </Link>
-        <div className={styles.navLinks}>
-          <Link href="/blog" className={styles.navLink}>← Blog</Link>
-          <Link href="/#waitlist" className={styles.navCta}>Request early access</Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       {post.cover && (
         <div className={styles.heroCover}>
@@ -58,11 +46,11 @@ export default function PostPage({ params }) {
             <div className={styles.postMeta}>
               {layer && (
                 <Link href={`/blog?layer=${post.layer}`} className={styles.postLayer}>
-                  Layer {post.layer} — {layer.name}
+                  {layer.name}
                 </Link>
               )}
               <span className={styles.postCategory}>{post.category}</span>
-              <span className={styles.postDate}>{post.date}</span>
+              <span className={styles.postDate}>{formatDate(post.date)}</span>
             </div>
             <h1 className={styles.postTitle}>{post.title}</h1>
             {post.excerpt && <p className={styles.postExcerpt}>{post.excerpt}</p>}
@@ -79,7 +67,7 @@ export default function PostPage({ params }) {
           {layer && (
             <div className={styles.sidebarBlock}>
               <div className={styles.sidebarLabel}>Filed under</div>
-              <div className={styles.sidebarLayerName}>Layer {layer.number}</div>
+              <div className={styles.sidebarLayerName}>Topic</div>
               <div className={styles.sidebarLayerFull}>{layer.name}</div>
               <div className={styles.sidebarCategories}>
                 {layer.categories.map(cat => (
@@ -97,9 +85,9 @@ export default function PostPage({ params }) {
           <div className={styles.sidebarBlock}>
             <div className={styles.sidebarLabel}>Join the platform</div>
             <p className={styles.sidebarCopy}>
-              Collective Loft is where serious creatives find serious collaborators. Agreements built in. Studio included.
+              Collective Loft is where you find the people your idea needs. See the work first, say hello for free, and agree on the deal before you start.
             </p>
-            <Link href="/#waitlist" className={styles.sidebarCta}>Request early access →</Link>
+            <Link href="/signup" className={styles.sidebarCta}>Join free →</Link>
           </div>
         </aside>
       </div>

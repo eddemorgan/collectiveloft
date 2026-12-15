@@ -30,6 +30,19 @@
 .stepWhy b { color: var(--cream); font-weight: 600; }
 .protect { display: inline-block; margin-bottom: 10px; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 0.5px solid rgba(139,105,20,0.4); padding: 4px 10px; border-radius: 2px; }
 
+/* WANT IN (R2) */
+.wantIn { margin-top: 14px; font-size: 1rem; color: var(--muted); }
+.wantIn b { color: var(--gold); font-weight: 600; }
+
+/* PRICE (C12) */
+.price { border-top: 0.5px solid var(--rule); max-width: 860px; margin: 0 auto; padding: 56px 32px 64px; }
+.priceTitle { font-family: var(--serif); font-size: clamp(28px,4vw,36px); font-weight: 500; color: var(--cream); margin-bottom: 24px; }
+.priceGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.priceItem { background: var(--bg0); border: 0.5px solid var(--rule); border-radius: 6px; padding: 20px; }
+.priceItem p { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+.priceName { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.priceWhy { margin-top: 22px; font-size: 0.9rem; line-height: 1.7; color: var(--muted); }
+
 /* CLOSE */
 .close { border-top: 0.5px solid var(--rule); background: var(--bg); text-align: center; padding: 96px 32px; }
 .closeH { font-family: var(--serif); font-size: clamp(32px,5.5vw,58px); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 16px; color: var(--cream); }
@@ -48,6 +61,7 @@
 .social:hover { color: var(--gold); transform: translateY(-2px); }
 
 @media (max-width: 620px) {
+  .priceGrid { grid-template-columns: 1fr; }
   .step { grid-template-columns: 1fr; gap: 8px; }
   .stepNum { font-size: 2.5rem; }
 }

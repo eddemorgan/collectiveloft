@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Help & Support \u2014 Collective Loft",
-  description: "Get help with your Collective Loft account, collaborations, terms, and payouts. A real person reads every message.",
+  title: "Help | Collective Loft",
+  description: "Get help with your Collective Loft account, projects, agreements and payouts. A real person reads every message.",
 }
 
 export default function Layout({ children }) {

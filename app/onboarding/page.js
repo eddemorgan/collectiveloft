@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
 import { TermsDoc, PrivacyDoc } from '../components/LegalDocs'
-import { LOCATION_PREFERENCES } from '../../lib/labels'
 import { LEGAL_VERSION } from '../../lib/legal'
 import styles from './onboarding.module.css'
+import { LOCATION_PREFERENCES, compLabel, discLabel, DISC_HINT, parseKeywords } from '../../lib/labels'
 
 const LOCATION_DATA = {
   US: { states: { IL: { l: 'Illinois', c: ['Chicago','Aurora','Springfield'] }, NY: { l: 'New York', c: ['New York City','Brooklyn','Buffalo'] }, CA: { l: 'California', c: ['Los Angeles','San Francisco','San Diego'] }, TX: { l: 'Texas', c: ['Houston','Austin','Dallas'] }, GA: { l: 'Georgia', c: ['Atlanta','Savannah'] }, TN: { l: 'Tennessee', c: ['Nashville','Memphis'] }, WA: { l: 'Washington', c: ['Seattle','Spokane'] }, MA: { l: 'Massachusetts', c: ['Boston','Cambridge'] }, FL: { l: 'Florida', c: ['Miami','Orlando','Tampa'] } } },
@@ -34,6 +34,7 @@ const DISCIPLINES = [
   { id: 'photo',   icon: '📷', label: 'Photography' },
   { id: 'perf',    icon: '🎭', label: 'Performance' },
   { id: 'tech',    icon: '💻', label: 'Creative Tech' },
+  { id: 'other',   icon: '✦',  label: 'Other' },
 ]
 
 const SKILLS = [
@@ -98,14 +99,15 @@ const SKILLS = [
 ]
 
 const DISC_GRID = [
-  { icon: '🎨', name: 'Visual Art',       discipline: 'Visual Art' },
-  { icon: '🎵', name: 'Music',            discipline: 'Music' },
-  { icon: '✍️', name: 'Writing & Poetry', discipline: 'Writing' },
-  { icon: '🖥',  name: 'Design & Web',    discipline: 'Design & Web' },
+  { icon: '🎨', name: 'Art & Craft',      discipline: 'Visual Art' },
+  { icon: '🎵', name: 'Music & Audio',    discipline: 'Music' },
+  { icon: '✍️', name: 'Writing & Content', discipline: 'Writing' },
+  { icon: '🖥',  name: 'Design & Brand',  discipline: 'Design & Web' },
   { icon: '🎬', name: 'Film & Video',      discipline: 'Film & Video' },
   { icon: '📷', name: 'Photography',      discipline: 'Photography' },
   { icon: '🎭', name: 'Performance',      discipline: 'Performance' },
-  { icon: '💻', name: 'Creative Tech',    discipline: 'Creative Tech' },
+  { icon: '💻', name: 'Web, Games & Tech', discipline: 'Creative Tech' },
+  { icon: '✦',  name: 'Other',            discipline: 'Other' },
 ]
 
 const AV_CLASSES = ['avG', 'avT', 'avR']
@@ -224,7 +226,7 @@ export default function LandingPage() {
 
   const [form, setForm] = useState({
     firstname: '', lastname: '', email: '', headline: '',
-    bio: '', rightnow: '', seeking: '', password: '', confirmPassword: '', portfolio_link: '', availability: '', location_preference: '',
+    bio: '', rightnow: '', seeking: '', keywords: '', password: '', confirmPassword: '', portfolio_link: '', availability: '', location_preference: '',
   })
   const [country,        setCountry]        = useState('')
   const [stateVal,       setStateVal]       = useState('')
@@ -244,12 +246,18 @@ export default function LandingPage() {
   const [queuedFiles,      setQueuedFiles]      = useState([])
   const [uploadingPortfolio, setUploadingPortfolio] = useState(false)
 
+  // Anyone who picks Other has no skill list to choose from, so their keywords
+  // are how they get found (C8): required for them, optional for everyone else.
+  const keywordList = parseKeywords(form.keywords)
+  const otherPicked = selectedDiscs.includes('other')
+
   const REQUIRED = isOnboarding ? [
     form.firstname.trim().length > 0,
     form.lastname.trim().length > 0,
     form.email.trim().length > 0,
     selectedDiscs.length > 0,
-    selectedSkills.length > 0,
+    (selectedSkills.length > 0 || otherPicked),
+    (!otherPicked || keywordList.length > 0),
     form.headline.trim().length > 0,
     form.bio.trim().length > 0,
   ] : [
@@ -259,7 +267,8 @@ export default function LandingPage() {
     form.password.length >= 8,
     form.confirmPassword === form.password && form.confirmPassword.length > 0,
     selectedDiscs.length > 0,
-    selectedSkills.length > 0,
+    (selectedSkills.length > 0 || otherPicked),
+    (!otherPicked || keywordList.length > 0),
     form.headline.trim().length > 0,
     form.bio.trim().length > 0,
   ]
@@ -466,6 +475,7 @@ export default function LandingPage() {
           return found ? found.label : id
         }),
         skills:               selectedSkills,
+        keywords:             keywordList,
         compensation:         selectedComps,
         seeking_disciplines:  seekingDiscs,
         seeking_skills:       seekingSkills,
@@ -570,7 +580,7 @@ export default function LandingPage() {
                   </div>
                   <div>
                     <div className={styles.mcName}>{name}</div>
-                    <div className={styles.mcRole}>{disc}</div>
+                    <div className={styles.mcRole}>{discLabel(disc)}</div>
                     <div className={styles.mcText}>{m.rightnow || 'Building something new on Collective Loft.'}</div>
                     <div className={styles.mcTags}>
                       {m.availability === 'open' && (
@@ -578,7 +588,7 @@ export default function LandingPage() {
                       )}
                       {loc && <span className={styles.tag}>{loc}</span>}
                       {(m.compensation || []).slice(0,1).map(c => (
-                        <span key={c} className={`${styles.tag} ${styles.tagG}`}>{c}</span>
+                        <span key={c} className={`${styles.tag} ${styles.tagG}`}>{compLabel(c)}</span>
                       ))}
                     </div>
                   </div>
@@ -772,7 +782,8 @@ export default function LandingPage() {
                         {DISCIPLINES.map(d => (
                           <div key={d.id} className={`${styles.mdo} ${selectedDiscs.includes(d.id) ? styles.on : ''}`} onClick={() => toggleDisc(d.id)}>
                             <span className={styles.mdoI}>{d.icon}</span>
-                            <div className={styles.mdoN}>{d.label}</div>
+                            <div className={styles.mdoN}>{discLabel(d.label)}</div>
+                            <div className={styles.mdoH}>{DISC_HINT[d.label]}</div>
                           </div>
                         ))}
                       </div>
@@ -780,6 +791,11 @@ export default function LandingPage() {
                     <div className={styles.mf} style={{ marginBottom: '0.85rem' }}>
                       <label>Your headline</label>
                       <input type="text" placeholder="e.g. Beat producer building jazz and hip hop, looking for vocalists" maxLength={100} value={form.headline} onChange={e => setForm(f => ({ ...f, headline: e.target.value }))} />
+                    </div>
+                    <div className={styles.mf} style={{ marginBottom: '0.85rem' }}>
+                      <label>Keywords {otherPicked ? <span style={{ color:'var(--gold)' }}>(needed for Other)</span> : <span style={{ color:'var(--muted)', textTransform:'none', letterSpacing:0 }}>(optional)</span>}</label>
+                      <input type="text" placeholder="A few words, separated by commas: brand strategy, ceramics, set design" maxLength={240} value={form.keywords} onChange={e => setForm(f => ({ ...f, keywords: e.target.value }))} />
+                      <div style={{ fontSize:'0.65rem', color:'var(--muted)', marginTop:'0.3rem' }}>Up to 8. People find you by these in Discover{otherPicked ? ', so add at least one' : ''}.</div>
                     </div>
                     <div className={styles.mf}>
                       <label>Specific skills</label>
@@ -907,7 +923,7 @@ export default function LandingPage() {
                       <div className={styles.co}>
                         {['Creative exchange', 'Paid', 'Revenue share'].map(c => (
                           <div key={c} className={`${styles.coo} ${selectedComps.includes(c) ? styles.on : ''}`} onClick={() => toggleComp(c)}>
-                            <div className={styles.cooT}>{c}</div>
+                            <div className={styles.cooT}>{compLabel(c)}</div>
                             <div className={styles.cooD}>{c === 'Creative exchange' ? 'Trade skills. No money moves.' : c === 'Paid' ? 'Fee agreed upfront.' : 'Split the outcome.'}</div>
                           </div>
                         ))}

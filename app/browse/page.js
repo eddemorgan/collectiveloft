@@ -5,8 +5,9 @@ import Link from 'next/link'
 import styles from './browse.module.css'
 import Footer from '../components/Footer'
 import { supabase } from '../../lib/supabase'
+import { discLabel } from '../../lib/labels'
 
-// The eight disciplines, in the same order and with the same icons Discover
+// The disciplines (stored names; shown through discLabel), in the same order and with the same icons Discover
 // uses, so the public page and the member page describe one platform.
 const DISCIPLINES = [
   { key: 'Visual Art',    icon: '🎨' },
@@ -17,6 +18,7 @@ const DISCIPLINES = [
   { key: 'Photography',   icon: '📷' },
   { key: 'Performance',   icon: '🎭' },
   { key: 'Creative Tech', icon: '💻' },
+  { key: 'Other',         icon: '✦' },
 ]
 
 const DISC_ICON = {
@@ -215,7 +217,7 @@ export default function BrowsePage() {
               >
                 <span className={styles.railLeft}>
                   <span className={styles.railIcon}>{d.icon}</span>
-                  <span className={styles.railName}>{d.key}</span>
+                  <span className={styles.railName}>{discLabel(d.key)}</span>
                 </span>
                 <span className={styles.railCount}>{counts[d.key] || 0}</span>
               </button>
@@ -241,7 +243,7 @@ export default function BrowsePage() {
             return (
               <div key={c.key} className={styles.card}>
                 <div className={styles.avatar}>{DISC_ICON[c.discipline] || '✦'}</div>
-                <div className={styles.discipline}>{c.discipline}</div>
+                <div className={styles.discipline}>{discLabel(c.discipline)}</div>
 
                 {c.skills && c.skills.length > 0 && (
                   <>
@@ -258,7 +260,7 @@ export default function BrowsePage() {
                   <div className={styles.seeking}>
                     <div className={styles.seekingLabel}>Looking to collaborate with</div>
                     {c.seekingDiscipline && (
-                      <div className={styles.seekingDisc}>{c.seekingDiscipline}</div>
+                      <div className={styles.seekingDisc}>{discLabel(c.seekingDiscipline)}</div>
                     )}
                     {c.seekingSkills && c.seekingSkills.length > 0 && (
                       <div className={styles.seekingSkills}>

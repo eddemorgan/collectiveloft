@@ -6,11 +6,11 @@ const FAQ_GROUPS = [
     items: [
       {
         q: 'What is Collective Loft?',
-        a: 'Collective Loft is a professional network built for the creative class: artists, musicians, writers, poets, designers, filmmakers, photographers, performers, and creative technologists. It\u2019s where creatives who don\u2019t already know each other find collaborators, agree on real terms before any work begins, and open a shared workspace built around the project. It\u2019s not a job board and not a portfolio site. It\u2019s the place creative collaboration actually happens, end to end.',
+        a: 'Collective Loft is a place for creative people to find each other and make things together: artists, musicians, writers, poets, designers, filmmakers, photographers, performers, makers, and creative technologists. It\u2019s where creatives who don\u2019t already know each other find collaborators, agree on the deal in writing before any work begins, and open a shared workspace built around the project. It\u2019s not a job board and not a portfolio site. It\u2019s the place creative collaboration actually happens, end to end.',
       },
       {
         q: 'Who is Collective Loft for?',
-        a: 'Independent creative professionals across eight disciplines: visual art, music, writing, design and web, film, photography, performance, and creative tech. If you make work and you need the right collaborator to make it real, a composer for your film, a designer for your record, a photographer for your collection, this is built for you.',
+        a: 'Anyone who calls themselves creative. If you have an idea and need the right person to make it real, a composer for your film, a photographer for your brand, an illustrator for your story, this is for you. And if you would rather be the one they find, joining is free.',
       },
       {
         q: 'How is this different from LinkedIn, Upwork, or Behance?',
@@ -27,15 +27,15 @@ const FAQ_GROUPS = [
       },
       {
         q: 'What are Collab Terms?',
-        a: 'Collab Terms are the agreement two creatives set before any work begins. They cover the compensation type, creative exchange, paid, or revenue share, along with rights, deliverables, milestones, and timeline. Both parties review, modify, and accept the terms, and they\u2019re timestamped. It\u2019s the structured agreement layer the creative class has never had: clarity in writing, before the work starts, instead of a misunderstanding three DMs deep after it falls apart.',
+        a: 'Collab Terms are the agreement two creatives set before any work begins. They cover the compensation type, paid, a skill swap, or a share of the earnings, along with rights, deliverables, milestones, and timeline. Both parties review, modify, and accept the terms, and they\u2019re timestamped. It\u2019s the written agreement creative people rarely get: clarity in writing, before the work starts, instead of a misunderstanding three DMs deep after it falls apart.',
       },
       {
         q: 'What is a Loft Studio?',
-        a: 'Once both parties accept the Collab Terms, a Loft Studio opens, a shared workspace dedicated to that collaboration. The original brief is pinned at the top, with milestones, files, and persistent messaging all in one place. The collaboration has a home now, instead of being scattered across email, texts, and a shared Notion page held together with hope.',
+        a: 'Once both parties accept the Collab Terms, a Loft Studio opens, a shared workspace dedicated to that project. The project summary is pinned at the top, with milestones, files, and persistent messaging all in one place. The project has a home now, instead of being scattered across email, texts, and a shared Notion page held together with hope.',
       },
       {
         q: 'What disciplines does Collective Loft support?',
-        a: 'Eight: visual art, music, writing, design and web, film, photography, performance, and creative tech. The whole point is cross-discipline collaboration, a filmmaker finding a composer, a painter finding a musician for an installation, so the network is built to connect across all of them, not silo them.',
+        a: 'Art & Craft, Music & Audio, Writing & Content, Design & Brand, Film & Video, Photography, Performance, and Web, Games & Tech. If none of those fits, pick Other and describe what you do in a few keywords, which is how people find you. The whole point is cross-discipline collaboration, a filmmaker finding a composer, a painter finding a musician for an installation, so the network is built to connect across all of them, not silo them.',
       },
     ],
   },
@@ -44,15 +44,15 @@ const FAQ_GROUPS = [
     items: [
       {
         q: 'How much does Collective Loft cost?',
-        a: 'Joining is free. Membership is $10 per month after a 7-day free trial, and enrolled students pay nothing at all. What the $10 buys is the right to start things: posting a Collab Brief, and proposing Collab Terms to someone. Saying hello, being found, answering, agreeing terms, working in the Loft Studio, getting paid and building a rating are free for every member, always.',
+        a: 'Joining is free. Membership is $10 per month after a 7-day free trial, and enrolled students pay nothing at all. What the $10 buys is the right to start things: posting a Collab Brief, and proposing Collab Terms to someone. Saying hello, being found, answering, agreeing the deal, working in the Loft Studio, getting paid and building a track record are free for every member, always.',
       },
       {
-        q: 'Why does Collective Loft charge a subscription?',
-        a: 'Because free platforms attract people who aren\u2019t serious. The $10 a month keeps this a professional environment, a room where everyone has skin in the game, agreements are in writing before work starts, and your creative work is protected from day one. The cost is the filter that keeps the quality high.',
+        q: 'Why does Collective Loft charge for membership?',
+        a: 'Because the person starting a project has a budget. The person answering is looking for work, and we don\u2019t charge people to be found. So joining is free, and the $10 a month comes from the people who start projects. Every agreement is in writing, and reviews come only from finished projects.',
       },
       {
         q: 'What does the $10 a month actually get me?',
-        a: 'Everything. Full access to Discover, Collab Briefs, discipline matching, Collab Terms, and the Loft Studio, with no tiers or locked features. Use it to run ten collaborations a month, or use it to build your profile and get discovered. The platform works on your timeline and your priorities.',
+        a: 'The right to start projects: posting a Collab Brief, and proposing Collab Terms to someone. Everything else, including Discover, suggestions, saying hello, the Loft Studio and getting paid, is open to free members too.',
       },
       {
         q: 'Is there a free trial?',
@@ -60,11 +60,11 @@ const FAQ_GROUPS = [
       },
       {
         q: 'Is there a free version?',
-        a: 'Joining is free, and a free member is a real member. You get a profile, you appear in Discover and Discipline Matching, other members can reach you, and when they do you can agree terms, work in the Loft Studio, get paid, and build a rating from finished work. It never expires and never needs a card. Saying hello to anyone here is free too. Membership at $10 a month buys the right to START things: posting a Collab Brief, and proposing Collab Terms to someone. The person starting a project has a budget. The person answering is looking for work, and charging them to be found is the thing this platform was built to argue against.',
+        a: 'Joining is free, and a free member is a real member. You get a profile, you appear in Discover and in other members\u2019 suggestions, other members can reach you, and when they do you can agree terms, work in the Loft Studio, get paid, and build a track record from finished projects. It never expires and never needs a card. Saying hello to anyone here is free too. Membership at $10 a month buys the right to START things: posting a Collab Brief, and proposing Collab Terms to someone. The person starting a project has a budget. The person answering is looking for work, and charging them to be found is the thing this platform was built to argue against.',
       },
       {
         q: 'What happens if I cancel?',
-        a: 'You keep everything through the end of the month you already paid for, and then you are a free member again. Your profile, portfolio, rating and collaboration history all stay. Any collaboration already running carries on to the end with full access for both of you, and any brief you already posted stays live. You just cannot start a new one until you subscribe again.',
+        a: 'You keep everything through the end of the month you already paid for, and then you are a free member again. Your profile, portfolio, track record and project history all stay. Any project already running carries on to the end with full access for both of you, and any brief you already posted stays live. You just cannot start a new one until you subscribe again.',
       },
       {
         q: 'Are students free?',
@@ -85,11 +85,11 @@ const FAQ_GROUPS = [
       },
       {
         q: 'Can I still become a founding member?',
-        a: 'No. The founding class was invited by name and the list is closed. Anyone can join Collective Loft now on the normal terms: 7 days free, then $10 a month, or free while you are an enrolled student. The founding badge is the one thing that cannot be bought later, which is rather the point of it.',
+        a: 'No. The founding class was invited by name and the list is closed. Anyone can join Collective Loft now, free. Membership is $10 a month after a 7-day free trial, or free while you are an enrolled student. The founding badge is the one thing that cannot be bought later, which is rather the point of it.',
       },
       {
         q: 'What happens when the founding 90 days end?',
-        a: 'You become a free member, keeping your profile, your portfolio, your rating and your founding badge, which stays permanently. What ends is the ability to start things: posting briefs and proposing Collab Terms. Saying hello stays free. Add a card at $10 a month whenever you want that back.',
+        a: 'You become a free member, keeping your profile, your portfolio, your track record and your founding badge, which stays permanently. What ends is the ability to start things: posting briefs and proposing Collab Terms. Saying hello stays free. Add a card at $10 a month whenever you want that back.',
       },
     ],
   },
@@ -101,8 +101,8 @@ const FAQ_GROUPS = [
         a: 'Protection is built into the structure. Before any work begins, both parties agree to Collab Terms covering rights, deliverables, and compensation, and those terms are timestamped. Nothing starts on a handshake and a hope. The agreement layer exists specifically so creatives aren\u2019t left exposed the way they are on platforms that were never built for them.',
       },
       {
-        q: 'What kinds of compensation can a collaboration use?',
-        a: 'Three: creative exchange, paid, or revenue share. You set which one applies in the Collab Terms before work begins, along with the specifics on rights, deliverables, and milestones. Both parties have to accept before anything starts.',
+        q: 'How can a project pay?',
+        a: 'Three: paid, a skill swap, or a share of the earnings. You set which one applies in the Collab Terms before work begins, along with the specifics on rights, deliverables, and milestones. Both parties have to accept before anything starts.',
       },
       {
         q: 'Is Collective Loft only in Chicago?',
@@ -126,7 +126,7 @@ const FAQ_GROUPS = [
 ]
 
 export const metadata = {
-  title: 'FAQ - Collective Loft',
+  title: 'FAQ | Collective Loft',
   description: 'Everything you need to know about Collective Loft: how it works, membership and pricing, founding members, rights protection, and the bigger picture.',
 }
 

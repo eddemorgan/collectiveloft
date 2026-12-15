@@ -241,9 +241,22 @@ export default function BrowsePage() {
           {creatives.map(c => {
             const hasSeeking = c.seekingDiscipline || (c.seekingSkills && c.seekingSkills.length > 0)
             return (
-              <div key={c.key} className={styles.card}>
-                <div className={styles.avatar}>{DISC_ICON[c.discipline] || '✦'}</div>
-                <div className={styles.discipline}>{discLabel(c.discipline)}</div>
+              <div key={c.key} className={`${styles.card} ${c.work ? styles.cardWork : ''}`}>
+                {c.work ? (
+                  <>
+                    {/* C23: the member chose to show this piece publicly. */}
+                    <div className={styles.workImg}><img src={c.work.image} alt={c.work.alt} loading="lazy" /></div>
+                    <div className={styles.workDisc}>{discLabel(c.discipline)}</div>
+                    <div className={styles.workProject}>{c.work.project}</div>
+                    {c.work.name && <div className={styles.workName}>by {c.work.name}</div>}
+                    {c.work.lookingFor && <div className={styles.workNeed}><span>Looking for</span>{c.work.lookingFor}</div>}
+                  </>
+                ) : (
+                  <>
+                    <div className={styles.avatar}>{DISC_ICON[c.discipline] || '✦'}</div>
+                    <div className={styles.discipline}>{discLabel(c.discipline)}</div>
+                  </>
+                )}
 
                 {c.skills && c.skills.length > 0 && (
                   <>
@@ -256,7 +269,7 @@ export default function BrowsePage() {
                   </>
                 )}
 
-                {hasSeeking && (
+                {hasSeeking && !c.work?.lookingFor && (
                   <div className={styles.seeking}>
                     <div className={styles.seekingLabel}>Looking to collaborate with</div>
                     {c.seekingDiscipline && (

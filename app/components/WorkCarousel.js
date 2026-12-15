@@ -4,9 +4,11 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import Link from 'next/link'
 import styles from '../landing.module.css'
 import { FEATURED_WORK, PLACEHOLDER_WORK } from '../../lib/featuredWork'
+import { discLabel } from '../../lib/labels'
 
 // Hosts where the carousel must never show placeholders (R6.2).
 const PRODUCTION_HOSTS = ['collectiveloft.com', 'www.collectiveloft.com']
+const MIN_REAL = 4
 
 // "What people are making right now." Work first, then who made it and who
 // they need. No auto-play, so nothing moves on its own and there is nothing to
@@ -21,11 +23,26 @@ export default function WorkCarousel() {
   const [stops, setStops] = useState(1)
   const trackRef = useRef(null)
 
+  // Real pieces come from two places, both with the member's written yes
+  // (R6.2): the hand-listed FEATURED_WORK, and members who ticked "Collective
+  // Loft may feature this" and were picked (C23, /api/featured-work). The
+  // section appears only with at least MIN_REAL of them, so it never opens
+  // on one lonely card. Below that, production hides it and staging shows the
+  // labelled placeholders.
   useEffect(() => {
-    if (FEATURED_WORK.length > 0) { setItems(FEATURED_WORK); return }
-    if (PRODUCTION_HOSTS.includes(window.location.hostname)) { setItems([]); return }
-    setPlaceholder(true)
-    setItems(PLACEHOLDER_WORK)
+    let cancelled = false
+    fetch('/api/featured-work')
+      .then(r => r.json())
+      .catch(() => ({ items: [] }))
+      .then(({ items: fromMembers = [] }) => {
+        if (cancelled) return
+        const real = [...FEATURED_WORK, ...fromMembers.map(w => ({ ...w, href: '/signup' }))]
+        if (real.length >= MIN_REAL) { setItems(real); return }
+        if (PRODUCTION_HOSTS.includes(window.location.hostname)) { setItems([]); return }
+        setPlaceholder(true)
+        setItems(PLACEHOLDER_WORK)
+      })
+    return () => { cancelled = true }
   }, [])
 
   const cardStep = useCallback(() => {
@@ -96,11 +113,12 @@ export default function WorkCarousel() {
               {w.label && <span className={styles.ph} role="img" aria-label={w.label}>{w.label}</span>}
             </div>
             <div className={styles.wbody}>
-              <div className={styles.wdisc}>{w.discipline}</div>
+              <div className={styles.wdisc}>{discLabel(w.discipline)}</div>
               <h3 className={styles.wproj}>{w.project}</h3>
-              <div className={styles.wneed}><span>Looking for</span>{w.lookingFor}</div>
-              {w.memberId ? (
-                <Link href={`/hellos?with=${w.memberId}`} className={styles.whello}>Say hello</Link>
+              {w.name && <div className={styles.wneed}>by {w.name}</div>}
+              {w.lookingFor && <div className={styles.wneed}><span>Looking for</span>{w.lookingFor}</div>}
+              {w.memberId || w.href ? (
+                <Link href={w.href || `/hellos?with=${w.memberId}`} className={styles.whello}>Say hello</Link>
               ) : (
                 <span className={styles.whello} aria-disabled="true">Say hello</span>
               )}

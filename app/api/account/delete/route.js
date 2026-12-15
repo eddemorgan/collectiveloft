@@ -114,6 +114,7 @@ export async function POST(request) {
     // Collaborations, terms, ratings, studios and studio messages are
     // deliberately untouched, because they are the other party's record too.
     for (const [table, column] of [
+      ['public_work', 'profile_id'],      // C23: off public pages at once
       ['portfolio_items', 'profile_id'],
       ['applications', 'applicant_id'],
       ['briefs', 'poster_id'],

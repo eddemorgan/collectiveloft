@@ -57,7 +57,7 @@ export default function Footer({ dark = false }) {
               <Link href="/how-it-works">How It Works</Link>
               <Link href="/browse">Discover</Link>
               <Link href="/guide">Member Guide</Link>
-              <a href="https://collectiveloft.com/blog">The Journal</a>
+              <a href="/blog">The Journal</a>
             </div>
             <div className={styles.fcol}>
               <div className={styles.fcolL}>Company</div>

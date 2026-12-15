@@ -9,7 +9,8 @@ export const metadata = {
   description: 'For creative people, on working together, rights and craft.',
 }
 
-export default function BlogIndex({ searchParams }) {
+export default async function BlogIndex(props) {
+  const searchParams = await props.searchParams
   const allPosts = getAllPosts()
   const featured = getFeaturedPost()
   const activeLayer = searchParams?.layer ? Number(searchParams.layer) : null

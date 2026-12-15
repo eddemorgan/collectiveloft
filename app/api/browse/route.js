@@ -1,4 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
+import { loadPublicWork } from '../../../lib/publicWork'
+
+export const dynamic = 'force-dynamic'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -35,6 +38,7 @@ export async function GET(request) {
       .is('deleted_at', null)
 
     if (error) {
+      console.error('browse: profiles query failed', error.message)
       return Response.json({ creatives: [], matched: 0, total: 0, counts: {} }, { status: 200 })
     }
 
@@ -95,6 +99,11 @@ export async function GET(request) {
       ;[shown[i], shown[j]] = [shown[j], shown[i]]
     }
 
+    // C23: members who chose to show a piece of work publicly go first, with
+    // the work leading their card. Everyone else keeps the anonymous card.
+    const work = new Map((await loadPublicWork(supabase)).map(w => [w.profileId, w]))
+    shown.sort((a, b) => (work.has(b.id) ? 1 : 0) - (work.has(a.id) ? 1 : 0))
+
     // Take 18, and strip to ONLY the safe, capped fields.
     // No name, no email, no location, no coordinates, no photo.
     const creatives = shown.slice(0, 18).map((p, idx) => ({
@@ -110,10 +119,14 @@ export async function GET(request) {
       seekingSkills: Array.isArray(p.seeking_skills)
         ? p.seeking_skills.slice(0, 3)
         : [],
+      work: work.has(p.id)
+        ? (({ profileId, discipline, ...w }) => w)(work.get(p.id))
+        : null,
     }))
 
     return Response.json({ creatives, matched, total, located, counts, showing: filtered.length }, { status: 200 })
   } catch (err) {
+    console.error('browse: failed', err?.message)
     return Response.json({ creatives: [], matched: 0, total: 0, counts: {} }, { status: 200 })
   }
 }

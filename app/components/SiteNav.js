@@ -25,7 +25,7 @@ export default function SiteNav() {
           <div className={styles.navRight}>
             <Link href="/how-it-works" className={styles.navLink}>How it works</Link>
             <Link href="/browse" className={styles.navLink}>Browse creatives</Link>
-            <a href="https://collectiveloft.com/blog" className={styles.navLink}>The Journal</a>
+            <a href="/blog" className={styles.navLink}>The Journal</a>
             {member ? (
               <Link href={member.href} className={styles.btn}>My profile</Link>
             ) : (
@@ -51,7 +51,7 @@ export default function SiteNav() {
         <div className={styles.menuSec}>
           <Link href="/how-it-works" onClick={toggle}>How it works<span className={styles.mSub}>From first hello to finished work</span></Link>
           <Link href="/browse" onClick={toggle}>Browse creatives<span className={styles.mSub}>See who&apos;s here and what they make</span></Link>
-          <a href="https://collectiveloft.com/blog" onClick={toggle}>The Journal<span className={styles.mSub}>On making things with other people</span></a>
+          <a href="/blog" onClick={toggle}>The Journal<span className={styles.mSub}>On making things with other people</span></a>
         </div>
         <div className={styles.menuSec}>
           <Link href="/about" onClick={toggle}>About Collective Loft</Link>

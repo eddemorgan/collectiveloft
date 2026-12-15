@@ -50,5 +50,5 @@
 
 @media (max-width: 640px) {
   .hero { padding-top: 72px; }
-  .para, .lede { font-size: 1.0625rem; }
+  .para { font-size: 1.0625rem; }
 }

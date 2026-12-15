@@ -13,6 +13,7 @@ import MemberMenu from '../../components/MemberMenu'
 import { useMembership } from '../../hooks/useMembership'
 import { upgradeHref } from '../../../lib/membership'
 import styles from './profile.module.css'
+import PublicWorkSetting from '../../components/PublicWorkSetting'
 
 const SKILL_LEVEL_LABELS = ['', 'Beginner', 'Developing', 'Proficient', 'Advanced', 'Expert']
 
@@ -392,6 +393,8 @@ function EditProfileModal({ profile, userEmail, onClose, onSaved }) {
               </div>
             )}
           </div>
+
+          <PublicWorkSetting profile={profile} styles={styles} />
 
           <div className={styles.epField}>
             <label className={styles.epLabel}>Email updates</label>
